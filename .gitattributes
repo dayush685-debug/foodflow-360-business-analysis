@@ -1,0 +1,10 @@
+# Normalise text files to LF in the repository (fixes mixed CRLF/LF – audit D-09)
+* text=auto eol=lf
+
+# Binary files: never convert line endings or diff as text
+*.pdf  binary
+*.pptx binary
+*.png  binary
+*.jpg  binary
+*.xlsx binary
+*.docx binary

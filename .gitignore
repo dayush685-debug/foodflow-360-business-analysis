@@ -1,0 +1,25 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Office lock and temporary files
+~$*
+*.tmp
+*.bak
+
+# Python and Node build output
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# Secrets (none are used by this project; listed defensively)
+.env
+.env.*
+*.pem
+*.key
