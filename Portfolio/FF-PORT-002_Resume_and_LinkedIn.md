@@ -1,52 +1,107 @@
-# Resume and LinkedIn Text – FoodFlow Case Study
+# Resume, LinkedIn and GitHub Text – FoodFlow 360
 
 | Document Control | |
 |---|---|
 | Document ID | FF-PORT-002 |
-| Version | 1.0 |
+| Version | 2.0 – final release (v1.0: first draft after Gate 12) |
 | Author | Ayush Dubey |
-| Written | 15-Dec-2026 |
+| Date | 15-Dec-2026 |
+| Status | Final – repository URL pending publication (§2b) |
+| Related | FF-PORT-001 (case study), FF-FINAL-AUDIT-001 (source of every count used here) |
 
-> **Rule for everything on this page:** describe what you *did* (real), never what the simulated product *achieved*. "Reduced cancellations to 6.6 %" or "launched to 948 orders" would be false claims: those figures are simulated. Counts of documents, requirements and test cases are fine, because you wrote them.
+> **Rule for everything on this page:** describe what you *did*, never what the simulated product *achieved*. Every number below is a count of real work, checked in FF-FINAL-AUDIT-001. "Reduced cancellations to 6.6 %" or "launched to 948 orders" would be false: those figures are simulated.
 
 ---
 
 ## 1. Resume – Project Entry
 
-**Title line (choose one)**
-- *FoodFlow – End-to-End Business Analysis Case Study (Self-Directed, Simulated Engagement)* | Dec 2026
-- *Business Analysis Portfolio Project: Multi-Vendor Food Delivery Platform (Simulated Client)* | Dec 2026
+**Project name:** FoodFlow 360 – End-to-End Business Analysis Case Study
+**Role:** Business Analyst
+**Duration:** 12-week simulated engagement (self-directed portfolio project, completed Dec 2026)
 
-**Bullets: full version (pick 4–5)**
-- Delivered a **12-phase, gate-reviewed business analysis** of a fictional multi-vendor food delivery platform (customer app, restaurant dashboard, rider app, admin panel), from charter to closure, in a Hybrid Agile model; **142 version-controlled deliverables**.
-- Turned 7 vague business goals into **SMART objectives and 14 KPIs** with formulas, data sources and owners. Wrote a **BRD with 31 prioritised business requirements** and an **SRS with 88 functional and 38 non-functional requirements**.
-- Wrote **66 user stories (243 pts)** with **133 Given/When/Then acceptance criteria**, and a **business rules catalogue of 49 configurable rules**. Kept rules separate from requirements so that thresholds can be tuned without code changes.
-- Modelled AS-IS and TO-BE processes in **Mermaid** (journey maps, swimlanes, activity diagrams, BPMN-style flows, 8 exception flows), and wrote **low-fidelity wireframes for 31 screens** that trace to stories and rules.
-- Designed **192 test cases** (positive, negative, boundary) and **46 UAT cases** with **full traceability**: every Must acceptance criterion links to at least one test.
-- Wrote **8 Python scripts** that generate the traceability matrix, backlog, test cases and deliverables checklist, and cross-check their counts. These found and fixed real inconsistencies in my own documents.
-- Managed scope through a **change request register (13 CRs), a scope creep register and decision papers** with options, cost and a recommendation (for example closing a 33-point capacity gap without moving the launch date, in the simulation).
-- Wrote the **go-live and handover pack** (readiness checklist, release notes, runbook, user manual, knowledge-transfer plan) and **post-launch documents** (monitoring plan with business alerts, SLA, KPI review, closure report, lessons learned).
+**Project description**
+An end-to-end business analysis of a fictional multi-vendor food delivery platform: customer app, restaurant dashboard, rider app and admin panel. The start-up (fictional) was launching a pilot in a Tier-2 Indian city. I took the engagement from charter to closure through 12 gated phases in a Hybrid Agile model. Stakeholders, approvals, test results and the launch were simulated; the analysis and all 142 deliverables are my own work.
 
-**Bullets: short version (for a one-page resume)**
-- Ran an end-to-end BA case study (12 phases, 142 deliverables) for a fictional food delivery platform: BRD, SRS (88 FRs, 38 NFRs), 66 user stories, 133 acceptance criteria.
-- Produced process models, wireframes, an RTM and 192 test cases plus 46 UAT cases, with 100 % Must-requirement coverage; automated traceability and checks in Python.
-- Ran change control, decision papers and closure (lessons learned, KPI review), keeping simulated outcomes clearly separate from real work.
+**Key responsibilities**
+- Turned vague business goals into SMART objectives and measurable KPIs.
+- Mapped 21 stakeholders: power/interest grid, RACI and named tensions.
+- Planned elicitation; documented (simulated) interviews, a survey and a business-rules workshop.
+- Wrote the BRD and SRS, prioritised with MoSCoW, and checked the scope against team capacity.
+- Wrote user stories and acceptance criteria; modelled AS-IS/TO-BE processes; specified wireframes.
+- Maintained the RTM, change-request and scope-creep registers, and a decision log.
+- Designed system test cases and UAT, and wrote the go-live, handover and closure documents.
+
+**Tools and methods**
+- Markdown and Git
+- Mermaid (BPMN-style, swimlane, sequence, activity diagrams)
+- HTML wireframes
+- Excel-ready CSV matrices
+- Python (generating traceability and checking counts)
+- MoSCoW, INVEST, Given/When/Then, 5 Whys, power/interest grid, RACI, Hybrid Agile/Scrum
+
+**Important deliverables**
+| Deliverable | Count |
+|---|---|
+| BRD | 31 business requirements |
+| SRS | 88 functional and 38 non-functional requirements, 49 business rules, 12 use cases |
+| User stories and acceptance criteria | 66 stories (243 pts) with 133 acceptance criteria |
+| Process models | Journey maps, swimlanes, activity diagrams, 8 exception flows, BPMN-style process documentation |
+| Wireframes | 31 screens from a 60-screen inventory |
+| RTM | From objective to sprint; linked to test and UAT traceability |
+| Testing | 192 test cases and 46 UAT cases; every Must acceptance criterion traced to a test |
+| Governance | 13 change requests, 19 decisions, a risk register (R-01..R-29) |
+| Go-live and closure | Readiness checklist, release notes, user manual, knowledge-transfer plan, KPI review, closure report, lessons learned |
+
+**Skills demonstrated**
+- Requirements elicitation and analysis
+- Requirements documentation (BRD/SRS)
+- Agile artefacts (user stories, acceptance criteria, backlog)
+- Process modelling
+- Traceability
+- Test and UAT design
+- Change control
+- Stakeholder analysis
+- KPI design
+- Documentation automation
+
+---
+
+### 1a. Three bullet variations
+
+Pick the one closest to the job description.
+
+**Variation A – requirements-focused roles (BA, Requirements Analyst)**
+- Wrote a BRD (31 business requirements) and SRS (88 functional, 38 non-functional requirements) for a simulated multi-vendor food delivery platform, prioritised with MoSCoW and checked against team capacity.
+- Wrote 66 user stories with 133 Given/When/Then acceptance criteria, and kept 49 business rules as configurable parameters so thresholds can change without code.
+- Built end-to-end traceability from 8 business objectives to 192 test cases and 46 UAT cases; every Must acceptance criterion traced to a test.
+
+**Variation B – Agile delivery roles (Agile BA, Product Owner support)**
+- Ran a 12-phase Hybrid Agile case study, from charter to closure, for a simulated food delivery start-up: requirements and sign-off up front, then Scrum sprints S0–S3.
+- Maintained the product backlog, sprint backlogs, a developer clarification log (25 questions answered) and a change-request register (13 CRs), and wrote costed decision papers to close a capacity gap without moving the launch date (in the simulation).
+- Designed UAT (17 scenarios, 46 cases) and wrote the go-live, handover and lessons-learned documents.
+
+**Variation C – data-aware roles (Business / Data Analyst)**
+- Defined 14 KPIs with formulas, data sources and owners for a simulated food delivery pilot, and specified the order events needed to measure them.
+- Wrote Python scripts that generate traceability matrices, backlogs and checklists and cross-check every total across 142 deliverables. They caught wrong counts in my own documents.
+- Wrote a post-launch KPI review method that separates project success from product success and reports leading indicators without overclaiming.
 
 **Skills line**
-Requirements elicitation · BRD/SRS · User stories & acceptance criteria (Gherkin) · MoSCoW · Process modelling (BPMN, swimlane, Mermaid) · Wireframing · RTM · Test design & UAT · Change control · Stakeholder analysis (RACI, power/interest) · KPI design · Python (automation) · Markdown/Git
+Requirements elicitation · BRD/SRS · User stories and acceptance criteria (Given/When/Then) · MoSCoW · Process modelling (BPMN, swimlane, Mermaid) · Wireframing · RTM · Test design and UAT · Change control · Stakeholder analysis (RACI, power/interest) · KPI design · Python · Git
 
 ---
 
 ## 2. LinkedIn
 
-### 2a. "Projects" section
-**Project name:** FoodFlow: End-to-End Business Analysis of a Multi-Vendor Food Delivery Platform
+### 2a. Projects section
+**Project name:** FoodFlow 360 – End-to-End Business Analysis Case Study
 **Associated with:** Self-directed portfolio project
-**Description (≈ 1,200 characters):**
+**Project URL:** **PENDING – repository not yet published**
+
+**Description (≈ 1,150 characters)**
 
 > A 12-week simulated engagement in which I acted as Business Analyst for a fictional food delivery start-up launching a pilot in a Tier-2 Indian city: customer app, restaurant dashboard, rider app and admin panel.
 >
-> What I produced (all real work, in the linked repository):
+> What I produced (real work, all in the linked repository):
 > • Charter, problem statement, SMART objectives and 14 KPIs
 > • BRD (31 business requirements) and SRS (88 functional / 38 non-functional requirements, 49 business rules)
 > • 66 user stories with 133 acceptance criteria; 12 use cases
@@ -54,13 +109,13 @@ Requirements elicitation · BRD/SRS · User stories & acceptance criteria (Gherk
 > • RTM, 192 test cases, 46 UAT cases
 > • Change control, go-live and handover documents, and closure: KPI review, lessons learned
 >
-> I also wrote Python scripts that generate the traceability and checklists and cross-check every count.
+> I also wrote Python scripts that generate the traceability and cross-check every count.
 >
 > Honesty note: the company, stakeholders, approvals, test results and launch are simulated; no software was built. The repository labels every item as [ACTUAL] or [SIMULATED].
 
-### 2b. Post announcing the case study (optional)
+### 2b. Announcement post
 
-> I've just finished a 12-week, end-to-end business analysis case study: FoodFlow, a fictional multi-vendor food delivery platform. 🍲
+> I've just finished a 12-week, end-to-end business analysis case study: FoodFlow 360, a fictional multi-vendor food delivery platform. 🍲
 >
 > It's simulated: there was no real client and no real software. But every artefact is real work, from the charter and BRD to the SRS, user stories, process flows, wireframes, RTM, test cases, UAT, go-live checklist and closure report.
 >
@@ -69,22 +124,32 @@ Requirements elicitation · BRD/SRS · User stories & acceptance criteria (Gherk
 > 2️⃣ Never type a total by hand. My scripts caught several wrong counts in my own documents.
 > 3️⃣ Project success ≠ product success. On time and on budget says nothing yet about whether the business objectives were met.
 >
-> The full case study and every document are here: [repository link]
+> The full case study and every document are on GitHub: **PENDING – add the repository URL only after it has been published and opened successfully**
 >
 > #BusinessAnalysis #BusinessAnalyst #RequirementsEngineering #Agile #ProductManagement
 
 ### 2c. Headline suggestion
-*Aspiring Business Analyst | Requirements (BRD/SRS), User Stories, Process Modelling, UAT | End-to-end BA case study: FoodFlow*
+*Aspiring Business Analyst | Requirements (BRD/SRS), User Stories, Process Modelling, UAT | End-to-end BA case study: FoodFlow 360*
 
 ---
 
-## 3. What Not to Write (and Why)
+## 3. GitHub Repository Description
+
+**Description (the "About" box, at most 350 characters)**
+> End-to-end Business Analysis case study (simulated): charter → BRD → SRS → user stories → process models → wireframes → RTM → test cases → UAT → go-live → closure for a fictional multi-vendor food delivery platform. 142 deliverables.
+
+**Topics:** `business-analysis` `requirements-engineering` `brd` `srs` `user-stories` `uat` `bpmn` `traceability-matrix` `agile` `case-study` `portfolio`
+
+---
+
+## 4. What Not to Write (and Why)
 
 | Don't write | Why | Write instead |
 |---|---|---|
 | "Launched a food delivery app" | Nothing was launched | "Wrote the go-live readiness and handover pack" |
 | "Worked with stakeholders from restaurants and riders" | Interviews were role-played | "Designed interview guides and documented (simulated) discovery findings" |
 | "Achieved 93 % order completion" | Simulated KPI | "Defined 14 KPIs and a post-launch KPI review method" |
-| "Client approved all deliverables" | Approvals were recorded by you | "Ran 12 gate reviews (simulated approvals)" |
+| "Client approved all deliverables" | You recorded the approvals | "Ran 12 gate reviews (simulated approvals)" |
 | "Executed 221 test runs" | No software existed | "Designed 192 test cases; wrote a simulated execution report" |
 | "Freelance BA for FoodFlow Technologies" | The company is fictional | "Self-directed case study" |
+| "Reviewed by industry experts" | No external review yet | Only after a real review: "Reviewed by a practising BA (feedback in FF-CFR-001 §7)" |

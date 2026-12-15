@@ -1,66 +1,100 @@
-# Walkthrough Script – FoodFlow Case Study
+# Project Pitch and Walkthrough Scripts – FoodFlow 360
 
 | Document Control | |
 |---|---|
 | Document ID | FF-PORT-005 |
-| Version | 1.0 |
+| Version | 2.0 – final release: 60-second, 2-minute and 5-minute versions; screen-share kept as an appendix (v1.0: 60 s / 3 min / 12 min) |
 | Author | Ayush Dubey |
-| Written | 15-Dec-2026 |
+| Date | 15-Dec-2026 |
+| Status | Final |
+| Related | FF-PORT-001 (case study), FF-PORT-003 (slides) |
 
-Three versions:
-- **A.** 60-second pitch, for "tell me about a project".
-- **B.** 3-minute story, for a phone screen.
-- **C.** 12-minute screen-share walkthrough of the repository, for a case-study round.
+> **Simulated engagement.** Every version below says early that the company and outcomes were simulated, and never claims software, a real client or a real launch. Rehearse them aloud: they are written to be spoken, so the sentences are short.
 
-Rehearse A until it is natural. Use B and C as scripts to adapt, not to read out.
+| Version | Use it when | Length |
+|---|---|---|
+| A | "Tell me about a project" | ≈ 150 words / 60 s |
+| B | Phone screen, or "tell me more" | ≈ 290 words / 2 min |
+| C | Case-study round, or "walk me through it" | ≈ 720 words / 5 min |
+| D (appendix) | Live screen-share of the repository | 12 min |
 
 ---
 
 ## A. 60-Second Pitch
 
-> "My main portfolio project is FoodFlow, a 12-week, end-to-end business analysis case study for a fictional food delivery start-up launching a pilot in a Tier-2 city. To be clear, the company and stakeholders were simulated; the analysis and documents are my real work.
+> "My main portfolio project is FoodFlow 360. It's a 12-week business analysis case study for a fictional food delivery start-up launching a pilot in one Tier-2 city. The company and stakeholders were simulated; the analysis and every document are my own work.
 >
-> I took it from charter to closure:
-> - SMART objectives and 14 KPIs;
-> - a BRD with 31 business requirements;
-> - an SRS with 88 functional and 38 non-functional requirements;
-> - 66 user stories with testable acceptance criteria;
-> - process models and wireframes;
-> - a traceability matrix and 192 test cases;
-> - then UAT, go-live and a closure report.
+> The business problem was reliability: cancelled orders for customers, high commission for restaurants, and unpaid waiting for riders.
 >
-> Two things I'm proud of. First, I kept business rules as configurable parameters, which made the 'scale by configuration' objective testable. Second, I wrote Python scripts that generate the traceability and catch wrong counts; they caught several of my own mistakes.
+> As the Business Analyst, I took it through 12 phases with a gate review at each. I planned the interviews, a survey and a rules workshop, then wrote a BRD with 31 business requirements and an SRS with 88 functional requirements, 66 user stories and 133 acceptance criteria. After that came process models, wireframes, a traceability matrix, 192 test cases, UAT, go-live and a closure report.
 >
-> The biggest lesson: a decision request needs a deadline and a default, or silence becomes the decision."
-
-*(≈ 150 words, about 60 seconds.)*
+> The biggest lesson: a decision request needs a deadline and a default. Otherwise silence becomes the decision."
 
 ---
 
-## B. 3-Minute Story (Situation → Task → Action → Result → Learning)
+## B. 2-Minute Explanation
 
-**Situation (30 s)**
-"FoodFlow is a fictional start-up competing with the big food delivery apps in one zone of a Tier-2 city. Restaurants complained about commission, riders about unpaid waiting, and customers about cancellations and hidden fees. It's a simulated engagement: I played the BA, and the stakeholders were role-played."
-
-**Task (20 s)**
-"My job was to take it from a vague brief to a launched and handed-over pilot in 12 weeks, through 12 gated phases, in a Hybrid Agile model."
-
-**Action (80 s)**
-"Four things I'd highlight.
-1. **I changed the positioning.** Competitor research found a zero-commission entrant. My unit-economics model showed FoodFlow couldn't match that, so I recommended competing on reliability and transparency instead.
-2. **I built testable requirements.** For example, the core dispatch story says: if an order is accepted at 19:00 with 20 minutes of prep and 6 minutes of travel, the rider search starts at 19:12. That traces from the objective through the rule and the test case to the KPI measured after launch.
-3. **I surfaced the capacity gap instead of hiding it.** The Must scope was 204 points against about 144 of capacity. I wrote a decision paper with costed options, and later another when a velocity trigger passed but the scope still didn't fit.
-4. **I protected scope through change control.** In the simulation, 13 change requests added zero points to the launch scope."
-
-**Result (30 s)**
-"In the simulation, the pilot launched on time and under budget with all 52 Must stories. I reported honestly that no Should stories were delivered. I also did not claim the business objectives were met after only one week; seven of the 14 KPIs were too early to judge."
-
-**Learning (20 s)**
-"The real lesson came from my own work: hand-typed totals were wrong several times, so now every count is generated or checked by a script. From the simulation: give every decision request a deadline and a default."
+> "FoodFlow 360 is a self-directed case study. I acted as the Business Analyst for a fictional start-up building a food delivery platform: a customer app, a restaurant dashboard, a rider app and an admin panel, piloting in one zone of a Tier-2 city. I'll be upfront that the stakeholders, approvals and launch were simulated. What's real is the analysis and the 142 documents, which are on GitHub.
+>
+> **The problem.** I wrote it as six hypotheses, one for each stakeholder pain. A 5 Whys on cancellations showed that items stayed on sale after they ran out, because stock was updated by hand. So a one-tap out-of-stock button became a priority.
+>
+> **How I gathered and documented requirements.**
+> - I planned interviews, a survey, timed observation and a rules workshop. The answers were role-played, so I labelled the findings as low-confidence.
+> - The BRD holds 31 business requirements, each traced to an objective.
+> - The SRS has 88 functional and 38 non-functional requirements and 49 business rules, which I kept as configurable parameters.
+> - There are 66 user stories, with acceptance criteria that use real numbers.
+>
+> **How I worked through the phases.** It ran Hybrid Agile: requirements and sign-off first, then sprints. When the Must scope came to 204 points against about 144 points of capacity, I wrote a decision paper with costed options instead of hiding the gap. Change requests went through a register, and none added scope to the launch.
+>
+> **What I delivered.** Process models with KPI clocks, wireframes, a traceability matrix, 192 test cases, UAT, a go-live pack and a closure report. The closure report says plainly that the business objectives couldn't be judged after one week.
+>
+> **What I learned.** Decisions need deadlines and defaults. And never type a total by hand: my own scripts caught wrong counts in my documents."
 
 ---
 
-## C. 12-Minute Screen-Share Walkthrough
+## C. 5-Minute Walkthrough
+
+**1. What it is (30 s)**
+"FoodFlow 360 is a 12-week, end-to-end BA case study. The client is a fictional start-up launching a food delivery pilot in one zone of a Tier-2 city, with four apps: customer, restaurant, rider and admin. It's a simulated engagement. The company, stakeholders, approvals, test results and launch are fictional, and the repository labels them. The analysis and the 142 documents are my real work."
+
+**2. The problem and objectives (45 s)**
+"Three groups had the same root problem, reliability. Customers saw cancellations and surprise fees, restaurants lost margin and missed orders at peak, and riders waited unpaid. I wrote six problem hypotheses and challenged the brief: 'build an app like Swiggy' is a solution, not a problem.
+
+Competitor research found a zero-commission entrant, so I recommended competing on reliability rather than price. Then I turned seven vague goals into eight SMART objectives and 14 KPIs. There was no baseline, so the targets were labelled as assumptions, to be recalibrated after four weeks."
+
+**3. Stakeholders and requirement gathering (45 s)**
+"I mapped 21 stakeholders on a power/interest grid with a RACI. Customers, riders and restaurants are weak individually but decisive together, so I involved them closely.
+
+For discovery I planned interviews, a survey, timed pickups and a business-rules workshop with Ops, Finance and Support. The answers were simulated, so findings were marked low-confidence. 'Riders shouldn't waste time' is a good example: it became three requirements — timed assignment, capturing wait time, and a compensation option."
+
+**4. BRD, SRS and user stories (50 s)**
+"The BRD has 31 business requirements with MoSCoW priorities, compliance items such as data protection and GST, and an open-decisions table for the Sponsor.
+
+The SRS breaks these into 88 functional and 38 non-functional requirements, 12 use cases and 49 business rules. The rules are parameters, such as the COD cap or the dispatch buffer, so Ops can tune them without a release.
+
+I wrote 66 user stories with 133 acceptance criteria. For example: if an order is accepted at 19:00 with 20 minutes of prep and 6 minutes of travel, the rider search starts at 19:12.
+
+At Gate 4 the Must scope was 204 points against about 144 of capacity, and I took that to the Sponsor as a costed decision."
+
+**5. Process, design and traceability (40 s)**
+"I modelled AS-IS and TO-BE flows, swimlanes and eight exception flows. I also marked where each KPI's clock starts and stops on the order lifecycle. The walkthroughs and design review found gaps the SRS had missed, such as a delivery OTP.
+
+I wrote wireframes for 31 screens. The traceability matrix links every requirement from objective to sprint, and a second matrix links every Must acceptance criterion to at least one test."
+
+**6. Delivery, QA and UAT (50 s)**
+"In the sprint phases I kept a clarification log, a change register and a scope-creep register. When the velocity trigger passed but the scope still didn't fit, I changed the trigger to measure the outcome.
+
+I designed 192 test cases, with boundaries taken directly from rule parameters, and 46 UAT cases. In the simulated UAT, a rider couldn't find the landmark. No system test had caught it, because tests check the specification while users check what they need. The UAT sign-off was conditional, and the conditions were written down."
+
+**7. Go-live and closure (30 s)**
+"For go-live I wrote a readiness checklist, a runbook, a user manual and a knowledge-transfer plan, and deployed a day early with the zone switched off. At closure I separated project success from product success. The project was on time and on budget in the simulation, but delivered no Should stories, and the business objectives were too early to judge."
+
+**8. What I learned (30 s)**
+"Three lessons. First, every decision request needs a deadline and a default. Second, never type a total by hand: my scripts caught wrong counts in my own documents, and that's a real lesson, not a simulated one. Third, measure capacity when it's needed. Riders online at peak matter more than riders registered. Happy to open any document."
+
+---
+
+## D. Appendix – 12-Minute Screen-Share Walkthrough
 
 **Before the call**
 - Open the GitHub repository in one tab.
@@ -76,7 +110,7 @@ Rehearse A until it is natural. Use B and C as scripts to adapt, not to read out
 | 4:00 | `03_BRD/FF-BRD-001` §9 and §17 | Business requirements with MoSCoW and their source; the open-decisions table. |
 | 5:00 | `04_SRS/FF-US-001` → US-045, then `FF-AC-001` → AC-045-01, then `FF-BRC-001` → BRU-15 | **The trace.** "Story, testable criterion, rule as a parameter." |
 | 6:30 | `07_Development_Support/FF-RTM-001_v2` (CSV in Excel, filter BR-18), then `08_QA_Strategy/FF-TC-001` → TC-DSP-001/002 | "Generated, not hand-edited. Here's the boundary test." |
-| 7:30 | `05_Process_Models/FF-PM-Diagram-Viewer.html` → lifecycle | KPI clocks on the lifecycle diagram. |
+| 7:30 | `05_Process_Models/FF-PM-002` (renders on GitHub) → lifecycle | KPI clocks on the lifecycle diagram. |
 | 8:00 | `06_Design/FF-UX-003…html` → checkout and restaurant alert frames | Full price breakdown before payment; the alert that repeats until someone acts. |
 | 8:45 | `07_Development_Support/FF-CHG-001` → CHG-04, CHG-07 | One change request rejected with a reopen trigger; one simplification set to protect the date. |
 | 9:30 | `10_UAT/FF-UCR-001` §1 | Conditional sign-off; the landmark lesson. "Simulated session, real reasoning." |

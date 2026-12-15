@@ -1,11 +1,12 @@
-# FoodFlow: End-to-End Business Analysis of a Multi-Vendor Food Delivery Platform
+# FoodFlow 360: End-to-End Business Analysis of a Multi-Vendor Food Delivery Platform
 
 | Document Control | |
 |---|---|
 | Document ID | FF-PORT-001 |
-| Version | 1.0 |
+| Version | 1.1 – final release (v1.0: first version after Gate 12; v1.1: title aligned to "FoodFlow 360", status row added, one rule reference corrected in §5 (refund timing is the BRD §10.4 rule, not BRU-16/17, which were workshop IDs – FF-FINAL-AUDIT-001 D-10)) |
 | Author | Ayush Dubey, Business Analyst |
 | Written | 15-Dec-2026 |
+| Status | Final – self-prepared; not yet reviewed externally (FF-MENTOR-REVIEW-001) |
 | Type | Portfolio case study, written after project closure (Gate 12) |
 | Source documents | Everything in this repository; start with [FF-TRACKER-001](../00_Project_Management/FF-TRACKER-001_Project_Tracker.md) |
 
@@ -162,7 +163,7 @@ I identified 21 stakeholders and classified them by type, internal or external, 
 | Stakeholder said | Why it wasn't usable | Became |
 |---|---|---|
 | "Riders shouldn't waste time." (Ops) | No measure; solution unclear | BR-18 timed assignment · BR-25 capture wait time · BR-29 compensation (Could) |
-| "Refunds should be quick." (Support) | "Quick" undefined; partly controlled by banks | BR-07 + BRU-16 (refund started ≤ 2 h) + BRU-17 (show the bank stage) |
+| "Refunds should be quick." (Support) | "Quick" undefined; partly controlled by banks | BR-07 + the BRD §10.4 refund-timing rule (refund started ≤ 2 h after the decision; the customer sees "Initiated → Processed by bank") |
 
 ---
 
