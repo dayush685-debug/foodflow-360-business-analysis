@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodFlow – Phase 5 Diagram Viewer</title>
+<style>
+ body{font-family:system-ui,Segoe UI,sans-serif;margin:0 auto;max-width:1200px;padding:24px;color:#1f2933;background:#fafafa}
+ h1{margin-bottom:4px} .note{color:#52606d;font-size:14px}
+ section{margin-top:40px} h2{border-bottom:2px solid #d9e2ec;padding-bottom:6px}
+ figure{background:#fff;border:1px solid #e4e7eb;border-radius:8px;padding:16px;margin:16px 0;overflow-x:auto}
+ figcaption{font-weight:600;margin-bottom:8px}
+</style></head><body>
+<h1>FoodFlow – Phase 5 Process Model Diagrams</h1>
+<p class="note">Generated from the Markdown sources in 05_Process_Models by tools/build_diagram_viewer.py. Edit the .md files, not this page. 36 diagrams. Status: Approved – Gate 5.</p>
+<ul><li><a href="#FF-PM-001">FF-PM-001 – Journey Maps – Customer, Restaurant, Delivery Partner, Admin</a> (5)</li><li><a href="#FF-PM-002">FF-PM-002 – End-to-End Order Lifecycle</a> (2)</li><li><a href="#FF-PM-003">FF-PM-003 – Business Process Flowcharts – AS-IS and TO-BE</a> (8)</li><li><a href="#FF-PM-004">FF-PM-004 – Activity Diagrams</a> (5)</li><li><a href="#FF-PM-005">FF-PM-005 – Use Case Diagrams</a> (4)</li><li><a href="#FF-PM-006">FF-PM-006 – Exception Handling Flows</a> (8)</li><li><a href="#FF-PM-007">FF-PM-007 – BPMN-Style Process Documentation</a> (3)</li><li><a href="#FF-PM-008">FF-PM-008 – Customer Screen Flow</a> (1)</li></ul>
+<section id="FF-PM-001"><h2>FF-PM-001 – Journey Maps – Customer, Restaurant, Delivery Partner, Admin</h2><figure id="d1"><figcaption>1.2 AS-IS vs TO-BE Experience Curve</figcaption><pre class="mermaid">journey
+    title Customer AS-IS on incumbent apps - simulated research
+    section Decide
+      Open app and set address: 3: Customer
+      Search and browse: 4: Customer
+    section Order
+      See final bill with fees: 2: Customer
+      Pay online: 3: Customer
+    section Wait
+      Wait without delay warning: 2: Customer
+    section Receive
+      Rider calls - address unclear: 2: Customer, Rider
+      Receive food: 4: Customer
+    section After
+      Report missing item: 2: Customer
+      Wait days for refund news: 1: Customer
+</pre></figure><figure id="d2"><figcaption>1.2 AS-IS vs TO-BE Experience Curve</figcaption><pre class="mermaid">journey
+    title Customer TO-BE on FoodFlow - target experience
+    section Decide
+      Open app and confirm zone: 4: Customer
+      Search and filter menu: 4: Customer
+    section Order
+      See full itemised bill: 5: Customer
+      Pay by UPI or eligible COD: 4: Customer
+    section Wait
+      Get early delay alert with new ETA: 4: Customer
+    section Receive
+      Track rider after pickup: 4: Customer, Rider
+      Share OTP and receive food: 5: Customer, Rider
+    section After
+      Rate restaurant and delivery: 4: Customer
+      Report item and see refund status: 3: Customer, Support
+</pre></figure><figure id="d3"><figcaption>2.2 Experience Curve (TO-BE target)</figcaption><pre class="mermaid">journey
+    title Restaurant TO-BE on FoodFlow - target experience
+    section Join
+      Ops-assisted onboarding: 4: Restaurant, Ops
+      Menu uploaded with Ops help: 3: Restaurant, Ops
+    section Daily service
+      Open store and set stock: 4: Restaurant
+      Hear repeating order alert: 4: Restaurant
+      Accept with prep time: 4: Restaurant
+      Extend prep time at peak: 3: Restaurant
+      Rider arrives as food is ready: 5: Restaurant, Rider
+    section Money
+      Receive clear weekly statement: 4: Restaurant, Finance
+</pre></figure><figure id="d4"><figcaption>3.2 Experience Curve (TO-BE target)</figcaption><pre class="mermaid">journey
+    title Delivery partner TO-BE on FoodFlow - target experience
+    section Start
+      Orientation and KYC by Ops: 3: Rider, Ops
+      Go online: 4: Rider
+    section Each order
+      See full offer details: 5: Rider
+      Arrive as food is ready: 4: Rider, Restaurant
+      Find customer with relayed call: 3: Rider, Support
+      Enter OTP or collect cash: 4: Rider, Customer
+    section Money
+      See earnings per order: 4: Rider
+      Get paid twice a week: 4: Rider, Finance
+</pre></figure><figure id="d5"><figcaption>4.1 Stage Table</figcaption><pre class="mermaid">journey
+    title Ops desk TO-BE - dinner shift
+    section Monitor
+      Review flagged orders only: 4: Ops
+      Spot late order early: 4: Ops
+    section Intervene
+      Reassign rider in two taps: 4: Ops
+      Cancel with cause code: 3: Ops
+    section Resolve
+      Refund within role limit: 4: Ops, Support
+      Hand over open issues: 3: Ops
+</pre></figure></section><section id="FF-PM-002"><h2>FF-PM-002 – End-to-End Order Lifecycle</h2><figure id="d6"><figcaption>1. Swimlane Flow (happy path with exception hand-offs)</figcaption><pre class="mermaid">flowchart TB
+    subgraph CUS[&quot;Customer&quot;]
+        C1([&quot;Customer wants food&quot;]) --&gt; C2[&quot;Build cart and review itemised bill&quot;]
+        C2 --&gt; C3[&quot;Pay online or choose eligible COD&quot;]
+        C7[&quot;Track rider on map&quot;]
+        C8[&quot;Share delivery OTP&quot;]
+        C9([&quot;Rate order&quot;])
+    end
+    subgraph PLT[&quot;FoodFlow Platform&quot;]
+        P1{&quot;Payment confirmed?&quot;}
+        P2[&quot;Create order PLACED and alert restaurant&quot;]
+        P3[&quot;Compute food-ready time and dispatch time&quot;]
+        P4[&quot;Offer to nearest eligible rider&quot;]
+        P5{&quot;Rider accepted?&quot;}
+        P6[&quot;Notify customer and restaurant of rider&quot;]
+        P7[&quot;Mark DELIVERED, log events, update earnings&quot;]
+    end
+    subgraph RES[&quot;Restaurant&quot;]
+        R1{&quot;Accepted within 3 min?&quot;}
+        R2[&quot;Prepare food&quot;]
+        R3[&quot;Mark food ready&quot;]
+        R4[&quot;Hand over to rider&quot;]
+    end
+    subgraph RID[&quot;Delivery Partner&quot;]
+        D1[&quot;Accept offer&quot;]
+        D2[&quot;Travel to restaurant&quot;]
+        D3[&quot;Confirm pickup&quot;]
+        D4[&quot;Travel to customer&quot;]
+        D5[&quot;Enter OTP or collect cash&quot;]
+    end
+    subgraph OPS[&quot;Ops Desk&quot;]
+        O1[&quot;Handle flagged order&quot;]
+    end
+    C3 --&gt; P1
+    P1 --&gt;|Yes| P2
+    P1 --&gt;|No| X1[[&quot;EX-01 Failed payment&quot;]]
+    P2 --&gt; R1
+    R1 --&gt;|Accept with prep time| P3
+    R1 --&gt;|Reject or timeout| X2[[&quot;EX-02 Restaurant rejection&quot;]]
+    P3 --&gt; R2 --&gt; R3 --&gt; R4
+    P3 --&gt; P4 --&gt; P5
+    P5 --&gt;|Yes| D1
+    D1 --&gt; P6
+    P5 --&gt;|No acceptance in 5 min| O1
+    O1 --&gt; X3[[&quot;EX-03 Rider unavailable&quot;]]
+    P6 --&gt; D2 --&gt; D3
+    R4 --&gt; D3
+    D3 --&gt; C7
+    D3 --&gt; D4 --&gt; C8 --&gt; D5 --&gt; P7 --&gt; C9
+</pre></figure><figure id="d7"><figcaption>2. Happy-Path Interaction Sequence</figcaption><pre class="mermaid">sequenceDiagram
+    autonumber
+    actor Customer
+    participant App as Customer App
+    participant FF as FoodFlow Platform
+    participant PG as Payment Gateway
+    participant RD as Restaurant Dashboard
+    participant RA as Rider App
+    Customer-&gt;&gt;App: Confirm cart and tap Pay
+    App-&gt;&gt;FF: Create order with idempotency key
+    FF-&gt;&gt;PG: Create payment
+    PG--&gt;&gt;Customer: Hosted checkout
+    Customer-&gt;&gt;PG: Approve UPI payment
+    PG--&gt;&gt;FF: Success webhook - signed
+    FF-&gt;&gt;FF: Verify signature and amount, set PLACED
+    FF--&gt;&gt;App: Confirmation with order ID
+    FF--&gt;&gt;RD: Repeating new-order alert
+    RD-&gt;&gt;FF: Accept with prep time 20 min
+    FF--&gt;&gt;App: Accepted - ETA shown
+    Note over FF: dispatch time = food-ready time minus rider travel minus 2 min
+    FF--&gt;&gt;RA: Offer with distances and earnings
+    RA-&gt;&gt;FF: Accept offer
+    FF--&gt;&gt;App: Rider assigned
+    RD-&gt;&gt;FF: Food ready
+    RA-&gt;&gt;FF: Picked up - inside geofence
+    FF--&gt;&gt;App: Live tracking and delivery OTP
+    RA-&gt;&gt;FF: Delivered with OTP
+    FF--&gt;&gt;App: Rate your order
+</pre></figure></section><section id="FF-PM-003"><h2>FF-PM-003 – Business Process Flowcharts – AS-IS and TO-BE</h2><figure id="d8"><figcaption>AS-IS (observed at RA – simulated)</figcaption><pre class="mermaid">flowchart LR
+    A([&quot;Order arrives on one of several tablets&quot;]) --&gt; B{&quot;Staff hears alert?&quot;}
+    B --&gt;|No - kitchen noise| C[&quot;Order waits unnoticed&quot;]
+    C --&gt; D{&quot;Platform timeout?&quot;}
+    D --&gt;|Yes| E([&quot;Order auto-rejected - customer refunded&quot;])
+    D --&gt;|No| F[&quot;Staff notices late&quot;]
+    B --&gt;|Yes| F
+    F --&gt; G{&quot;All items in stock?&quot;}
+    G --&gt;|No - stock not updated| H([&quot;Reject after customer paid&quot;])
+    G --&gt;|Yes| I[&quot;Accept on tablet&quot;]
+    I --&gt; J[&quot;Write paper KOT for kitchen&quot;]
+    J --&gt; K[&quot;Cook&quot;]
+    K --&gt; L([&quot;Pack - app not told food is ready&quot;])
+</pre></figure><figure id="d9"><figcaption>TO-BE (FoodFlow)</figcaption><pre class="mermaid">flowchart LR
+    A([&quot;Order PLACED&quot;]) --&gt; B[&quot;Repeating alert and full-width banner&quot;]
+    B --&gt; C{&quot;Acknowledged within 3 min?&quot;}
+    C --&gt;|No| D([&quot;Auto-cancel, full refund, counts against restaurant&quot;])
+    C --&gt;|Yes| E{&quot;Can fulfil?&quot;}
+    E --&gt;|No| F([&quot;Reject with reason code&quot;])
+    E --&gt;|Yes| G[&quot;Accept with prep time&quot;]
+    G --&gt; H[&quot;Platform computes food-ready time and rider timing&quot;]
+    H --&gt; I[&quot;Cook - extend prep once if needed&quot;]
+    I --&gt; J([&quot;Mark food ready - dispatch re-timed&quot;])
+    K([&quot;Item runs out during service&quot;]) --&gt; L[&quot;One-tap out-of-stock&quot;]
+    L --&gt; M([&quot;Customers cannot order it&quot;])
+</pre></figure><figure id="d10"><figcaption>AS-IS</figcaption><pre class="mermaid">flowchart LR
+    A([&quot;Rider accepts order soon after restaurant accepts&quot;]) --&gt; B[&quot;Rides to restaurant&quot;]
+    B --&gt; C{&quot;Food ready on arrival?&quot;}
+    C --&gt;|No - 14 of 20 synthetic pickups| D[&quot;Waits at counter, unpaid - median 11 min&quot;]
+    D --&gt; E[&quot;Collects food&quot;]
+    C --&gt;|Yes| E
+    E --&gt; F[&quot;Rides to customer&quot;]
+    F --&gt; G{&quot;Address clear?&quot;}
+    G --&gt;|No| H[&quot;Calls customer from personal number&quot;]
+    H --&gt; I([&quot;Hand over&quot;])
+    G --&gt;|Yes| I
+</pre></figure><figure id="d11"><figcaption>TO-BE</figcaption><pre class="mermaid">flowchart LR
+    A([&quot;Dispatch time reached - food-ready time minus travel minus buffer&quot;]) --&gt; B[&quot;Offer with pickup and drop distance and earnings&quot;]
+    B --&gt; C{&quot;Accept within 30 s?&quot;}
+    C --&gt;|No| D[&quot;Next eligible rider - no penalty&quot;]
+    D --&gt; B
+    C --&gt;|Yes| E[&quot;Ride to restaurant - Google Maps&quot;]
+    E --&gt; F[&quot;Arrive near food-ready time - wait measured&quot;]
+    F --&gt; G[&quot;Pick up inside geofence&quot;]
+    G --&gt; H[&quot;Customer sees live location and OTP&quot;]
+    H --&gt; I{&quot;Address clear?&quot;}
+    I --&gt;|No| J[&quot;Support-relayed call - masked call in R1.1&quot;]
+    J --&gt; K
+    I --&gt;|Yes| K([&quot;Deliver with OTP or collect COD&quot;])
+</pre></figure><figure id="d12"><figcaption>AS-IS (incumbent experience, from customer interviews – simulated)</figcaption><pre class="mermaid">flowchart LR
+    A([&quot;Customer finds missing item&quot;]) --&gt; B[&quot;Opens chat - bot first&quot;]
+    B --&gt; C[&quot;Explains issue several times&quot;]
+    C --&gt; D{&quot;Refund approved?&quot;}
+    D --&gt;|Yes| E[&quot;Refund initiated&quot;]
+    E --&gt; F([&quot;No status updates for days&quot;])
+    D --&gt;|No| G([&quot;Customer gives up or complains publicly&quot;])
+</pre></figure><figure id="d13"><figcaption>TO-BE</figcaption><pre class="mermaid">flowchart LR
+    A([&quot;Customer reports issue within 24 h&quot;]) --&gt; B[&quot;Selects items, optional photo&quot;]
+    B --&gt; C[&quot;Issue linked to order in admin&quot;]
+    C --&gt; D{&quot;Amount within support limit of 300?&quot;}
+    D --&gt;|Yes| E[&quot;Support approves item-level refund&quot;]
+    D --&gt;|No| F[&quot;Ops or Finance approval&quot;]
+    F --&gt; E
+    E --&gt; G{&quot;Paid online?&quot;}
+    G --&gt;|Yes| H[&quot;Refund to source via gateway&quot;]
+    G --&gt;|No - COD| I[&quot;Collect UPI or bank details - Finance pays&quot;]
+    H --&gt; J([&quot;Customer sees Initiated then Processed by bank&quot;])
+    I --&gt; J
+</pre></figure><figure id="d14"><figcaption>TO-BE (no FoodFlow AS-IS exists; designed from MoM-002 F-R12)</figcaption><pre class="mermaid">flowchart LR
+    A([&quot;Field executive visits restaurant&quot;]) --&gt; B[&quot;Collect FSSAI, PAN, GST, bank proof, signed agreement&quot;]
+    B --&gt; C[&quot;Ops creates account and records documents in admin&quot;]
+    C --&gt; D{&quot;All documents verified?&quot;}
+    D --&gt;|No| E[&quot;Request correction from restaurant&quot;]
+    E --&gt; B
+    D --&gt;|Yes| F[&quot;Upload menu with restaurant - photos optional&quot;]
+    F --&gt; G[&quot;Train staff on alert, accept, ready, stock toggle&quot;]
+    G --&gt; H{&quot;At least one complete category and test order passed?&quot;}
+    H --&gt;|No| F
+    H --&gt;|Yes| I([&quot;Go live&quot;])
+</pre></figure><figure id="d15"><figcaption>TO-BE</figcaption><pre class="mermaid">flowchart TB
+    subgraph Daily[&quot;Daily - COD&quot;]
+        A1([&quot;Rider collects COD cash on deliveries&quot;]) --&gt; A2[&quot;App tracks cash-in-hand&quot;]
+        A2 --&gt; A3{&quot;At limit of 2000?&quot;}
+        A3 --&gt;|Yes| A4[&quot;No COD offers until deposit&quot;]
+        A3 --&gt;|No| A5[&quot;Continue&quot;]
+        A6[&quot;Rider deposits by UPI at end of day&quot;] --&gt; A7[&quot;Finance records deposit&quot;]
+        A7 --&gt; A8{&quot;Variance zero?&quot;}
+        A8 --&gt;|No| A9([&quot;Flag rider - resolve before next COD offer&quot;])
+        A8 --&gt;|Yes| A10([&quot;Day reconciled&quot;])
+    end
+    subgraph Weekly[&quot;Weekly and twice weekly - payouts&quot;]
+        B1([&quot;Payout day&quot;]) --&gt; B2[&quot;Export statements CSV - gross, commission or fee, refunds, deductions, net&quot;]
+        B2 --&gt; B3[&quot;Finance reviews exceptions&quot;]
+        B3 --&gt; B4[&quot;Upload bank file - manual transfer&quot;]
+        B4 --&gt; B5[&quot;Mark paid&quot;]
+        B5 --&gt; B6([&quot;Statement sent - in dashboard from R1.1&quot;])
+    end
+</pre></figure></section><section id="FF-PM-004"><h2>FF-PM-004 – Activity Diagrams</h2><figure id="d16"><figcaption>AD-01 Checkout and Payment</figcaption><pre class="mermaid">flowchart TB
+    S((Start)) --&gt; A[&quot;Customer opens cart&quot;]
+    A --&gt; B[&quot;Recalculate bill - prices, stock, fees, taxes&quot;]
+    B --&gt; C{&quot;Item total at least minimum order value?&quot;}
+    C --&gt;|No| C1[&quot;Show shortfall, disable Pay&quot;] --&gt; A
+    C --&gt;|Yes| D{&quot;Bill changed since last shown?&quot;}
+    D --&gt;|Yes| D1[&quot;Show updated bill, require confirmation&quot;] --&gt; E
+    D --&gt;|No| E{&quot;Payment method&quot;}
+    E --&gt;|COD| F{&quot;Amount within COD cap and COD enabled for customer?&quot;}
+    F --&gt;|No| F1[&quot;Hide COD, ask to pay online&quot;] --&gt; E
+    F --&gt;|Yes| G[&quot;Create order PLACED&quot;] --&gt; Z((End - order placed))
+    E --&gt;|Online| H[&quot;Create order PAYMENT_PENDING with idempotency key&quot;]
+    H --&gt; I[&quot;Open gateway checkout&quot;]
+    I --&gt; J{&quot;Webhook received?&quot;}
+    J --&gt;|Success, signature and amount valid| G
+    J --&gt;|Failure| K[&quot;PAYMENT_FAILED, keep cart&quot;] --&gt; K1((End - retry possible))
+    J --&gt;|None after 2 min| L[&quot;Query gateway status&quot;]
+    L --&gt; M{&quot;Status&quot;}
+    M --&gt;|Success| G
+    M --&gt;|Failed| K
+    M --&gt;|Pending| N{&quot;15 min elapsed?&quot;}
+    N --&gt;|No| L
+    N --&gt;|Yes| O[&quot;PAYMENT_FAILED and auto-reverse any capture&quot;] --&gt; K1
+</pre></figure><figure id="d17"><figcaption>AD-02 Restaurant Acceptance and Preparation</figcaption><pre class="mermaid">flowchart TB
+    S((Start - order PLACED)) --&gt; A[&quot;Start 180 s acceptance timer&quot;]
+    A --&gt; FORK1[&quot;FORK&quot;]
+    FORK1 --&gt; B[&quot;Repeat alert every 10 s until acknowledged&quot;]
+    FORK1 --&gt; C[&quot;Ops list flags order at 2 min if not accepted&quot;]
+    B --&gt; D{&quot;Staff decision before timer ends?&quot;}
+    D --&gt;|No decision| E[&quot;Auto-cancel, full refund, count against restaurant&quot;] --&gt; Z1((End - cancelled))
+    D --&gt;|Reject with reason| F[&quot;Cancel, full refund, count against restaurant&quot;] --&gt; Z1
+    D --&gt;|Accept with prep time| G[&quot;Compute food-ready time and dispatch time&quot;]
+    G --&gt; H[&quot;Notify customer with ETA&quot;]
+    H --&gt; I{&quot;Prep running late?&quot;}
+    I --&gt;|Yes and not yet extended| J[&quot;Extend by 5 or 10 min, recompute ETA and dispatch&quot;] --&gt; K
+    I --&gt;|No or already extended| K[&quot;Food prepared and packed&quot;]
+    K --&gt; L[&quot;Mark food ready&quot;]
+    L --&gt; M[&quot;Re-time dispatch if rider not yet searching&quot;] --&gt; Z2((End - READY))
+</pre></figure><figure id="d18"><figcaption>AD-03 Dispatch (Rider Search)</figcaption><pre class="mermaid">flowchart TB
+    S((Start - dispatch time reached)) --&gt; A[&quot;Build list of eligible riders within 3 km&quot;]
+    A --&gt; B{&quot;Any candidates?&quot;}
+    B --&gt;|No| W[&quot;Wait 30 s and rebuild list&quot;] --&gt; T
+    B --&gt;|Yes| C[&quot;Rank by travel time - fallback straight-line x 1.4&quot;]
+    C --&gt; D[&quot;Offer to top candidate, 30 s timer&quot;]
+    D --&gt; E{&quot;Response&quot;}
+    E --&gt;|Accept| F[&quot;Assign rider, notify customer and restaurant&quot;] --&gt; Z((End - assigned))
+    E --&gt;|Decline or timeout| G[&quot;Exclude rider for 10 min for this order&quot;]
+    G --&gt; T{&quot;5 min since search start?&quot;}
+    T --&gt;|Yes, first time| U[&quot;Alert Ops - search continues&quot;] --&gt; R
+    T --&gt;|No| R{&quot;Food ready for 15 min with no rider?&quot;}
+    R --&gt;|Yes| V[&quot;Prompt Ops to cancel with full refund - restaurant paid&quot;] --&gt; Z2((End - Ops decides))
+    R --&gt;|No| A
+</pre></figure><figure id="d19"><figcaption>AD-04 Delivery with OTP and COD</figcaption><pre class="mermaid">flowchart TB
+    S((Start - rider assigned)) --&gt; A[&quot;Navigate to restaurant&quot;]
+    A --&gt; B[&quot;Tap Arrived&quot;]
+    B --&gt; C{&quot;Within 200 m geofence?&quot;}
+    C --&gt;|No| C1[&quot;Refuse pickup, show message&quot;] --&gt; B
+    C --&gt;|Yes| D[&quot;Collect food, tap Picked up&quot;]
+    D --&gt; FORK1[&quot;FORK&quot;]
+    FORK1 --&gt; E[&quot;Customer sees live location and OTP&quot;]
+    FORK1 --&gt; F[&quot;Rider navigates to customer&quot;]
+    E --&gt; JOIN1[&quot;JOIN&quot;]
+    F --&gt; JOIN1
+    JOIN1 --&gt; G{&quot;Customer reachable at door?&quot;}
+    G --&gt;|No| G1[&quot;Wait up to 10 min, 2 contact attempts via support relay&quot;]
+    G1 --&gt; G2{&quot;Reached?&quot;}
+    G2 --&gt;|No| G3[&quot;Ops marks undeliverable per BRU-41&quot;] --&gt; Z1((End - cancelled))
+    G2 --&gt;|Yes| H
+    G --&gt;|Yes| H{&quot;COD order?&quot;}
+    H --&gt;|Yes| I{&quot;Customer pays?&quot;}
+    I --&gt;|No| I1[&quot;Ops cancels - COD refusal rule, customer COD disabled&quot;] --&gt; Z1
+    I --&gt;|Yes| J[&quot;Record cash, update cash-in-hand&quot;] --&gt; K
+    H --&gt;|No| K[&quot;Enter customer OTP&quot;]
+    K --&gt; L{&quot;OTP valid?&quot;}
+    L --&gt;|Yes| M[&quot;DELIVERED, earnings updated, rating prompt&quot;] --&gt; Z2((End - delivered))
+    L --&gt;|No, under 3 tries| K
+    L --&gt;|No, 3 tries| N[&quot;Call Ops - override with reason&quot;] --&gt; M
+</pre></figure><figure id="d20"><figcaption>AD-05 Customer Cancellation</figcaption><pre class="mermaid">flowchart TB
+    S((Start - customer taps Cancel)) --&gt; A{&quot;Order state&quot;}
+    A --&gt;|PLACED| B[&quot;Refund 100 percent&quot;]
+    A --&gt;|ACCEPTED| C{&quot;Within 60 s grace?&quot;}
+    C --&gt;|Yes| B
+    C --&gt;|No| D[&quot;Show refund 0 and Contact support option&quot;]
+    D --&gt; E{&quot;Customer contacts support?&quot;}
+    E --&gt;|No| Z0((End - order continues))
+    E --&gt;|Yes| F{&quot;Support overrides?&quot;}
+    F --&gt;|No| Z0
+    F --&gt;|Yes, with reason| G[&quot;Cancel with override refund amount&quot;]
+    A --&gt;|READY or PICKED_UP| H[&quot;Cancel not offered - support only&quot;] --&gt; Z0
+    B --&gt; I[&quot;Customer confirms&quot;]
+    I --&gt; J[&quot;Cancel order, initiate refund, alert restaurant and rider&quot;]
+    G --&gt; J
+    J --&gt; Z((End - cancelled))
+</pre></figure></section><section id="FF-PM-005"><h2>FF-PM-005 – Use Case Diagrams</h2><figure id="d21"><figcaption>1. System Context – All Actors and Use Cases</figcaption><pre class="mermaid">flowchart LR
+    CUS((&quot;Customer&quot;))
+    RST((&quot;Restaurant staff&quot;))
+    RID((&quot;Delivery partner&quot;))
+    OPS((&quot;Ops / Support&quot;))
+    FIN((&quot;Finance&quot;))
+    PG((&quot;Payment gateway&quot;))
+    MAP((&quot;Maps service&quot;))
+    subgraph SYS[&quot;FoodFlow Platform - Pilot MVP&quot;]
+        UC01([&quot;UC-01 Register or log in&quot;])
+        UC02([&quot;UC-02 Discover and select restaurant&quot;])
+        UC03([&quot;UC-03 Place and pay for order&quot;])
+        UC04([&quot;UC-04 Process order&quot;])
+        UC05([&quot;UC-05 Assign rider&quot;])
+        UC06([&quot;UC-06 Deliver and track order&quot;])
+        UC07([&quot;UC-07 Cancel order&quot;])
+        UC08([&quot;UC-08 Report issue and get refund&quot;])
+        UC09([&quot;UC-09 Manage menu and store&quot;])
+        UC10([&quot;UC-10 Rate order&quot;])
+        UC11([&quot;UC-11 Operate and configure platform&quot;])
+        UC12([&quot;UC-12 Settle payouts and reconcile&quot;])
+    end
+    CUS --- UC01
+    CUS --- UC02
+    CUS --- UC03
+    CUS --- UC06
+    CUS --- UC07
+    CUS --- UC08
+    CUS --- UC10
+    RST --- UC01
+    RST --- UC04
+    RST --- UC09
+    RID --- UC01
+    RID --- UC05
+    RID --- UC06
+    OPS --- UC05
+    OPS --- UC07
+    OPS --- UC08
+    OPS --- UC11
+    FIN --- UC11
+    FIN --- UC12
+    UC03 --- PG
+    UC08 --- PG
+    UC02 --- MAP
+    UC05 --- MAP
+    UC06 --- MAP
+</pre></figure><figure id="d22"><figcaption>2. Customer Use Cases (with include / extend)</figcaption><pre class="mermaid">flowchart LR
+    CUS((&quot;Customer&quot;))
+    subgraph SYS[&quot;FoodFlow - Customer App&quot;]
+        L([&quot;Log in with OTP&quot;])
+        A([&quot;Set delivery address&quot;])
+        D([&quot;Discover restaurants&quot;])
+        S([&quot;Search and filter&quot;])
+        P([&quot;Place and pay for order&quot;])
+        B([&quot;Review itemised bill&quot;])
+        PR([&quot;Apply promo code - R1.1&quot;])
+        CO([&quot;Pay by COD&quot;])
+        T([&quot;Track order&quot;])
+        DA([&quot;Receive delay alert&quot;])
+        C([&quot;Cancel order&quot;])
+        R([&quot;Report issue&quot;])
+        RT([&quot;Rate order&quot;])
+    end
+    CUS --- L
+    CUS --- D
+    CUS --- P
+    CUS --- T
+    CUS --- C
+    CUS --- R
+    CUS --- RT
+    D -.-&gt;|includes| A
+    S -.-&gt;|extends| D
+    P -.-&gt;|includes| B
+    PR -.-&gt;|extends| P
+    CO -.-&gt;|extends| P
+    DA -.-&gt;|extends| T
+</pre></figure><figure id="d23"><figcaption>3. Restaurant and Delivery Partner Use Cases</figcaption><pre class="mermaid">flowchart LR
+    RST((&quot;Restaurant staff&quot;))
+    OWN((&quot;Restaurant owner&quot;))
+    RID((&quot;Delivery partner&quot;))
+    subgraph RD[&quot;Restaurant Dashboard&quot;]
+        R1([&quot;Acknowledge new order&quot;])
+        R2([&quot;Accept with prep time&quot;])
+        R3([&quot;Reject with reason&quot;])
+        R4([&quot;Extend prep time&quot;])
+        R5([&quot;Mark food ready&quot;])
+        R6([&quot;Toggle item stock&quot;])
+        R7([&quot;Open, close or pause store&quot;])
+        R8([&quot;Manage menu and prices&quot;])
+    end
+    subgraph RA[&quot;Rider App&quot;]
+        D1([&quot;Go online or offline&quot;])
+        D2([&quot;Respond to offer&quot;])
+        D3([&quot;Pick up order&quot;])
+        D4([&quot;Deliver with OTP&quot;])
+        D5([&quot;Collect COD cash&quot;])
+        D6([&quot;View earnings&quot;])
+    end
+    RST --- R1
+    RST --- R2
+    RST --- R3
+    RST --- R5
+    RST --- R6
+    RST --- R7
+    OWN --- R8
+    OWN -.-&gt;|inherits staff use cases| RST
+    R4 -.-&gt;|extends| R2
+    RID --- D1
+    RID --- D2
+    RID --- D3
+    RID --- D4
+    RID --- D6
+    D5 -.-&gt;|extends| D4
+</pre></figure><figure id="d24"><figcaption>4. Admin Use Cases</figcaption><pre class="mermaid">flowchart LR
+    OPS((&quot;Ops executive&quot;))
+    SUP((&quot;Support agent&quot;))
+    FIN((&quot;Finance executive&quot;))
+    SA((&quot;Super admin&quot;))
+    subgraph AP[&quot;Admin Panel&quot;]
+        A1([&quot;Monitor live orders&quot;])
+        A2([&quot;Assign or reassign rider&quot;])
+        A3([&quot;Cancel with cause code&quot;])
+        A4([&quot;Issue refund within limit&quot;])
+        A5([&quot;Approve refund above limit&quot;])
+        A6([&quot;Onboard and verify restaurant&quot;])
+        A7([&quot;Verify rider and record orientation&quot;])
+        A8([&quot;Configure zone, fees, limits&quot;])
+        A9([&quot;Export payouts and reconcile COD&quot;])
+        A10([&quot;Manage admin roles&quot;])
+        A11([&quot;Review audit log&quot;])
+    end
+    OPS --- A1
+    OPS --- A2
+    OPS --- A3
+    OPS --- A5
+    OPS --- A6
+    OPS --- A7
+    SUP --- A3
+    SUP --- A4
+    FIN --- A5
+    FIN --- A8
+    FIN --- A9
+    SA --- A10
+    SA --- A11
+    A5 -.-&gt;|extends| A4
+</pre></figure></section><section id="FF-PM-006"><h2>FF-PM-006 – Exception Handling Flows</h2><figure id="d25"><figcaption>EX-01 Failed Payment</figcaption><pre class="mermaid">flowchart TB
+    A([&quot;Customer taps Pay&quot;]) --&gt; B[&quot;Order PAYMENT_PENDING&quot;]
+    B --&gt; C{&quot;Gateway outcome&quot;}
+    C --&gt;|Failure webhook| D[&quot;PAYMENT_FAILED - show reason, keep cart, offer retry or COD if eligible&quot;]
+    C --&gt;|No webhook 2 min| E[&quot;Poll gateway status&quot;]
+    E --&gt; F{&quot;Result&quot;}
+    F --&gt;|Success| G([&quot;PLACED - continue normal flow&quot;])
+    F --&gt;|Failed| D
+    F --&gt;|Still pending| H{&quot;15 min elapsed?&quot;}
+    H --&gt;|No| E
+    H --&gt;|Yes| I[&quot;PAYMENT_FAILED - auto-reverse any capture&quot;]
+    I --&gt; J[&quot;Notify customer by push and SMS: refund initiated&quot;]
+    J --&gt; K([&quot;Finance sees in refund register&quot;])
+    C --&gt;|Duplicate success webhook| L([&quot;Ignored - idempotency key&quot;])
+</pre></figure><figure id="d26"><figcaption>EX-02 Restaurant Rejection or Timeout</figcaption><pre class="mermaid">flowchart TB
+    A([&quot;Order PLACED&quot;]) --&gt; B{&quot;Restaurant response in 180 s&quot;}
+    B --&gt;|Reject with reason| C[&quot;CANCELLED - cause restaurant&quot;]
+    B --&gt;|No response| D[&quot;Auto-cancel - cause restaurant timeout&quot;]
+    C --&gt; E[&quot;Full refund initiated&quot;]
+    D --&gt; E
+    E --&gt; F[&quot;Customer notified with refund info and suggestion of similar open restaurants&quot;]
+    F --&gt; G[&quot;Count against restaurant this week&quot;]
+    G --&gt; H{&quot;More than 3 this week?&quot;}
+    H --&gt;|Yes| I([&quot;Penalty and Ops review&quot;])
+    H --&gt;|No| J([&quot;Logged for KPI-04&quot;])
+    K([&quot;Acceptance rate below 80 percent this week&quot;]) --&gt; L([&quot;Ops review&quot;])
+</pre></figure><figure id="d27"><figcaption>EX-03 Delivery Partner Unavailable</figcaption><pre class="mermaid">flowchart TB
+    A([&quot;Dispatch search started&quot;]) --&gt; B{&quot;Rider accepted?&quot;}
+    B --&gt;|Yes| Z([&quot;Normal flow&quot;])
+    B --&gt;|No after 5 min| C[&quot;Ops alert - search continues&quot;]
+    C --&gt; D{&quot;Ops action&quot;}
+    D --&gt;|Manual assign| Z
+    D --&gt;|Call riders on break| B
+    D --&gt;|Wait| E{&quot;Food ready 15 min, still no rider?&quot;}
+    E --&gt;|No| B
+    E --&gt;|Yes| F[&quot;Ops prompted to cancel&quot;]
+    F --&gt; G[&quot;CANCELLED - cause no rider&quot;]
+    G --&gt; H[&quot;Customer refunded 100 percent&quot;]
+    G --&gt; I[&quot;Restaurant still paid for food&quot;]
+    G --&gt; J([&quot;Cost to FoodFlow - logged for supply planning&quot;])
+    K([&quot;Assigned rider goes offline before pickup&quot;]) --&gt; L[&quot;Return order to search, flag Ops&quot;] --&gt; B
+</pre></figure><figure id="d28"><figcaption>EX-04 Order Cancellation (consolidated view)</figcaption><pre class="mermaid">flowchart LR
+    A([&quot;Cancellation request&quot;]) --&gt; B{&quot;Who and when&quot;}
+    B --&gt;|Customer, before acceptance| R1[&quot;100 percent refund - BRU-20&quot;]
+    B --&gt;|Customer, within 60 s of acceptance| R1b[&quot;100 percent refund - BRU-22&quot;]
+    B --&gt;|Customer, after grace| R2[&quot;0 percent unless support override - BRU-23&quot;]
+    B --&gt;|Restaurant, any stage| R3[&quot;100 percent - restaurant bears cost - BRU-24&quot;]
+    B --&gt;|Ops, no rider| R4[&quot;100 percent - FoodFlow bears, restaurant paid - BRU-25&quot;]
+    B --&gt;|Ops, after pickup incident| R5[&quot;100 percent - FoodFlow bears - BRU-26&quot;]
+    B --&gt;|Ops, COD refused| R6[&quot;No refund needed - FoodFlow bears, COD disabled - BRU-31&quot;]
+    B --&gt;|Ops, customer unreachable| R7[&quot;Prepaid no refund - BRU-41&quot;]
+    R1 --&gt; N[&quot;Notify customer, restaurant with alert, rider if assigned&quot;]
+    R1b --&gt; N
+    R2 --&gt; N
+    R3 --&gt; N
+    R4 --&gt; N
+    R5 --&gt; N
+    R6 --&gt; N
+    R7 --&gt; N
+    N --&gt; L([&quot;Log cause code, rule, cost bearer for KPI-08&quot;])
+</pre></figure><figure id="d29"><figcaption>EX-05 Refund Request (complaint)</figcaption><pre class="mermaid">flowchart TB
+    A([&quot;Customer reports issue within 24 h&quot;]) --&gt; B[&quot;Issue created, linked to order and items&quot;]
+    B --&gt; C[&quot;Support reviews - photo, order history, restaurant notes&quot;]
+    C --&gt; D{&quot;Valid?&quot;}
+    D --&gt;|No| E([&quot;Reject with reason - customer notified&quot;])
+    D --&gt;|Yes| F{&quot;Within support limit 300?&quot;}
+    F --&gt;|No| G[&quot;Ops or Finance approval&quot;]
+    G --&gt; H
+    F --&gt;|Yes| H[&quot;Approve item-level refund with cause&quot;]
+    H --&gt; I{&quot;Original payment&quot;}
+    I --&gt;|Online| J[&quot;Gateway refund&quot;]
+    I --&gt;|COD| K[&quot;Collect UPI or bank details - Finance pays&quot;]
+    J --&gt; L{&quot;Refund API succeeds?&quot;}
+    L --&gt;|Yes| M([&quot;Status visible to customer&quot;])
+    L --&gt;|No| N[&quot;Retry automatically&quot;]
+    N --&gt; O{&quot;3 failures within 24 h?&quot;}
+    O --&gt;|No| L
+    O --&gt;|Yes| P([&quot;Finance pays by bank transfer - BRU-47&quot;])
+    K --&gt; M
+</pre></figure><figure id="d30"><figcaption>EX-06 Delayed Delivery</figcaption><pre class="mermaid">flowchart TB
+    A([&quot;Status change or 2-min timer during trip&quot;]) --&gt; B[&quot;Recalculate ETA&quot;]
+    B --&gt; C{&quot;New ETA more than 10 min later than last notified?&quot;}
+    C --&gt;|No| D([&quot;No message&quot;])
+    C --&gt;|Yes| E[&quot;Push to customer with new ETA and reason category&quot;]
+    E --&gt; F[&quot;Flag Late on Ops list&quot;]
+    F --&gt; G{&quot;Cause&quot;}
+    G --&gt;|Restaurant slow| H[&quot;Ops calls restaurant&quot;]
+    G --&gt;|No rider| I[&quot;See EX-03&quot;]
+    G --&gt;|Rider stuck or lost| J[&quot;Ops calls rider via app details&quot;]
+    H --&gt; K([&quot;Logged for KPI-09&quot;])
+    I --&gt; K
+    J --&gt; K
+</pre></figure><figure id="d31"><figcaption>EX-07 Customer Unreachable at Door</figcaption><pre class="mermaid">flowchart TB
+    A([&quot;Rider arrives at drop&quot;]) --&gt; B[&quot;Customer not at door&quot;]
+    B --&gt; C[&quot;Support-relayed call - attempt 1&quot;]
+    C --&gt; D{&quot;Reached?&quot;}
+    D --&gt;|Yes| Z([&quot;Deliver normally&quot;])
+    D --&gt;|No| E[&quot;Wait - up to 10 min total&quot;]
+    E --&gt; F[&quot;Attempt 2&quot;]
+    F --&gt; G{&quot;Reached?&quot;}
+    G --&gt;|Yes| Z
+    G --&gt;|No| H[&quot;Ops marks undeliverable&quot;]
+    H --&gt; I{&quot;Payment&quot;}
+    I --&gt;|Prepaid| J([&quot;No refund - BRU-41 - legal wording check&quot;])
+    I --&gt;|COD| K([&quot;COD refusal rule BRU-31&quot;])
+</pre></figure><figure id="d32"><figcaption>EX-08 Rider Emergency after Pickup</figcaption><pre class="mermaid">flowchart TB
+    A([&quot;Rider emergency - accident or vehicle failure&quot;]) --&gt; B[&quot;Rider calls Ops helpline - SOS button in R1.1&quot;]
+    B --&gt; C[&quot;Ops checks rider safety first&quot;]
+    C --&gt; D{&quot;Can order still be delivered?&quot;}
+    D --&gt;|Reassign possible and food OK| E[&quot;Ops reassigns nearby rider&quot;] --&gt; Z([&quot;Delivered late - EX-06&quot;])
+    D --&gt;|No| F[&quot;Cancel - BRU-26 - 100 percent refund, restaurant paid&quot;]
+    F --&gt; G([&quot;Incident record - insurance claim if applicable&quot;])
+</pre></figure></section><section id="FF-PM-007"><h2>FF-PM-007 – BPMN-Style Process Documentation</h2><figure id="d33"><figcaption>1. Process Architecture</figcaption><pre class="mermaid">flowchart LR
+    L0[&quot;L0 Operate the FoodFlow marketplace&quot;]
+    L0 --&gt; P1[&quot;P1 Order-to-Delivery&quot;]
+    L0 --&gt; P2[&quot;P2 Issue-to-Resolution&quot;]
+    L0 --&gt; P3[&quot;P3 Onboard-to-Live&quot;]
+    L0 --&gt; P4[&quot;P4 Collect-to-Pay&quot;]
+    L0 --&gt; P5[&quot;P5 Configure-and-Govern&quot;]
+    P1 --&gt; P11[&quot;P1.1 Checkout and payment&quot;]
+    P1 --&gt; P12[&quot;P1.2 Restaurant acceptance&quot;]
+    P1 --&gt; P13[&quot;P1.3 Dispatch&quot;]
+    P1 --&gt; P14[&quot;P1.4 Delivery&quot;]
+</pre></figure><figure id="d34"><figcaption>4. BPMN-Like Diagram – P2 Issue-to-Resolution</figcaption><pre class="mermaid">flowchart LR
+    subgraph POOL1[&quot;Pool - Customer&quot;]
+        S((&quot;Start - issue noticed&quot;)) --&gt; C1[&quot;Report issue with photo&quot;]
+        C9((&quot;End - notified&quot;))
+    end
+    subgraph POOL2[&quot;Pool - FoodFlow&quot;]
+        subgraph LP[&quot;Lane - Platform&quot;]
+            P1[&quot;Create ticket&quot;]
+            P5{&quot;Payment type&quot;}
+            P6[&quot;Gateway refund&quot;]
+            P7{&quot;Refund OK?&quot;}
+            P8{{&quot;Timer - retry&quot;}}
+        end
+        subgraph LS[&quot;Lane - Support&quot;]
+            S1[&quot;Review evidence&quot;]
+            S2{&quot;Valid?&quot;}
+            S3{&quot;Up to 300?&quot;}
+            S4[&quot;Approve refund&quot;]
+        end
+        subgraph LF[&quot;Lane - Finance&quot;]
+            F1[&quot;Approve above limit&quot;]
+            F2[&quot;Bank transfer&quot;]
+        end
+    end
+    C1 -.-&gt;|message| P1
+    P1 --&gt; S1 --&gt; S2
+    S2 --&gt;|No| C9
+    S2 --&gt;|Yes| S3
+    S3 --&gt;|Yes| S4
+    S3 --&gt;|No| F1 --&gt; S4
+    S4 --&gt; P5
+    P5 --&gt;|Online| P6 --&gt; P7
+    P5 --&gt;|COD| F2
+    P7 --&gt;|Yes| C9
+    P7 --&gt;|No, under 3 tries| P8 --&gt; P6
+    P7 --&gt;|No, 3 tries| F2
+    F2 -.-&gt;|message| C9
+</pre></figure><figure id="d35"><figcaption>5. BPMN-Like Diagram – P4 Collect-to-Pay</figcaption><pre class="mermaid">flowchart LR
+    subgraph PL[&quot;Pool - FoodFlow&quot;]
+        subgraph LPL[&quot;Lane - Platform&quot;]
+            T{{&quot;Timer - payout cycle close&quot;}} --&gt; A1[&quot;Close weekly cycle&quot;]
+            A1 --&gt; AND1{&quot;AND&quot;}
+            AND1 --&gt; A2[&quot;Restaurant statements&quot;]
+            AND1 --&gt; A3[&quot;Rider statements incl. COD held&quot;]
+        end
+        subgraph LFI[&quot;Lane - Finance&quot;]
+            A2 --&gt; J{&quot;AND join&quot;}
+            A3 --&gt; J
+            J --&gt; F1[&quot;Reconcile gateway and COD&quot;]
+            F1 --&gt; X{&quot;Exceptions?&quot;}
+            X --&gt;|Yes| F2[&quot;Investigate, adjust with note&quot;] --&gt; F1
+            X --&gt;|No| F3[&quot;Approve, export bank file&quot;]
+        end
+    end
+    subgraph BK[&quot;Pool - Bank&quot;]
+        B1[&quot;Execute transfers&quot;] --&gt; E((&quot;End - paid&quot;))
+    end
+    F3 -.-&gt;|bank file| B1
+    E -.-&gt;|statement message| R((&quot;Restaurants and riders notified&quot;))
+</pre></figure></section><section id="FF-PM-008"><h2>FF-PM-008 – Customer Screen Flow</h2><figure id="d36"><figcaption>1. Screen Flow Diagram</figcaption><pre class="mermaid">flowchart TB
+    S01[&quot;S01 Splash&quot;] --&gt; D1{&quot;Session valid?&quot;}
+    D1 --&gt;|Yes| S03
+    D1 --&gt;|No| S02[&quot;S02 Login - phone and OTP&quot;]
+    S02 --&gt; D2{&quot;New user?&quot;}
+    D2 --&gt;|Yes| S02b[&quot;S02b Name and location permission&quot;] --&gt; S03
+    D2 --&gt;|No| S03[&quot;S03 Home - address, restaurant list&quot;]
+    S03 --&gt; S03a[&quot;S03a Search and filter&quot;]
+    S03a --&gt; S04
+    S03 --&gt; S04[&quot;S04 Restaurant selection list&quot;]
+    S04 --&gt; S05[&quot;S05 Restaurant details&quot;]
+    S05 --&gt; S06[&quot;S06 Menu - categories, items, add&quot;]
+    S06 --&gt; S07[&quot;S07 Cart&quot;]
+    S07 --&gt; S08[&quot;S08 Checkout - address, bill, payment method&quot;]
+    S08 --&gt; S09[&quot;S09 Payment - gateway sheet&quot;]
+    S09 --&gt; D3{&quot;Payment result&quot;}
+    D3 --&gt;|Failed| S09x[&quot;S09x Payment failed - retry or COD&quot;] --&gt; S08
+    D3 --&gt;|Success or COD| S10[&quot;S10 Order confirmation&quot;]
+    S10 --&gt; S11[&quot;S11 Waiting for rider - restaurant preparing&quot;]
+    S11 --&gt; S12[&quot;S12 Live tracking&quot;]
+    S12 --&gt; S13[&quot;S13 Delivered - OTP shown until delivered&quot;]
+    S13 --&gt; S14[&quot;S14 Rating&quot;]
+    S14 --&gt; S03
+    S11 -.-&gt;|cancel| SX1[&quot;SX1 Cancel order - shows refund amount&quot;]
+    S12 -.-&gt;|issue| SX2[&quot;SX2 Help and report issue&quot;]
+    S13 -.-&gt;|issue within 24 h| SX2
+    S10 -.-&gt;|restaurant rejects| SX3[&quot;SX3 Order cancelled - refund info, suggestions&quot;]
+    SX3 --&gt; S03
+</pre></figure></section>
+<script type="module">
+ import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+ mermaid.initialize({startOnLoad:true, securityLevel:"strict", flowchart:{useMaxWidth:true}});
+</script>
+</body></html>

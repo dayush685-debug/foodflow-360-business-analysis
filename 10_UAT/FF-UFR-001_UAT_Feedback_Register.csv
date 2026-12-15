@@ -1,0 +1,31 @@
+﻿Feedback ID,Date,Group,Participant,UAT case,Feedback (as said),Classification,Criticality,Decision / disposition,Link,Owner,Status
+UFB-01,22-Feb,Customer,C1,UAT-02,"""₹387 on the bill and ₹387 on UPI. Other apps add things at the end.""",Positive,–,Confirms BR-03 / BO-01 (52 % of surveyed customers named surprise fees),–,–,Noted
+UFB-02,22-Feb,Customer,C1,UAT-01,"""Home took a second longer on my phone the first time; after that it was fine.""",Decision needed,Minor,Evidence for OI-02: 1 of 5 customers noticed; none abandoned,OI-02 / DEF-018,Sponsor + CTO,Open – Gate 10
+UFB-03,22-Feb,Customer,C1,UAT-21,"""I cancelled at about 70 seconds and got nothing back. Nothing told me free cancellation had ended.""",Change request,Minor,Works as specified (BRU-23 shows ₹0 before confirm). Countdown on the order screen logged as CHG-10,CHG-10,PO,Logged – R1.1 assessment
+UFB-04,22-Feb,Customer,C2,UAT-01,"""Can I order lunch now for tomorrow?""",Change request,–,Already decided: CHG-04 (scheduled orders) is Phase 2 with a demand trigger. Counted as 1 data point,CHG-04,PO,Closed – existing decision
+UFB-05,22-Feb,Customer,C5,UAT-02,"""Where do I put a promo code?""",Planned – R1.1,–,BR-10 / US-011 is R1.1 (Should),US-011,–,Closed – planned
+UFB-06,22-Feb,Customer,C4,UAT-04,"""Can I tip the rider?""",Out of scope,–,BR-30 Won't have this release; revisit after pilot rider feedback,BR-30,–,Closed – out of scope
+UFB-07,22-Feb,Customer,C3,UAT-29,"""I pressed Submit twice and it said error, but my rating was there.""",Defect,Minor,Fix in hypercare (button not disabled after first tap),UDEF-08,PO,Deferred – hypercare
+UFB-08,22-Feb,Customer,C3,UAT-14,"""Good that cash is there. Otherwise my son has to pay for me.""",Positive,–,Confirms D-03 (COD with cap),–,–,Noted
+UFB-09,22-Feb,Restaurant,RA,UAT-05,"""My tablet went to sleep and I never heard the order.""",Defect,Critical,Fix before sign-off: keep the screen awake while the dashboard is open; warn if the browser can't,UDEF-01,CTO,Closed – fixed RC2.2
+UFB-10,22-Feb,Restaurant,RA,UAT-20,"""The customer cancelled 50 seconds after I accepted; the naan was already in the tandoor. Who pays me?""",Decision needed,Major,Expected behaviour undefined: D-16 / DQ-21. Positions recorded (DIS-01); options to Sponsor,D-16,Sponsor + Finance,Open – Gate 10
+UFB-11,22-Feb,Restaurant,RB,UAT-06,"""Three brands means three logins on three tabs.""",Out of scope,–,BR-28 Won't have; workaround (separate logins) confirmed workable by RB,BR-28,–,Closed – out of scope
+UFB-12,22-Feb,Restaurant,RB,UAT-06,"""We need the kitchen ticket printed.""",Planned – R1.1,–,CHG-03 under assessment for R1.1; tablet-in-kitchen workaround,CHG-03,Ops,Closed – planned
+UFB-13,22-Feb,Restaurant,RB,UAT-06,"""'Recieved' is spelled wrong.""",Defect,Cosmetic,Fix in hypercare,UDEF-06,PO,Deferred – hypercare
+UFB-14,22-Feb,Restaurant,RC,UAT-32,"""One tap and the laddoo is off. That's what I wanted.""",Positive,–,Confirms F-R4 (out-of-stock skipped in rush),–,–,Noted
+UFB-15,22-Feb,Restaurant,RC,UAT-32,"""Can I say only 5 boxes are left?""",Change request,–,New: stock quantity per item. Logged CHG-11,CHG-11,PO,Logged – R1.1 assessment
+UFB-16,22-Feb,Rider,D1,UAT-08,"""Now I see drop distance and money before I accept.""",Positive,–,Confirms F-D2 / BR-17,–,–,Noted
+UFB-17,22-Feb,Rider,D2,UAT-09,"""30 seconds is short when I'm riding.""",Works as designed,–,AC-038-01 / BRU-13 (configurable). Keep 30 s; Ops monitors offer time-outs in the first 2 pilot weeks,BRU-13,Ops,Closed – monitor in pilot
+UFB-18,22-Feb,Rider,D3,UAT-12,"""The customer wrote 'opposite Shiv temple' but my app shows only the street.""",Requirement gap,Major,Fix in UAT (display only; data already captured). CHG-06 deferral relied on this field. New AC-039-05,UDEF-02,PO + CTO,Closed – fixed RC2.2
+UFB-19,22-Feb,Rider,D3,UAT-12,"""Let customers write 'call at the gate'.""",Planned – R1.1,–,CHG-06 (delivery instructions) approved for R1.1,CHG-06,–,Closed – planned
+UFB-20,22-Feb,Rider,D4,UAT-11,"""Hindi would be easier.""",Planned – R1.1,–,"BR-21 / US-043 R1.1. All 5 riders completed their tasks without help, so not a blocker (DIS-03). Action: Hindi quick-reference card for orientation",US-043,Ops,Closed – planned + training
+UFB-21,23-Feb,Rider,D5,UAT-36,"""If I deposit ₹50 less by mistake, will my whole payout stop?""",Decision needed,Major,Expected behaviour undefined: D-14. Positions recorded (DIS-02); options to Sponsor,D-14,Sponsor + Legal,Open – Gate 10
+UFB-22,23-Feb,Rider,D1,UAT-35,"""Earnings show ₹45.0 – looks wrong.""",Defect,Cosmetic,Amount is correct; format fix in hypercare,UDEF-07,PO,Deferred – hypercare
+UFB-23,23-Feb,Ops,Pooja,UAT-37,"""Every refresh clears my 'Late' filter. At peak I lose my place.""",Defect,Major,Fix before sign-off (AC-051-04),UDEF-04,CTO,Closed – fixed RC2.3
+UFB-24,23-Feb,Ops,Vikram,UAT-40,"""Changing the COD cap without calling developers is what we needed.""",Positive,–,Confirms BR-24 / BO-07b,–,–,Noted
+UFB-25,23-Feb,Support,Meera,UAT-26,"""Give me a list of standard refund reasons instead of typing.""",Change request,–,New: reason pick-list for Support refunds. Logged CHG-12,CHG-12,PO,Logged – R1.1 assessment
+UFB-26,23-Feb,Finance,Priya,UAT-42,"""Amounts come out as text with ₹. I can't total them in Excel.""",Defect,Major,"Fix before sign-off: numeric columns, currency in the header",UDEF-03,CTO,Closed – fixed RC2.3
+UFB-27,24-Feb,Finance,Priya,UAT-45,"""The 00:20 order has yesterday's invoice date.""",Defect,Critical,Fix before sign-off: legal document (GST invoice date),UDEF-05,CTO,Closed – fixed RC2.3
+UFB-28,23-Feb,Finance,Priya,UAT-42,"""I still want the per-order GST column.""",Change request,–,"Already logged as CHG-09 (R1.1, with CHG-08)",CHG-09,PO,Closed – existing CR
+UFB-29,24-Feb,Ops,Vikram,UAT-46,"""Can we see the KPIs on a screen instead of exports?""",Planned – R1.1,–,BR-31 / US-060 KPI dashboard is R1.1; exports used for the first pilot weeks,US-060,–,Closed – planned
+UFB-30,22-Feb,Ops,Pooja,UAT-13,"""It took me a while to find the OTP override.""",Training,Minor,Add to the Ops guide and the Phase 11 training session,Ops guide,BA,Open – Phase 11 training

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF-UX-004 High-Level UI Layouts – FoodFlow Pilot MVP</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",system-ui,sans-serif;color:#222;background:#fafafa;margin:0;padding:24px 32px;font-size:13px;max-width:1300px}
+  h1{font-size:22px;margin:0 0 4px} h2{font-size:18px;margin:36px 0 10px;border-bottom:2px solid #ddd;padding-bottom:6px}
+  .meta,.spec{border-collapse:collapse;font-size:12px;background:#fff} .meta td,.spec td,.spec th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top} .spec th{background:#eee}
+  .grid{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+  figure{margin:0} figcaption{font-size:12px;margin-top:8px;max-width:300px;line-height:1.45} figcaption>b{display:block;font-size:13px}
+  .ph{width:240px;height:480px;border:2px solid #222;border-radius:22px;background:#fff;display:flex;flex-direction:column;padding:22px 8px 8px;gap:6px}
+  .dk{width:620px;height:360px;border:2px solid #222;border-radius:6px;background:#fff;display:flex}
+  .z{border:1.5px dashed #888;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#444;background:#f4f4f4;padding:4px}
+  .z b{display:block;font-size:12px;color:#222}
+  .k{background:#e2e2e2}
+</style>
+</head>
+<body>
+<h1>FoodFlow Pilot MVP – High-Level UI Layouts</h1>
+<table class="meta">
+  <tr><td>Document ID</td><td>FF-UX-004</td><td>Version</td><td>1.0 – Submitted for Gate 6</td></tr>
+  <tr><td>Owner</td><td>Ayush Dubey, BA (with Sana Sheikh, UX – fictional)</td><td>Status</td><td><b>Approved – Gate 6 (15-Dec-2026)</b> – simulated approval</td></tr>
+  <tr><td>Created</td><td>15-Dec-2026 (project calendar: Week 6)</td><td>Related</td><td>FF-UX-001 inventory · FF-UX-003 wireframes · SRS §3.1 UI-01 – UI-06 · NFR-ACC-01, NFR-LOC-01/02</td></tr>
+</table>
+<p>High-level layouts are the <b>reusable page templates</b> every screen is built from. They give the 60 screens a consistent structure, let developers build shared components once, and let the 29 non-wireframed screens be specified as "template + content" instead of a new drawing each. Dashed zones = layout regions; dark zones = fixed (always visible) regions.</p>
+
+<h2>1. Mobile Templates (customer and rider apps · 360 dp)</h2>
+<div class="grid">
+<figure><div class="ph">
+  <div class="z k" style="height:44px"><b>Top bar</b>context: address / title</div>
+  <div class="z" style="height:36px">Filters / chips (optional)</div>
+  <div class="z" style="flex:1"><b>Scrolling list</b>cards · empty state · loading skeleton</div>
+  <div class="z k" style="height:44px"><b>Bottom tab bar</b>4 tabs max</div>
+</div><figcaption><b>M1 · List / browse</b>CUS-S03, S03a, S04, S15 · RID-D09. Active-order strip sits above the tab bar.</figcaption></figure>
+
+<figure><div class="ph">
+  <div class="z k" style="height:40px"><b>Top bar</b>← back · title · help</div>
+  <div class="z" style="height:110px"><b>Hero / summary</b>status, ETA, map or image</div>
+  <div class="z" style="flex:1"><b>Detail content</b>sections in priority order</div>
+  <div class="z k" style="height:52px"><b>Sticky primary action</b>one button, ≥ 48 dp</div>
+</div><figcaption><b>M2 · Detail + sticky action</b>CUS-S05/06, S07, S08, S10–S13 · RID-D05, D07, D08. Exactly one primary action (NAV-04).</figcaption></figure>
+
+<figure><div class="ph" style="background:#ddd">
+  <div class="z" style="flex:1;background:#d0d0d0">Underlying screen (dimmed)</div>
+  <div class="z" style="height:210px;background:#fff;border-style:solid;border-color:#222"><b>Bottom sheet</b>title · consequence (₹, time) · required input · secondary + primary buttons</div>
+</div><figcaption><b>M3 · Decision sheet</b>CUS-SX1 cancel, S07 replace cart, S06a customise · RID-D04 offer. Used for any money-moving or destructive decision (UI-04).</figcaption></figure>
+
+<figure><div class="ph">
+  <div class="z k" style="height:40px"><b>Top bar</b></div>
+  <div class="z" style="height:120px"><b>Status illustration + message</b>what happened</div>
+  <div class="z" style="height:70px"><b>Reassurance box</b>money / next step</div>
+  <div class="z" style="flex:1">space</div>
+  <div class="z k" style="height:100px"><b>Recovery actions</b>primary · secondary · text link</div>
+</div><figcaption><b>M4 · Outcome / error</b>CUS-S09x, SX3, S10 · RID-D11. Always says what happened and what to do next (UI-05).</figcaption></figure>
+</div>
+
+<h2>2. Web Templates (restaurant dashboard · admin panel)</h2>
+<div class="grid">
+<figure><div class="dk">
+  <div class="z k" style="width:120px;margin:6px"><b>Sidebar</b>role-filtered menu</div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:6px;padding:6px 6px 6px 0">
+    <div class="z k" style="height:40px"><b>Global alert band</b>new order / critical (overlays all pages)</div>
+    <div class="z" style="height:34px">Page title · status control · filters</div>
+    <div style="flex:1;display:flex;gap:6px"><div class="z" style="flex:1"><b>Column</b>New</div><div class="z" style="flex:1"><b>Column</b>Preparing</div><div class="z" style="flex:1"><b>Column</b>Ready</div><div class="z" style="flex:1"><b>Column</b>Picked up</div></div>
+  </div></div><figcaption style="max-width:620px"><b>W1 · Queue board</b>RES-R02. Columns map 1:1 to order states (SRS §6); cards move automatically.</figcaption></figure>
+
+<figure><div class="dk">
+  <div class="z k" style="width:120px;margin:6px"><b>Sidebar</b></div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:6px;padding:6px 6px 6px 0">
+    <div class="z k" style="height:34px"><b>Alert band</b>needs-action items</div>
+    <div class="z" style="height:34px">Title · filter chips · search</div>
+    <div style="flex:1;display:flex;gap:6px"><div class="z" style="flex:2"><b>Data table</b>sortable · flags column · paging</div><div class="z" style="flex:1"><b>Side panel</b>detail / edit / approve</div></div>
+    <div class="z" style="height:34px">Bulk / export actions (right-aligned)</div>
+  </div></div><figcaption style="max-width:620px"><b>W2 · Table + side panel</b>ADM-A02, A04, A05, A06, A09, A10, A12, A14 · RES-R05/R06. Side panel avoids losing the list context.</figcaption></figure>
+
+<figure><div class="dk">
+  <div class="z k" style="width:120px;margin:6px"><b>Sidebar</b></div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:6px;padding:6px 6px 6px 0">
+    <div class="z" style="height:40px"><b>Record header</b>← · ID · status badges · action buttons</div>
+    <div style="flex:1;display:flex;gap:6px"><div class="z" style="flex:1"><b>Timeline / facts</b></div><div class="z" style="flex:1"><b>Action panel</b>cause code · consequence · reason · confirm</div></div>
+  </div></div><figcaption style="max-width:620px"><b>W3 · Record detail</b>ADM-A03 · RES-R04. Consequences shown before confirming (UI-04).</figcaption></figure>
+
+<figure><div class="dk" style="background:#e6e6e6">
+  <div class="z" style="width:120px;margin:6px;background:#d6d6d6">Sidebar</div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="z" style="width:320px;height:240px;background:#fff;border-style:solid;border-color:#222"><b>Modal dialog</b>title · current vs new value · allowed range · reason (required) · effect note · Cancel / Save</div></div>
+</div><figcaption style="max-width:620px"><b>W4 · Modal form</b>RES-R03 accept/reject · ADM-A07 config edit. Every save audit-logged (US-059).</figcaption></figure>
+</div>
+
+<h2>3. Layout Foundations (to be refined in hi-fi)</h2>
+<table class="spec">
+<tr><th>Area</th><th>Mobile (customer, rider)</th><th>Web (restaurant, admin)</th></tr>
+<tr><td>Baseline</td><td>360 × 640 dp; tested down to 320 dp width</td><td>Restaurant: 1024 px tablet landscape minimum; Admin: 1280 px</td></tr>
+<tr><td>Grid / spacing</td><td>4-column, 16 dp margins, 8 dp spacing scale</td><td>12-column, 24 px gutters, 8 px spacing scale</td></tr>
+<tr><td>Touch / click targets</td><td>≥ 48 dp (UI-03); rider primary buttons full width, 56 dp</td><td>≥ 32 px; restaurant touch-screen buttons ≥ 44 px</td></tr>
+<tr><td>Type scale (proposal)</td><td>Body 14, small 12, title 18, key numbers (ETA, ₹ to collect) 24–28</td><td>Body 14, table 13, page title 18, alert band 18 bold</td></tr>
+<tr><td>Contrast / scaling</td><td colspan="2">WCAG 2.1 AA contrast; layouts survive 130 % system font scaling without truncating money or ETA (NFR-ACC-01)</td></tr>
+<tr><td>Colour use</td><td colspan="2">Colour never the only signal: veg/non-veg symbol + label (UI-06); alerts use icon + text + colour; status badges use text</td></tr>
+<tr><td>Localisation</td><td>Rider strings sized for Hindi (≈ 30 % longer); no text in images (NFR-LOC-02)</td><td>₹ with Indian digit grouping (₹1,45,000); IST; DD-MMM dates (NFR-LOC-01)</td></tr>
+<tr><td>Standard states</td><td colspan="2">Every data screen defines: loading (skeleton), empty (with next step), error (what + what next), offline (banner, last known state), permission-denied (role)</td></tr>
+</table>
+
+<h2>4. Shared Component List (build once)</h2>
+<table class="spec">
+<tr><th>Component</th><th>Used in</th><th>Key rule</th></tr>
+<tr><td>Restaurant card</td><td>CUS-S03, S03a, S04</td><td>Rating or "NEW", ETA range, fee; closed variant greyed</td></tr>
+<tr><td>Menu item row</td><td>CUS-S05/06</td><td>Veg marker + label; out-of-stock disabled; ADD / stepper</td></tr>
+<tr><td>Bill breakdown</td><td>CUS-S08, S13, ADM-A03</td><td>Lines per SRS §5.1, rounding line, same component everywhere so totals never differ</td></tr>
+<tr><td>Status timeline</td><td>CUS-S11, ADM-A03</td><td>One step per order state; timestamps</td></tr>
+<tr><td>OTP input / display</td><td>CUS-S02, S12 · RID-D08</td><td>Auto-advance, paste support, numeric keypad</td></tr>
+<tr><td>Countdown</td><td>RES-R02/R03, RID-D04, D11, CUS-SX1</td><td>Server-time based (not device clock) so it matches the rule timers</td></tr>
+<tr><td>Decision sheet / modal</td><td>M3, W4</td><td>Consequence block + required reason + safe default</td></tr>
+<tr><td>Alert band</td><td>RES all pages, ADM-A02</td><td>Repeating sound option; acknowledge action; stacks multiple alerts</td></tr>
+<tr><td>Data table</td><td>ADM, RES-R05</td><td>Sort, filter, CSV export where specified; flag column first in sort</td></tr>
+</table>
+</body>
+</html>

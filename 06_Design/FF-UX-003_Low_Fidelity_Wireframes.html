@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF-UX-003 Low-Fidelity Wireframes – FoodFlow Pilot MVP</title>
+<style>
+  :root{--ink:#222;--mid:#777;--soft:#bbb;--fill:#eee;--fill2:#f6f6f6;--ann:#1565c0}
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fafafa;margin:0;padding:24px 32px;font-size:13px}
+  h1{font-size:22px;margin:0 0 4px} h2{font-size:18px;margin:40px 0 8px;border-bottom:2px solid #ddd;padding-bottom:6px}
+  .meta{border-collapse:collapse;margin:8px 0 12px;font-size:12px} .meta td{border:1px solid #ccc;padding:3px 8px;background:#fff}
+  .legend{font-size:12px;color:#444;max-width:1100px}
+  .grid{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+  figure{margin:0;width:300px} figure.wide{width:100%;max-width:1010px}
+  figcaption{margin-top:8px;font-size:12px;line-height:1.45}
+  figcaption>b{display:block;font-size:13px;margin-bottom:2px}
+  figcaption ol{margin:4px 0 0;padding-left:18px} figcaption li{margin-bottom:2px}
+  /* device frames */
+  .phone{width:300px;height:600px;border:2px solid var(--ink);border-radius:26px;background:#fff;position:relative;overflow:hidden;padding:26px 12px 12px}
+  .phone::before{content:"";position:absolute;top:8px;left:50%;width:60px;height:8px;margin-left:-30px;border-radius:4px;background:var(--soft)}
+  .desk{width:1000px;min-height:480px;border:2px solid var(--ink);border-radius:6px;background:#fff;position:relative;overflow:hidden;display:flex}
+  .desk .side{width:170px;background:var(--fill);border-right:1px solid var(--soft);padding:12px 10px}
+  .desk .side div{padding:7px 8px;border-radius:4px;margin-bottom:2px;color:#444}
+  .desk .side .on{background:#fff;border:1px solid var(--soft);font-weight:600;color:var(--ink)}
+  .desk .main{flex:1;padding:14px 18px;position:relative;overflow:hidden}
+  /* primitives */
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .nw{flex-wrap:nowrap} .sp{justify-content:space-between} .col{display:flex;flex-direction:column;gap:6px}
+  .hdr{font-weight:700;font-size:15px;margin:2px 0 10px}
+  .sub{color:var(--mid);font-size:11px}
+  .box{border:1px solid var(--soft);border-radius:8px;padding:8px;margin-bottom:8px;background:#fff}
+  .fill{background:var(--fill2)}
+  .img{background:repeating-linear-gradient(45deg,#e4e4e4 0 6px,#f2f2f2 6px 12px);border:1px solid var(--soft);border-radius:6px}
+  .map{background:repeating-linear-gradient(0deg,#ececec 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#ececec 0 1px,#f7f7f7 1px 22px);border:1px solid var(--soft);border-radius:8px;position:relative}
+  .bar{height:7px;background:#d6d6d6;border-radius:4px;margin:4px 0}
+  .btn{background:var(--ink);color:#fff;text-align:center;border-radius:8px;padding:11px 8px;font-weight:600}
+  .btn2{border:1.5px solid var(--ink);text-align:center;border-radius:8px;padding:9px 8px;font-weight:600;background:#fff}
+  .btn3{color:var(--ink);text-decoration:underline;text-align:center;padding:6px}
+  .chip{border:1px solid var(--soft);border-radius:14px;padding:3px 9px;font-size:11px;white-space:nowrap;background:#fff}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .inp{border:1px solid var(--mid);border-radius:6px;padding:8px;color:var(--mid);background:#fff}
+  .sticky{position:absolute;left:12px;right:12px;bottom:12px}
+  .nav{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--soft);display:flex;justify-content:space-around;padding:8px 0 10px;font-size:10px;color:var(--mid);background:#fff}
+  .nav .on{color:var(--ink);font-weight:700}
+  .veg,.nveg{display:inline-block;width:11px;height:11px;border:1.5px solid #555;position:relative;vertical-align:-1px}
+  .veg::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#555}
+  .nveg::after{content:"";position:absolute;left:1px;top:1px;border-left:3px solid transparent;border-right:3px solid transparent;border-bottom:6px solid #555}
+  .step{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px} .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);margin-top:2px;flex:none}
+  .dot.done{background:var(--ink)} .dot.todo{border-color:var(--soft)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);border-radius:18px 18px 0 0;padding:14px 12px 12px;box-shadow:0 -4px 0 rgba(0,0,0,.04)}
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+  .bill td{padding:2px 0} .bill td:last-child{text-align:right} .bill{width:100%;font-size:12px;border-collapse:collapse}
+  .tot td{border-top:1px solid var(--soft);font-weight:700;padding-top:5px}
+  .alert{background:var(--ink);color:#fff;border-radius:6px;padding:10px 12px;font-weight:700}
+  .warn{border:1.5px dashed var(--ink);border-radius:6px;padding:7px 9px;background:var(--fill2)}
+  table.t{width:100%;border-collapse:collapse;font-size:12px} table.t th,table.t td{border-bottom:1px solid #ddd;padding:6px 6px;text-align:left} table.t th{background:var(--fill);font-weight:600}
+  .otp{display:flex;gap:6px;justify-content:center;margin:8px 0} .otp span{width:32px;height:38px;border:1.5px solid var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  .n{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--ann);color:#fff;font-size:10px;font-weight:700;font-style:normal;flex:none;vertical-align:middle}
+  .toggle{width:44px;height:24px;border-radius:12px;background:var(--ink);position:relative;flex:none} .toggle::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+  .toggle.off{background:var(--soft)} .toggle.off::after{right:auto;left:3px}
+  .kcol{flex:1;background:var(--fill2);border:1px solid #ddd;border-radius:6px;padding:8px;min-height:390px}
+  .kcol h4{margin:0 0 8px;font-size:12px}
+  .stars{letter-spacing:3px;font-size:22px}
+  .small{font-size:11px}
+  .tag{font-size:10px;border:1px solid var(--ink);border-radius:3px;padding:0 4px;font-weight:700}
+  .modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:430px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:16px}
+  @media print{body{background:#fff} figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<h1>FoodFlow Pilot MVP – Low-Fidelity Wireframes</h1>
+<table class="meta">
+  <tr><td>Document ID</td><td>FF-UX-003</td><td>Version</td><td>1.0 – Submitted for Gate 6</td></tr>
+  <tr><td>Owner</td><td>Ayush Dubey, Business Analyst (with Sana Sheikh, UX – fictional)</td><td>Status</td><td><b>Approved – Gate 6 (15-Dec-2026)</b> – simulated approval</td></tr>
+  <tr><td>Created</td><td>15-Dec-2026 (project calendar: Week 6)</td><td>Source</td><td>FF-UX-001 inventory · FF-PM-008 screen flow · FF-AC-001 v1.2</td></tr>
+</table>
+<p class="legend"><b>How to read:</b> these are <b>low-fidelity</b> wireframes. They show structure, content priority and behaviour, <b>not</b> visual design. They are grey on purpose, so reviewers discuss <i>what</i> and <i>where</i>, not colours. Blue numbered markers <i class="n">1</i> link to the notes under each screen. Notes cite acceptance criteria (AC-…), rules (BRU-…) and UI principles (UI-01…06, SRS §3.1). All names, prices and orders are fictional sample data. Tax lines are <b>illustrative</b> until TBD-01 (tax-rate table) is closed by Finance. Built as HTML/CSS because Figma was not available in this environment; the structure transfers 1:1 to Figma in the hi-fi stage.</p>
+
+<!-- ===================================================== CUSTOMER -->
+<h2>A. Customer App (Android · 360 dp)</h2>
+<div class="grid">
+
+<figure><div class="phone">
+  <div class="hdr" style="margin-top:30px">FoodFlow</div>
+  <div class="sub" style="margin-bottom:22px">Food from your neighbourhood, on time.</div>
+  <div class="small" style="margin-bottom:4px">Mobile number</div>
+  <div class="row"><div class="inp" style="width:56px">+91</div><div class="inp" style="flex:1">98xxx xxxxx</div></div>
+  <div style="height:14px"></div>
+  <div class="small" style="margin-bottom:4px">Enter the 6-digit OTP sent by SMS <i class="n">1</i></div>
+  <div class="otp"><span>4</span><span>8</span><span>2</span><span></span><span></span><span></span></div>
+  <div class="row sp small"><span class="sub">Resend OTP in 0:24</span><i class="n">2</i></div>
+  <div style="height:18px"></div>
+  <div class="row small" style="align-items:flex-start"><div style="width:14px;height:14px;border:1.5px solid #333;flex:none;margin-top:1px"></div><span>I agree to the <u>Terms</u> and <u>Privacy notice</u>. <i class="n">3</i></span></div>
+  <div class="sticky"><div class="btn">Verify and continue</div><div class="sub" style="text-align:center;margin-top:6px">Grievance officer: <u>contact</u></div></div>
+</div><figcaption><b>CUS-S02 Login (phone + OTP)</b><ol>
+<li>6-digit OTP, valid 5 min; auto-read from SMS where Android allows (BRU-42, AC-001-01/02).</li>
+<li>Resend unlocks after 30 s; 5 wrong attempts → 15-min lock with a plain-language message (AC-001-03, UI-05).</li>
+<li>Consent is explicit and required before first login (US-004, DPDP – CR-01).</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row sp"><div><div class="sub">Delivering to <i class="n">1</i></div><b>Home · 12 Palasia Sq, Indore ▾</b></div><div class="img" style="width:28px;height:28px;border-radius:50%"></div></div>
+  <div class="inp" style="margin:10px 0">🔍 Search restaurants or dishes</div>
+  <div class="row" style="gap:6px;margin-bottom:10px"><span class="chip">Veg only</span><span class="chip">Rating 4+</span><span class="chip">Under 30 min</span><span class="chip">Cuisine ▾</span></div>
+  <div class="sub" style="margin-bottom:6px">12 restaurants open now <i class="n">2</i></div>
+  <div class="box row"><div class="img" style="width:64px;height:56px"></div><div style="flex:1"><b>Rasoi Junction</b><div class="sub">North Indian · ₹300 for two</div><div class="row small" style="margin-top:3px"><span>★ 4.3</span><span>· 28–33 min</span><span>· ₹20 delivery</span><i class="n">3</i></div></div></div>
+  <div class="box row"><div class="img" style="width:64px;height:56px"></div><div style="flex:1"><b>Spice Route Biryani</b><div class="sub">Biryani · ₹400 for two</div><div class="row small" style="margin-top:3px"><span class="tag">NEW</span><span>· 35–40 min</span><span>· ₹30</span></div></div></div>
+  <div class="box row"><div class="img" style="width:64px;height:56px"></div><div style="flex:1"><b>Green Leaf Café</b><div class="sub">Café · Pure veg</div><div class="row small"><span>★ 4.0</span><span>· 22–27 min</span></div></div></div>
+  <div class="sub" style="margin:8px 0 4px">Closed now <i class="n">4</i></div>
+  <div class="box row" style="opacity:.5"><div class="img" style="width:64px;height:40px"></div><div><b>Malwa Thali House</b><div class="sub">Opens at 7:00 pm</div></div></div>
+  <div class="nav"><span class="on">Home</span><span>Search</span><span>Orders</span><span>Account</span></div>
+</div><figcaption><b>CUS-S03 Home</b><ol>
+<li>Address chip is always visible; changing it re-filters by zone (BRU-03). Out of zone → "Not yet in your area".</li>
+<li>Only open, deliverable restaurants in the main list (US-005).</li>
+<li>ETA shown as a range; delivery fee from distance slab (BRU-04). Rating shows "NEW" until 10 ratings (BRU-36).</li>
+<li>Closed restaurants go to the bottom, greyed, with opening time.</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row"><span>←</span><div class="inp" style="flex:1;color:#222">panner tikka <i class="n">1</i></div></div>
+  <div class="sub" style="margin:8px 0">Showing results for <b>paneer tikka</b></div>
+  <div class="row" style="gap:6px;margin-bottom:10px"><span class="chip on">Dishes</span><span class="chip">Restaurants</span><span class="chip on">Veg only ✕</span><i class="n">2</i></div>
+  <div class="box"><div class="row sp"><div><span class="veg"></span> <b>Paneer Tikka</b><div class="sub">Rasoi Junction · 28–33 min</div></div><b>₹220</b></div></div>
+  <div class="box"><div class="row sp"><div><span class="veg"></span> <b>Paneer Tikka Roll</b><div class="sub">Green Leaf Café · 22–27 min</div></div><b>₹140</b></div></div>
+  <div class="box"><div class="row sp"><div><span class="veg"></span> <b>Paneer Tikka Masala</b><div class="sub">Rasoi Junction</div></div><b>₹260</b></div></div>
+  <div class="warn small" style="margin-top:14px">No results? We show: "No match for 'xyz'. Try a shorter word or browse cuisines." + cuisine chips <i class="n">3</i></div>
+  <div class="nav"><span>Home</span><span class="on">Search</span><span>Orders</span><span>Account</span></div>
+</div><figcaption><b>CUS-S03a Search and filter</b><ol>
+<li>Typo tolerance ("panner" → paneer) is US-066, a Should for R1.1. In R1.0, exact and prefix match only.</li>
+<li>Active filters show as removable chips (US-007).</li>
+<li>Empty state always offers a next step (UI-05).</li></ol></figcaption></figure>
+
+<figure><div class="phone" style="padding-top:0">
+  <div class="img" style="height:96px;border-radius:0;margin:0 -12px"></div>
+  <div style="padding-top:8px"><b style="font-size:15px">Rasoi Junction</b><div class="sub">North Indian · Palasia · 1.8 km</div>
+  <div class="row small" style="margin:4px 0"><span>★ 4.3 (120)</span><span>· 28–33 min</span><span>· ₹20 delivery</span></div>
+  <div class="sub">FSSAI Lic. 1142xxxxxxxxxx · Open till 11 pm <i class="n">1</i></div></div>
+  <div class="row" style="gap:6px;margin:10px 0"><span class="chip on">Recommended</span><span class="chip">Starters</span><span class="chip">Main course</span><span class="chip">Breads</span></div>
+  <div class="box row sp"><div><span class="veg"></span> <span class="small">Veg</span><br><b>Paneer Butter Masala</b><div class="small">₹240</div><div class="sub">Customisable</div></div><div class="col" style="align-items:center"><div class="img" style="width:62px;height:50px"></div><div class="btn2" style="padding:3px 14px;margin-top:-10px">ADD</div></div></div>
+  <div class="box row sp"><div><span class="nveg"></span> <span class="small">Non-veg</span> <i class="n">2</i><br><b>Chicken Tikka</b><div class="small">₹280</div></div><div class="col" style="align-items:center"><div class="img" style="width:62px;height:50px"></div><div class="btn2" style="padding:3px 6px;margin-top:-10px">− 1 +</div></div></div>
+  <div class="box row sp" style="opacity:.45"><div><span class="veg"></span> <b>Dal Makhani</b><div class="small">₹200</div></div><span class="small">Out of stock <i class="n">3</i></span></div>
+  <div class="sticky"><div class="btn row sp" style="padding:10px 12px"><span>2 items · ₹520</span><span>View cart →</span></div></div>
+</div><figcaption><b>CUS-S05/06 Restaurant and menu</b><ol>
+<li>Trust information before ordering: FSSAI number, hours, rating count (US-008, FSSAI rules).</li>
+<li>Veg/non-veg uses the standard symbol <b>plus</b> a text label (UI-06, accessibility).</li>
+<li>Out-of-stock items stay visible but disabled (US-026), so customers see the full menu.</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row"><span>←</span><b>Cart</b></div>
+  <div class="sub" style="margin:4px 0 10px">From Rasoi Junction</div>
+  <div class="box"><div class="row sp"><span><span class="veg"></span> Paneer Butter Masala</span><span class="btn2" style="padding:2px 8px">− 1 +</span></div><div class="row sp small"><span class="sub">Extra butter +₹0</span><b>₹240</b></div></div>
+  <div class="box"><div class="row sp"><span><span class="veg"></span> Butter Naan</span><span class="btn2" style="padding:2px 8px">− 2 +</span></div><div class="row sp small"><span></span><b>₹80</b></div></div>
+  <div class="btn3" style="text-align:left">+ Add more items</div>
+  <div class="box fill small">Cooking instructions (optional)<div class="bar" style="width:70%"></div></div>
+  <div class="scrim" style="top:300px"></div>
+  <div class="sheet"><b>Replace your cart? <i class="n">1</i></b><div class="small" style="margin:6px 0 12px">Your cart has items from <b>Rasoi Junction</b>. Adding from <b>Green Leaf Café</b> will remove them.</div>
+  <div class="row"><div class="btn2" style="flex:1">Keep current</div><div class="btn" style="flex:1">Replace</div></div></div>
+</div><figcaption><b>CUS-S07 Cart</b> (shown with the replace-cart dialog)<ol>
+<li>Single-restaurant cart (BRU-01). The dialog appears only when adding from another restaurant; the safe option is on the left and never pre-selected (US-009).</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row"><span>←</span><b>Checkout</b></div>
+  <div class="box" style="margin-top:8px"><div class="row sp"><b>Deliver to Home</b><u class="small">Change</u></div><div class="sub">12 Palasia Sq, Flat 3B, Indore · ETA 28–33 min</div></div>
+  <div class="box"><b class="small">Bill details <i class="n">1</i></b>
+  <table class="bill">
+    <tr><td>Item total</td><td>₹320.00</td></tr>
+    <tr><td>Packaging</td><td>₹20.00</td></tr>
+    <tr><td>Delivery fee (1.8 km)</td><td>₹20.00</td></tr>
+    <tr><td>Platform fee</td><td>₹5.00</td></tr>
+    <tr><td>GST on food &amp; packaging*</td><td>₹17.00</td></tr>
+    <tr><td>GST on fees*</td><td>₹4.50</td></tr>
+    <tr><td class="sub">Rounding</td><td class="sub">+₹0.50</td></tr>
+    <tr class="tot"><td>To pay</td><td>₹387</td></tr></table>
+  <div class="sub">*Illustrative rates – TBD-01</div></div>
+  <div class="box"><b class="small">Pay with <i class="n">2</i></b>
+  <div class="row small" style="margin-top:5px"><span class="dot done"></span>UPI / card / net banking</div>
+  <div class="row small" style="margin-top:5px"><span class="dot"></span>Cash on delivery</div></div>
+  <div class="sticky"><div class="btn">Pay ₹387 <i class="n">3</i></div></div>
+</div><figcaption><b>CUS-S08 Checkout</b><ol>
+<li>Every line labelled, no "other charges" (UI-01); rounding only on the final line, and shown (SRS §5.1). Promo field appears here in R1.1 (US-011).</li>
+<li>COD shown only if eligible: order ≤ ₹800 and COD not disabled for this customer (BRU-30, 31). Otherwise hidden with a one-line reason.</li>
+<li>Button states the exact amount; if any price changes, the bill is recalculated and must be confirmed again (BRU-45).</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row"><span>←</span><b>Payment</b></div>
+  <div class="col" style="align-items:center;margin-top:60px;text-align:center">
+    <div style="width:56px;height:56px;border-radius:50%;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-size:26px">!</div>
+    <b style="font-size:16px;margin-top:10px">Payment didn't go through</b>
+    <div class="small" style="margin:6px 12px">Your bank declined the UPI request. <b>No money was taken.</b> <i class="n">1</i></div>
+    <div class="warn small" style="margin:12px 6px;text-align:left">If money was deducted, it is returned automatically within 15 minutes. <i class="n">2</i></div>
+    <div class="sub">Your cart is saved. <i class="n">3</i></div>
+  </div>
+  <div class="sticky col"><div class="btn">Try again</div><div class="btn2">Pay by cash on delivery</div><div class="btn3">Back to cart</div></div>
+</div><figcaption><b>CUS-S09x Payment failed / pending</b><ol>
+<li>Says what happened and what to do next (UI-05); gateway reason mapped to plain language.</li>
+<li>Pending payments resolved within 15 min; debit without order is reversed (BRU-27, EX-01).</li>
+<li>Cart kept; COD offered only if eligible.</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="col" style="align-items:center;text-align:center;margin-top:40px">
+    <div style="width:64px;height:64px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px">✓</div>
+    <b style="font-size:17px;margin-top:12px">Order placed</b>
+    <div class="sub">Order FF-10482 · ₹387 paid by UPI</div>
+    <div class="box fill" style="margin-top:18px;width:100%;text-align:left"><div class="row"><div class="dot" style="border-style:dashed"></div><div><b>Waiting for Rasoi Junction to confirm</b> <i class="n">1</i><div class="sub">Usually under 2 minutes</div></div></div></div>
+    <div class="box" style="width:100%;text-align:left"><div class="sub">Estimated delivery</div><b style="font-size:18px">8:26 – 8:31 pm</b> <i class="n">2</i></div>
+    <div class="box" style="width:100%;text-align:left" ><div class="small">1 × Paneer Butter Masala · 2 × Butter Naan</div></div>
+  </div>
+  <div class="sticky"><div class="btn">Track order</div></div>
+</div><figcaption><b>CUS-S10 Order confirmation</b><ol>
+<li>Honest "waiting" state; if the restaurant rejects or times out (180 s), the customer is moved to SX3 with refund details (EX-02).</li>
+<li>ETA as clock time, from the SRS §5.3 formula.</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row sp"><b>Order FF-10482</b><u class="small">Help</u></div>
+  <div class="box fill" style="margin-top:8px"><div class="sub">Arriving by</div><b style="font-size:20px">8:26 – 8:31 pm</b><div class="small">Rasoi Junction is preparing your food</div></div>
+  <div style="margin:10px 4px">
+    <div class="step"><span class="dot done"></span><div><b>Order confirmed</b><div class="sub">7:59 pm</div></div></div>
+    <div class="step"><span class="dot done"></span><div><b>Preparing</b><div class="sub">Ready around 8:14 pm</div></div></div>
+    <div class="step"><span class="dot"></span><div><b>Rider assigned</b> <i class="n">1</i><div class="sub">We assign a rider close to food-ready time</div></div></div>
+    <div class="step"><span class="dot todo"></span><div class="sub">Picked up</div></div>
+    <div class="step"><span class="dot todo"></span><div class="sub">Delivered</div></div>
+  </div>
+  <div class="warn small">Running late: new arrival 8:40 pm. The restaurant needed more time. <i class="n">2</i></div>
+  <div class="sticky"><div class="btn2">Cancel order <i class="n">3</i></div></div>
+</div><figcaption><b>CUS-S11 Preparing / waiting for rider</b><ol>
+<li>Explains why no rider appears yet (prep-time-aware dispatch, BRU-15), which prevents "is anyone coming?" calls.</li>
+<li>Delay banner only if ETA slips &gt; 10 min, with reason category (BRU-44, EX-06). Shown here as an example state.</li>
+<li>Cancel is secondary styling and opens SX1 showing the refund before confirming (UI-04). Hidden after pickup (AC-019-04).</li></ol></figcaption></figure>
+
+<figure><div class="phone" style="padding-top:0">
+  <div class="map" style="height:250px;margin:0 -12px;border-radius:0"><div style="position:absolute;left:60px;top:150px" class="chip on">🛵 Imran</div><div style="position:absolute;right:50px;top:60px" class="chip">🏠 You</div><div style="position:absolute;left:96px;top:90px;width:120px;border-top:2px dashed #555;transform:rotate(-28deg)"></div><i class="n" style="position:absolute;top:10px;left:10px">1</i></div>
+  <div style="margin-top:10px"><div class="sub">Arriving in</div><b style="font-size:20px">9 min · 8:29 pm</b></div>
+  <div class="box row sp" style="margin-top:8px"><div class="row"><div class="img" style="width:34px;height:34px;border-radius:50%"></div><div><b>Imran</b><div class="sub">Scooter · MP09 xx 1234</div></div></div><div class="btn2" style="padding:6px 10px">Call <i class="n">2</i></div></div>
+  <div class="box fill" style="text-align:center"><div class="small">Share this OTP with the rider at your door <i class="n">3</i></div><div class="otp"><span>7</span><span>3</span><span>0</span><span>9</span></div></div>
+  <div class="btn3">Need help with this order?</div>
+</div><figcaption><b>CUS-S12 Live tracking</b><ol>
+<li>Rider location updates after pickup only (US-016); map refresh within the maps-cost budget (NFR-PERF-05).</li>
+<li>Call is masked/relayed (BRU-40; masked calling US-063 in R1.1). R1.0 relays via support.</li>
+<li>Delivery OTP is visible after pickup only (US-018). It is a 4-digit per-order code, easy to read aloud at the door. The 6-digit rule in BRU-42 applies to <i>login</i> only (FB-07, BRU-19 v1.2).</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="col" style="align-items:center;text-align:center;margin-top:24px">
+    <div style="width:52px;height:52px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px">✓</div>
+    <b style="font-size:16px;margin-top:8px">Delivered at 8:31 pm</b><div class="sub">On time · Enjoy your meal</div></div>
+  <div class="box" style="margin-top:14px"><div class="row sp small"><span>1 × Paneer Butter Masala</span><span>₹240</span></div><div class="row sp small"><span>2 × Butter Naan</span><span>₹80</span></div><div class="row sp" style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b>Paid</b><b>₹387</b></div>
+  <div class="row sp small" style="margin-top:6px"><u>Download GST invoice</u><i class="n">1</i></div></div>
+  <div class="box"><div class="row sp"><b class="small">Something wrong with your order?</b><i class="n">2</i></div><div class="sub">Report within 24 hours</div><div class="btn2" style="margin-top:6px">Report an issue</div></div>
+  <div class="sticky"><div class="btn">Rate your order</div></div>
+</div><figcaption><b>CUS-S13 Delivered</b><ol>
+<li>GST invoice from the approved template (US-058); totals equal amount paid (AC-058-02).</li>
+<li>Issue reporting window 24 h (BRU-28); entry point disappears after that, with a support contact.</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row sp"><b>Rate your order</b><span class="sub">Skip</span></div>
+  <div class="box" style="margin-top:14px;text-align:center"><b>Food from Rasoi Junction</b><div class="stars">★★★★☆</div><div class="row" style="gap:6px;justify-content:center;flex-wrap:wrap"><span class="chip on">Tasty</span><span class="chip">Good portion</span><span class="chip">Packaging</span></div></div>
+  <div class="box" style="text-align:center"><b>Delivery by Imran</b> <i class="n">1</i><div class="stars">★★★★★</div><div class="row" style="gap:6px;justify-content:center;flex-wrap:wrap"><span class="chip on">On time</span><span class="chip">Polite</span><span class="chip">Careful</span></div></div>
+  <div class="inp" style="height:70px">Add a comment (optional)</div>
+  <div class="sub" style="margin-top:8px">You can rate within 48 hours. <i class="n">2</i></div>
+  <div class="sticky"><div class="btn">Submit</div></div>
+</div><figcaption><b>CUS-S14 Rating</b><ol>
+<li>Food and delivery rated separately so restaurants aren't blamed for late riders, and vice versa (US-022).</li>
+<li>Only the ordering customer, once, within 48 h (BRU-36). Ratings can't be edited later (BRU-37).</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row sp"><b>Order FF-10482</b></div>
+  <div class="box fill" style="margin-top:8px"><b>Preparing</b><div class="sub">Accepted 40 seconds ago</div></div>
+  <div class="scrim"></div>
+  <div class="sheet"><b style="font-size:15px">Cancel this order?</b>
+    <div class="box fill" style="margin:10px 0"><div class="row sp"><span>Refund</span><b>₹387 (full)</b></div><div class="sub">Free cancellation ends in <b>0:20</b> <i class="n">1</i></div></div>
+    <div class="small" style="margin-bottom:4px">Reason (required)</div>
+    <div class="inp" style="margin-bottom:12px">Ordered by mistake ▾</div>
+    <div class="warn small" style="margin-bottom:12px">After the free window: refund ₹0. You can still contact support. <i class="n">2</i></div>
+    <div class="row"><div class="btn2" style="flex:1">Keep order</div><div class="btn" style="flex:1">Cancel, refund ₹387</div></div></div>
+</div><figcaption><b>CUS-SX1 Cancel order sheet</b><ol>
+<li>Refund amount and countdown shown <b>before</b> confirmation (UI-04). Before acceptance or within 60 s grace: 100 % (BRU-20, 22).</li>
+<li>After grace the same sheet shows ₹0 and a "Contact support" option (AC-019-03). The restaurant gets a repeating alert on cancellation (AC-019-06).</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row"><span>←</span><b>Report an issue</b></div>
+  <div class="small" style="margin:10px 0 4px">What went wrong? <i class="n">1</i></div>
+  <div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip on">Missing item</span><span class="chip">Wrong item</span><span class="chip">Quality</span><span class="chip">Spilled</span><span class="chip">Not received</span></div>
+  <div class="small" style="margin:12px 0 4px">Which items?</div>
+  <div class="box"><div class="row"><div style="width:14px;height:14px;background:#222"></div><span class="small">Butter Naan × 1 of 2</span><b class="small" style="margin-left:auto">₹40</b></div></div>
+  <div class="box"><div class="row"><div style="width:14px;height:14px;border:1.5px solid #333"></div><span class="small">Paneer Butter Masala</span></div></div>
+  <div class="small" style="margin:10px 0 4px">Photo (optional) <i class="n">2</i></div>
+  <div class="img" style="height:64px;width:80px;display:flex;align-items:center;justify-content:center">＋</div>
+  <div class="inp" style="margin-top:10px;height:56px">Tell us more (optional)</div>
+  <div class="sub" style="margin-top:8px">Estimated refund if approved: ₹47.25 incl. packaging and tax <i class="n">3</i></div>
+  <div class="sticky"><div class="btn">Submit</div></div>
+</div><figcaption><b>CUS-SX2 Report issue</b><ol>
+<li>Structured reasons give clean data for cost allocation: restaurant fault vs delivery fault (EX-05). "Not received" skips item selection and creates a priority Support call-back, because the order was OTP-verified (FB-10).</li>
+<li>Photo optional so the flow isn't blocked.</li>
+<li>Item-level refund = item price + proportionate packaging + tax (SRS §5.4); final amount decided by Support (≤ ₹300 own limit, BRU-28). Figure is illustrative.</li></ol></figcaption></figure>
+</div>
+
+<!-- ===================================================== RESTAURANT -->
+<h2>B. Restaurant Dashboard (web · tablet landscape / desktop)</h2>
+<div class="grid">
+
+<figure class="wide"><div class="desk">
+  <div class="side"><b style="display:block;margin:0 0 12px 6px">Rasoi Junction</b><div class="on">Orders</div><div>Menu</div><div>Earnings <span class="sub">R1.1</span></div><div>Ratings <span class="sub">R1.1</span></div><div>Staff</div><div style="margin-top:30px" class="sub">Logged in: Staff – Ravi</div></div>
+  <div class="main">
+    <div class="alert row sp" style="font-size:16px;padding:14px"><span>🔔 NEW ORDER FF-10482 · 3 items · ₹320</span><span class="row"><span style="font-weight:400">Auto-cancels in 2:14</span><span class="btn2" style="color:#222;padding:6px 14px">View &amp; respond</span></span><i class="n">1</i></div>
+    <div class="row sp" style="margin:12px 0 8px"><div class="row"><b>Store: OPEN</b><div class="toggle"></div><span class="btn2" style="padding:4px 10px">Pause…</span><i class="n">2</i></div><span class="sub">Today: 23 orders · Acceptance 96 %</span></div>
+    <div class="row" style="align-items:stretch;gap:10px">
+      <div class="kcol"><h4>New (1)</h4><div class="box" style="border:2px solid #222"><b>FF-10482</b> · 7:59 pm<div class="small">Paneer Butter Masala ×1, Butter Naan ×2</div><div class="sub">Online paid</div></div></div>
+      <div class="kcol"><h4>Preparing (3)</h4><div class="box"><b>FF-10477</b><div class="small">Ready by 8:05 · <b>2 min left</b></div><div class="sub">Accepted by Ravi 7:50 <i class="n">4</i></div><div class="sub">Rider: Imran (arriving 8:06)</div></div><div class="box"><b>FF-10479</b><div class="small">Ready by 8:12</div><div class="sub">Rider: searching… <i class="n">3</i></div></div><div class="box"><b>FF-10480</b><div class="small">Ready by 8:18 · COD</div></div></div>
+      <div class="kcol"><h4>Ready (1)</h4><div class="box"><b>FF-10471</b><div class="small">Ready 7:52</div><div class="sub">Rider at restaurant</div></div></div>
+      <div class="kcol"><h4>Picked up (today)</h4><div class="box fill small">FF-10466 · 7:41</div><div class="box fill small">FF-10462 · 7:30</div></div>
+    </div>
+  </div>
+</div><figcaption><b>RES-R02 Orders board</b> (with new-order alert)<ol>
+<li>Full-width banner and repeating sound every 10 s until acknowledged, visible from 3 m (UI-02, AC-029-01). Countdown to 180-s auto-cancel (BRU-08). In hi-fi the banner uses a strong alert colour.</li>
+<li>Store status always visible: open / closed / pause up to 120 min with auto-resume (BRU-09). Closing or pausing blocks only <b>new</b> orders (AC-028-03).</li>
+<li>Rider status per order so staff can pace cooking; the queue moves automatically with order state (AC-029-03).</li>
+<li>Who acknowledged/accepted is shown on the card, for shift handovers (FB-01).</li></ol></figcaption></figure>
+
+<figure class="wide"><div class="desk">
+  <div class="side"><b style="display:block;margin:0 0 12px 6px">Rasoi Junction</b><div class="on">Orders</div><div>Menu</div><div>Earnings</div><div>Ratings</div><div>Staff</div></div>
+  <div class="main" style="background:#f1f1f1">
+    <div class="bar" style="width:40%"></div><div class="bar" style="width:60%"></div>
+    <div class="modal"><div class="row sp"><b style="font-size:16px">FF-10482 · New order</b><span class="sub">Auto-cancels in 2:05</span></div>
+      <div class="box fill small" style="margin:10px 0">1 × Paneer Butter Masala (extra butter)<br>2 × Butter Naan<br><span class="sub">Note: "Less spicy please"</span></div>
+      <b class="small">Preparation time <i class="n">1</i></b>
+      <div class="row" style="gap:6px;margin:6px 0 14px"><span class="chip">10 min</span><span class="chip on">15 min</span><span class="chip">20 min</span><span class="chip">30 min</span><span class="chip">Other (5–60)…</span></div>
+      <div class="row"><div class="btn2" style="flex:1">Reject… <i class="n">2</i></div><div class="btn" style="flex:2">Accept · ready by 8:14 pm</div></div>
+      <div class="box" style="margin-top:12px"><b class="small">Reject – choose a reason (required)</b><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><span class="chip">Item out of stock</span><span class="chip">Kitchen too busy</span><span class="chip">Closing soon</span><span class="chip">Other</span></div><div class="warn small" style="margin-top:8px">Rejected orders are fully refunded and count towards your weekly cancellation limit. <i class="n">3</i></div></div>
+    </div>
+  </div>
+</div><figcaption><b>RES-R03 Accept / reject dialog</b><ol>
+<li>One-tap prep-time chips; "Other" accepts 5–60 min for large orders (FB-02). Prep time drives rider dispatch time (BRU-15) and the customer ETA.</li>
+<li>Reject is secondary and needs a reason code (US-030). "Item out of stock" offers a shortcut to the stock toggle.</li>
+<li>Consequence shown before rejecting (UI-04; BRU-10, 24): more than 3 restaurant cancellations a week → penalty and review. Penalty amount: TBD-02.</li></ol></figcaption></figure>
+
+<figure class="wide"><div class="desk">
+  <div class="side"><b style="display:block;margin:0 0 12px 6px">Rasoi Junction</b><div class="on">Orders</div><div>Menu</div><div>Earnings</div><div>Ratings</div><div>Staff</div></div>
+  <div class="main"><div class="row sp"><b style="font-size:16px">← FF-10482 · Preparing</b><span class="sub">Accepted 8:00 pm · Online paid</span></div>
+    <div class="row" style="align-items:flex-start;gap:16px;margin-top:12px">
+      <div style="flex:1.3"><div class="box"><table class="t"><tr><th>Item</th><th>Qty</th><th>Notes</th><th></th></tr><tr><td>Paneer Butter Masala</td><td>1</td><td>Extra butter</td><td><u class="small">Mark unavailable</u> <i class="n">3</i></td></tr><tr><td>Butter Naan</td><td>2</td><td>–</td><td><u class="small">Mark unavailable</u></td></tr></table><div class="sub" style="margin-top:6px">Customer note: "Less spicy please" · Customer: Riya (first name only) <i class="n">4</i></div></div></div>
+      <div style="flex:1"><div class="box fill"><div class="sub">Food ready by</div><b style="font-size:22px">8:14 pm</b><div class="small">11 min left</div></div>
+      <div class="btn" style="margin-bottom:8px">Mark food ready <i class="n">1</i></div><div class="btn2">Need more time (+5 / +10 min) <i class="n">2</i></div>
+      <div class="box" style="margin-top:10px"><div class="sub">Rider</div><b>Imran</b> · arriving 8:12 pm<div class="sub">Pickup code: last 4 digits of order ID</div></div></div>
+    </div></div>
+</div><figcaption><b>RES-R04 Order detail</b><ol>
+<li>"Mark ready" updates customer status and the rider (US-031).</li>
+<li>Prep time can be extended once, by up to 10 min (BRU-07); dispatch time and ETA recalculate (SRS §5.2). Button disables after use.</li>
+<li>Item unavailable after acceptance lets the customer remove the item instead of losing the order (US-032 – Should, R1.1; until then the restaurant phones Ops).</li>
+<li>Customer phone never shown, first name only (BRU-40).</li></ol></figcaption></figure>
+
+<figure class="wide"><div class="desk">
+  <div class="side"><b style="display:block;margin:0 0 12px 6px">Rasoi Junction</b><div>Orders</div><div class="on">Menu</div><div>Earnings</div><div>Ratings</div><div>Staff</div></div>
+  <div class="main"><div class="row sp"><b style="font-size:16px">Menu</b><div class="row"><span class="btn2" style="padding:6px 12px">+ Category</span><span class="btn" style="padding:7px 12px">+ Add item</span><i class="n">1</i></div></div>
+    <div class="row" style="align-items:flex-start;gap:14px;margin-top:12px">
+      <div style="width:180px" class="col"><div class="box" style="border:2px solid #222"><b>Main course</b> <span class="sub">(12)</span></div><div class="box">Starters <span class="sub">(8)</span></div><div class="box">Breads <span class="sub">(6)</span></div><div class="box">Beverages <span class="sub">(5)</span></div></div>
+      <div style="flex:1"><table class="t"><tr><th>Item</th><th>Type</th><th>Price</th><th>Packaging</th><th>In stock <i class="n">2</i></th><th></th></tr>
+      <tr><td>Paneer Butter Masala</td><td><span class="veg"></span> Veg</td><td>₹240</td><td>₹10</td><td><div class="toggle"></div></td><td><u>Edit</u></td></tr>
+      <tr><td>Dal Makhani</td><td><span class="veg"></span> Veg</td><td>₹200</td><td>₹10</td><td><div class="toggle off"></div></td><td><u>Edit</u></td></tr>
+      <tr><td>Chicken Tikka Masala</td><td><span class="nveg"></span> Non-veg</td><td>₹280</td><td>₹10</td><td><div class="toggle"></div></td><td><u>Edit</u></td></tr>
+      <tr><td>Kadai Paneer</td><td><span class="veg"></span> Veg</td><td>₹230</td><td>₹10</td><td><div class="toggle"></div></td><td><u>Edit</u></td></tr></table>
+      <div class="warn small" style="margin-top:12px">Staff can toggle stock. Only the owner can edit prices, photos and packaging charges. <i class="n">3</i></div></div>
+    </div></div>
+</div><figcaption><b>RES-R05 Menu management</b> (RES-R07 store status lives in the R02 header)<ol>
+<li>Owner-only actions (US-025). Item editor RES-R06 opens as a side panel: name, veg flag, price, photo, add-ons, packaging ₹0–50 (US-027).</li>
+<li>One-tap stock toggle; takes effect on the customer menu within seconds (US-026).</li>
+<li>Role-based access: staff vs owner (US-024).</li></ol></figcaption></figure>
+</div>
+
+<!-- ===================================================== RIDER -->
+<h2>C. Delivery Partner App (Android · 360 dp · English/Hindi)</h2>
+<div class="grid">
+
+<figure><div class="phone">
+  <div class="row sp"><b>Hi Imran</b><span class="chip">EN | हिं <i class="n">3</i></span></div>
+  <div class="box fill row sp" style="margin-top:12px;padding:14px"><div><b style="font-size:16px">You are ONLINE</b><div class="sub">Looking for orders near you</div></div><div class="toggle" style="transform:scale(1.3)"></div></div>
+  <div class="row" style="gap:8px"><div class="box" style="flex:1"><div class="sub">Today</div><b style="font-size:16px">₹640</b><div class="sub">8 orders</div></div><div class="box" style="flex:1"><div class="sub">Cash in hand <i class="n">1</i></div><b style="font-size:16px">₹1,450</b><div class="sub">Limit ₹2,000</div></div></div>
+  <div class="warn small">Deposit cash by UPI before 11 pm today <i class="n">2</i><div class="btn2" style="margin-top:6px">Deposit now</div></div>
+  <div class="map" style="height:150px;margin-top:10px"></div>
+  <div class="sticky row sp small"><span class="sub">Emergency? Ops helpline</span><span class="btn2" style="padding:6px 10px">Call Ops</span></div>
+</div><figcaption><b>RID-D03 Home</b><ol>
+<li>Cash-in-hand vs ₹2,000 limit; above it, no COD offers (BRU-32).</li>
+<li>Daily UPI deposit prompt (US-041, BRU-32).</li>
+<li>Language switch (US-043, R1.1). Ops helpline is the R1.0 stand-in for SOS (US-044 in R1.1).</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="scrim" style="background:rgba(0,0,0,.12)"></div>
+  <div class="sheet" style="top:70px"><div class="row sp"><b style="font-size:16px">New order</b><b>0:24 <i class="n">1</i></b></div>
+   <div class="bar" style="width:80%;height:5px;background:#222"></div>
+   <div class="box" style="margin-top:12px"><div class="sub">Pickup · 1.2 km</div><b>Rasoi Junction, Palasia</b><div class="sub">Food ready 8:14 pm</div></div>
+   <div class="box"><div class="sub">Drop · 1.8 km from restaurant</div><b>Palasia Square area</b> <i class="n">2</i></div>
+   <div class="row" style="gap:8px"><div class="box" style="flex:1;text-align:center"><div class="sub">You earn</div><b style="font-size:18px">₹45</b></div><div class="box" style="flex:1;text-align:center"><div class="sub">Payment</div><b>Online</b><div class="sub">No cash</div></div></div>
+   <div class="sticky row"><div class="btn2" style="flex:1">Decline</div><div class="btn" style="flex:2;padding:16px">Accept <i class="n">3</i></div></div></div>
+</div><figcaption><b>RID-D04 Order offer</b><ol>
+<li>30-s countdown, then offered to the next rider (BRU-13). Sound + vibration.</li>
+<li>Area only, no exact customer address before acceptance (privacy).</li>
+<li>Large bottom actions ≥ 48 dp (UI-03). No penalty for declining during the pilot (BRU-14), stated in onboarding.</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row sp"><b>To restaurant</b><span class="sub">FF-10482</span></div>
+  <div class="map" style="height:180px;margin-top:8px"><div class="chip on" style="position:absolute;left:40px;top:80px">🛵</div><div class="chip" style="position:absolute;right:30px;top:40px">🍽</div></div>
+  <div class="box" style="margin-top:8px"><b>Rasoi Junction</b><div class="sub">Shop 4, Palasia Sq · Pickup code 0482</div><div class="btn2" style="margin-top:6px">Navigate in Google Maps <i class="n">1</i></div></div>
+  <div class="warn" style="margin-top:4px"><b>Food not ready yet</b> <i class="n">2</i><div class="small">Expected in 4 min (8:14 pm). Please wait at the counter.</div></div>
+  <div class="sticky"><div class="btn" style="padding:16px">Arrived at restaurant ✓</div><div class="btn" style="padding:16px;margin-top:8px;opacity:.35">Picked up <i class="n">3</i></div><div class="sub" style="text-align:center;margin-top:4px">Available when food is handed over and you are within 200 m</div></div>
+</div><figcaption><b>RID-D05 Trip – to restaurant</b> (state: arrived, food not ready)<ol>
+<li>Opens Google Maps; FoodFlow does not build turn-by-turn navigation (AC-039-01).</li>
+<li>"Food not ready – expected in X min" from the restaurant's ready time (AC-039-04, gap G-PM-03).</li>
+<li>Status buttons in fixed order (AC-039-03). "Picked up" refused if &gt; 200 m from the restaurant (AC-039-02, TBD-03); the disabled state explains why (FB-08).</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row sp"><b>To customer</b><span class="sub">FF-10482</span></div>
+  <div class="map" style="height:200px;margin-top:8px"></div>
+  <div class="box" style="margin-top:8px"><b>Riya</b><div class="small">Flat 3B, 12 Palasia Sq</div><div class="sub">Landmark: opposite the pharmacy</div>
+  <div class="row" style="margin-top:6px"><div class="btn2" style="flex:1">Navigate</div><div class="btn2" style="flex:1">Call customer <i class="n">1</i></div></div></div>
+  <div class="box fill small row sp"><span>Online paid · no cash to collect</span><i class="n">2</i></div>
+  <div class="sticky"><div class="btn" style="padding:16px">Arrived at customer</div><div class="btn3">Customer not reachable? <i class="n">3</i></div></div>
+</div><figcaption><b>RID-D07 Trip – to customer</b><ol>
+<li>Call via support relay in R1.0; masked calling in R1.1 (US-063). Real numbers never shown (BRU-40).</li>
+<li>Payment type always visible so the rider knows whether to collect cash.</li>
+<li>Opens RID-D11 (BRU-41).</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row sp"><b>Deliver order</b><span class="sub">FF-10480</span></div>
+  <div class="box fill" style="margin-top:10px;text-align:center"><div class="sub">Collect cash <i class="n">1</i></div><b style="font-size:28px">₹486</b><div class="sub">Exact amount. Change: keep small notes ready.</div></div>
+  <div class="row small" style="margin:6px 0 14px"><div style="width:14px;height:14px;background:#222"></div><span>I have collected ₹486 in cash</span></div>
+  <div class="small" style="text-align:center">Ask the customer for their delivery OTP <i class="n">2</i></div>
+  <div class="otp"><span>7</span><span>3</span><span>0</span><span></span></div>
+  <div class="sub" style="text-align:center">Wrong OTP 3 times? <u>Call Ops for help</u> <i class="n">3</i></div>
+  <div class="box small" style="margin-top:12px">Customer refuses to pay? <u>Report refusal</u> <i class="n">4</i></div>
+  <div class="sticky"><div class="btn" style="padding:16px">Complete delivery</div></div>
+</div><figcaption><b>RID-D08 Deliver (OTP + COD)</b><ol>
+<li>COD amount large and explicit; must be confirmed before completing (US-041).</li>
+<li>Delivered only with valid OTP (BRU-19, AC-040-01).</li>
+<li>After 3 wrong entries, Ops can override with a reason (AC-040-02).</li>
+<li>COD refusal → BRU-31: FoodFlow bears cost, restaurant paid, customer's COD disabled after N refusals.</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row sp"><b>Customer not reachable</b></div>
+  <div class="col" style="align-items:center;margin-top:16px"><div style="width:110px;height:110px;border-radius:50%;border:6px solid #222;border-right-color:#ddd;display:flex;align-items:center;justify-content:center"><b style="font-size:22px">6:12</b></div><div class="sub" style="margin-top:6px">Waiting time left (10 min total) <i class="n">1</i></div></div>
+  <div class="box" style="margin-top:14px"><div class="row sp"><span>Call attempt 1</span><b class="small">No answer · 8:31</b></div><div class="row sp" style="margin-top:6px"><span>Call attempt 2</span><span class="btn2" style="padding:4px 10px">Call now</span></div></div>
+  <div class="box fill small">Ops has been notified and may also try to reach the customer. <i class="n">2</i></div>
+  <div class="sticky"><div class="btn" style="padding:16px;opacity:.35">Report undeliverable</div><div class="sub" style="text-align:center;margin-top:6px">Enabled after 2 attempts and 10 min <i class="n">3</i></div></div>
+</div><figcaption><b>RID-D11 Customer unreachable</b><ol>
+<li>Wait timer from config (10 min, BRU-41).</li>
+<li>Ops sees the case on the live board (EX-07).</li>
+<li>The button unlocks only when the rule is satisfied; Ops makes the final call. Prepaid: no refund (legal wording CR-05); COD: BRU-31.</li></ol></figcaption></figure>
+
+<figure><div class="phone">
+  <div class="row sp"><b>Earnings</b><span class="chip">This week ▾</span></div>
+  <div class="box fill" style="margin-top:10px"><div class="sub">Mon 18 – Sun 24 Jan</div><b style="font-size:24px">₹3,920</b><div class="sub">52 orders · Next payout Thu 21 Jan <i class="n">1</i></div></div>
+  <div class="row" style="gap:6px;margin-bottom:8px"><span class="chip on">Orders</span><span class="chip">Payouts</span><span class="chip">COD deposits</span></div>
+  <table class="t"><tr><th>Order</th><th>Time</th><th>Earned</th></tr><tr><td>FF-10482</td><td>8:31 pm</td><td>₹45</td></tr><tr><td>FF-10480</td><td>8:02 pm</td><td>₹52</td></tr><tr><td>FF-10471</td><td>7:58 pm</td><td>₹45</td></tr><tr><td>FF-10466</td><td>7:41 pm</td><td>₹60</td></tr></table>
+  <div class="btn3" style="text-align:left">How is my pay calculated? <i class="n">2</i></div>
+  <div class="nav"><span>Home</span><span class="on">Earnings</span><span>Profile</span></div>
+</div><figcaption><b>RID-D09 Earnings</b><ol>
+<li>Twice-weekly payouts, Mon/Thu (BRU-39); totals match Finance statements exactly (US-042 checklist).</li>
+<li>Transparent pay explanation supports trust and the "reliable and transparent" positioning (D-12).</li></ol></figcaption></figure>
+</div>
+
+<!-- ===================================================== ADMIN -->
+<h2>D. Admin Panel (web · desktop 1280 px)</h2>
+<div class="grid">
+
+<figure class="wide"><div class="desk">
+  <div class="side"><b style="display:block;margin:0 0 12px 6px">FoodFlow Admin</b><div class="on">Live orders</div><div>Issues &amp; refunds <span class="tag">3</span></div><div>Restaurants</div><div>Riders</div><div>Customers</div><div>Payouts &amp; COD</div><div>Configuration</div><div>Users &amp; roles</div><div>Audit log</div><div class="sub" style="margin-top:12px">Pooja · Ops executive</div></div>
+  <div class="main"><div class="row sp"><b style="font-size:16px">Live orders (34)</b><div class="row"><span class="chip on">All</span><span class="chip">⚠ Needs action (3)</span><span class="chip">Late</span><span class="chip">No rider</span><span class="chip">COD</span><div class="inp" style="padding:4px 8px">Search order / phone</div></div></div>
+  <div class="alert" style="margin:10px 0;font-weight:600">⚠ FF-10479 – no rider accepted for 5 min. Search continues. <u>Assign manually</u> <i class="n">1</i></div>
+  <table class="t"><tr><th>Order</th><th>Restaurant</th><th>Status</th><th>Age</th><th>Rider</th><th>ETA vs promised</th><th>Flag <i class="n">2</i></th></tr>
+   <tr><td>FF-10479</td><td>Rasoi Junction</td><td>Preparing</td><td>14 min</td><td>Searching (5:10)</td><td>+6 min</td><td><b>⚠ No rider</b></td></tr>
+   <tr><td>FF-10475</td><td>Spice Route Biryani</td><td>Ready</td><td>36 min</td><td>Searching (Aman offline)</td><td>+12 min</td><td><b>⚠ Ready 15 min – cancel?</b></td></tr>
+   <tr><td>FF-10481</td><td>Green Leaf Café</td><td>Placed</td><td>2 min</td><td>–</td><td>–</td><td><b>⚠ Not accepted</b> <i class="n">3</i></td></tr>
+   <tr><td>FF-10482</td><td>Rasoi Junction</td><td>Picked up</td><td>32 min</td><td>Imran</td><td>On time</td><td></td></tr>
+   <tr><td>FF-10480</td><td>Rasoi Junction</td><td>Delivered</td><td>–</td><td>Imran</td><td>−2 min</td><td>COD ₹486</td></tr></table>
+  <div class="sub" style="margin-top:8px">Auto-refresh ≤ 10 s · Sorted: needs action first</div></div>
+</div><figcaption><b>ADM-A02 Live orders</b><ol>
+<li>Exception-first design: alerts for no rider at 5 min (BRU-17) and ready food with no rider at 15 min, with cancel prompt (BRU-25, US-047).</li>
+<li>Flags: late (ETA slip), no rider, not accepted, unreachable customer (EX-07), SOS (critical, R1.1).</li>
+<li>Not accepted after 2 min → Ops may phone the restaurant before the 180-s auto-cancel (EX-02).</li></ol></figcaption></figure>
+
+<figure class="wide"><div class="desk">
+  <div class="side"><b style="display:block;margin:0 0 12px 6px">FoodFlow Admin</b><div class="on">Live orders</div><div>Issues &amp; refunds</div><div>Restaurants</div><div>Riders</div><div>Customers</div><div>Payouts &amp; COD</div><div>Configuration</div></div>
+  <div class="main"><div class="row sp"><b style="font-size:16px">← FF-10475 · Ready · ⚠ No rider 15 min</b><div class="row"><span class="btn2" style="padding:6px 12px">Reassign rider <i class="n">1</i></span><span class="btn2" style="padding:6px 12px">Refund…</span><span class="btn" style="padding:7px 12px">Cancel order… <i class="n">2</i></span></div></div>
+   <div class="row" style="align-items:flex-start;gap:16px;margin-top:12px">
+    <div style="flex:1"><div class="box"><b class="small">Timeline <i class="n">3</i></b>
+     <div class="step small" style="margin-top:6px"><span class="dot done"></span>7:41 Paid (UPI) · Placed</div><div class="step small"><span class="dot done"></span>7:42 Accepted · prep 20 min</div><div class="step small"><span class="dot done"></span>7:55 Dispatch started · 3 offers, 2 declined</div><div class="step small"><span class="dot done"></span>7:58 Rider Aman accepted</div><div class="step small"><span class="dot done"></span>8:01 Aman went offline (phone off) – returned to search</div><div class="step small"><span class="dot done"></span>8:02 Food ready · 4 more offers, all declined</div><div class="step small"><span class="dot"></span>8:17 Ready 15 min, no rider – cancel prompt</div></div></div>
+    <div style="flex:1"><div class="box"><b class="small">Cancel order – cause code (required)</b>
+      <div class="col small" style="margin-top:6px"><div class="row"><span class="dot"></span>Customer request after grace – override (BRU-23)</div><div class="row"><span class="dot"></span>Restaurant cannot fulfil (BRU-24)</div><div class="row"><span class="dot done"></span>No rider available (BRU-25)</div><div class="row"><span class="dot"></span>Incident after pickup (BRU-26)</div><div class="row"><span class="dot"></span>Customer unreachable (BRU-41)</div></div>
+      <div class="warn small" style="margin-top:8px">Result: refund ₹412 to customer (100 %) · restaurant still paid · cost bearer <b>FoodFlow</b></div>
+      <div class="inp" style="margin-top:8px">Reason note (required)</div></div></div>
+   </div></div>
+</div><figcaption><b>ADM-A03 Order detail</b> (EX-03: assigned rider went offline, food ready 15 min, cancel panel open)<ol>
+<li>Manual assign/reassign shows nearby riders sorted by travel time (US-052).</li>
+<li>Each cause code maps to exactly one rule; the panel shows refund, cost bearer and restaurant impact <b>before</b> confirming (AC-053-01/02, UI-04).</li>
+<li>Full event timeline, also the source for KPI measurement (US-056).</li></ol></figcaption></figure>
+
+<figure class="wide"><div class="desk">
+  <div class="side"><b style="display:block;margin:0 0 12px 6px">FoodFlow Admin</b><div>Live orders</div><div class="on">Issues &amp; refunds</div><div>Restaurants</div><div>Riders</div><div>Customers</div><div>Payouts &amp; COD</div></div>
+  <div class="main"><div class="row sp"><b style="font-size:16px">Issues &amp; refunds</b><div class="row"><span class="chip on">Open (7)</span><span class="chip">Awaiting approval (2) <i class="n">1</i></span><span class="chip">Refund failed (1) <i class="n">2</i></span><span class="chip">Closed</span></div></div>
+   <table class="t" style="margin-top:10px"><tr><th>Issue</th><th>Order</th><th>Type</th><th>Items</th><th>Requested</th><th>Age</th><th>Payment</th><th></th></tr>
+    <tr><td>IS-0211</td><td>FF-10466</td><td>Missing item</td><td>Butter Naan ×1</td><td>₹47.25</td><td>18 min</td><td>UPI</td><td><span class="btn" style="padding:4px 10px">Review</span></td></tr>
+    <tr><td>IS-0209</td><td>FF-10431</td><td>Quality</td><td>Biryani ×2</td><td>₹520.00</td><td>1 h</td><td>Card</td><td><b class="small">Needs Ops/Finance (&gt; ₹300)</b></td></tr>
+    <tr><td>IS-0204</td><td>FF-10398</td><td>Wrong item</td><td>Thali ×1</td><td>₹189.00</td><td>3 h</td><td>COD</td><td><span class="small">Collect UPI/bank <i class="n">3</i></span></td></tr></table>
+   <div class="box" style="margin-top:14px;width:520px"><b>IS-0211 · Review</b><div class="row" style="gap:12px;margin-top:6px"><div class="img" style="width:90px;height:70px"></div><div class="small">Customer: "Only 1 naan received."<br>Restaurant note: none<br>Customer history: 14 orders, 1 prior issue</div></div>
+    <div class="row" style="margin-top:8px"><span class="small">Refund ₹</span><div class="inp" style="width:90px;color:#222">47.25</div><span class="small">Cost bearer: <b>Restaurant</b> ▾</span></div>
+    <div class="row" style="margin-top:10px"><div class="btn2" style="flex:1">Reject with reason</div><div class="btn" style="flex:1">Approve refund</div></div></div>
+  </div>
+</div><figcaption><b>ADM-A04 Issues and refund approvals</b><ol>
+<li>Above ₹300 a Support agent can't approve; the case waits for Ops/Finance (BRU-28, AC-054-02).</li>
+<li>Refunds failing 3 times in 24 h move to the manual queue ADM-A10 (BRU-47, AC-054-05).</li>
+<li>COD refunds need UPI/bank details captured (BRU-29, AC-054-03). Cost bearer drives the payout deduction (AC-057-01).</li></ol></figcaption></figure>
+
+<figure class="wide"><div class="desk">
+  <div class="side"><b style="display:block;margin:0 0 12px 6px">FoodFlow Admin</b><div>Live orders</div><div>Issues &amp; refunds</div><div>Restaurants</div><div>Riders</div><div>Payouts &amp; COD</div><div class="on">Configuration</div></div>
+  <div class="main"><div class="row sp"><b style="font-size:16px">Configuration</b><div class="row"><span class="chip">Zone</span><span class="chip on">Fees &amp; limits</span><span class="chip">Timers</span><span class="chip">Promo (R1.1)</span></div></div>
+   <table class="t" style="margin-top:10px"><tr><th>Parameter</th><th>Current</th><th>Allowed range</th><th>Owner role</th><th>Last changed</th><th></th></tr>
+    <tr><td>Delivery fee ≤ 3 km</td><td>₹20</td><td>₹0 – ₹100</td><td>Finance</td><td>10-Jan · Priya</td><td><u>Edit</u></td></tr>
+    <tr><td>Delivery fee 3–5 km</td><td>₹30</td><td>₹0 – ₹150</td><td>Finance</td><td>10-Jan · Priya</td><td><u>Edit</u></td></tr>
+    <tr><td>Platform fee</td><td>₹5</td><td>₹0 – ₹20</td><td>Finance</td><td>–</td><td><u>Edit</u></td></tr>
+    <tr><td>Minimum order value</td><td>₹99</td><td>₹0 – ₹500</td><td>Finance</td><td>–</td><td><u>Edit</u></td></tr>
+    <tr><td>COD max order value</td><td>₹800</td><td>₹0 – ₹5,000</td><td>Finance</td><td>–</td><td><u>Edit</u></td></tr>
+    <tr><td>Accept timeout</td><td>180 s</td><td>60 – 600 s</td><td>Ops <i class="n">1</i></td><td>–</td><td class="sub">read-only</td></tr></table>
+   <div class="modal" style="top:62%;width:470px"><b>Edit: Delivery fee ≤ 3 km</b><div class="row" style="margin:10px 0"><span class="small">New value ₹</span><div class="inp" style="width:80px;color:#222">15</div><span class="sub">Allowed ₹0 – ₹100 <i class="n">2</i></span></div><div class="inp">Reason for change (required)</div>
+   <div class="warn small" style="margin-top:8px">Applies to new carts immediately. Orders already placed are unchanged. Commission/fee changes for restaurants need 15 days' notice. <i class="n">3</i></div>
+   <div class="row" style="margin-top:10px"><div class="btn2" style="flex:1">Cancel</div><div class="btn" style="flex:1">Save (audit-logged)</div></div></div>
+  </div>
+</div><figcaption><b>ADM-A07 Configuration</b><ol>
+<li>Role-based: Ops sees fee parameters read-only (AC-055-03); shown here as a Finance user.</li>
+<li>Out-of-range values rejected with the allowed range (AC-055-02).</li>
+<li>Effect and notice rules stated in the dialog (AC-055-01, BRU-35). Every save is audit-logged with before/after values (US-059).</li></ol></figcaption></figure>
+
+<figure class="wide"><div class="desk">
+  <div class="side"><b style="display:block;margin:0 0 12px 6px">FoodFlow Admin</b><div>Live orders</div><div>Issues &amp; refunds</div><div>Restaurants</div><div>Riders</div><div class="on">Payouts &amp; COD</div><div>Configuration</div></div>
+  <div class="main"><div class="row sp"><b style="font-size:16px">Payouts &amp; COD reconciliation</b><div class="row"><span class="chip on">Restaurant payouts</span><span class="chip">Rider payouts</span><span class="chip">COD daily</span><span class="chip">Manual refunds</span></div></div>
+   <div class="row sp" style="margin:10px 0"><span>Cycle <b>Mon 11 – Sun 17 Jan</b> · pay date Wed 20 Jan</span><span class="chip">Status: <b>Prepared by Priya – awaiting checker</b> <i class="n">1</i></span></div>
+   <table class="t"><tr><th>Restaurant</th><th>Orders</th><th>Gross</th><th>Commission / fee</th><th>Refund deductions</th><th>TDS / TCS*</th><th>Net payable</th></tr>
+    <tr><td>Rasoi Junction</td><td>148</td><td>₹47,360</td><td>−₹5,683</td><td>−₹420</td><td>−₹…</td><td><b>₹…</b></td></tr>
+    <tr><td>Spice Route Biryani</td><td>96</td><td>₹38,400</td><td>Flat ₹2,880</td><td>−₹0</td><td>−₹…</td><td><b>₹…</b></td></tr></table>
+   <div class="sub">*Statutory deductions per tax advisor (CR-02). Values blank in wireframe on purpose. <i class="n">2</i></div>
+   <div class="box" style="margin-top:12px;width:560px"><b class="small">COD – today</b><table class="t"><tr><th>Rider</th><th>Collected</th><th>Deposited</th><th>Variance</th></tr><tr><td>Imran</td><td>₹1,450</td><td>₹1,450</td><td>₹0</td></tr><tr><td>Aman</td><td>₹1,450</td><td>₹1,400</td><td><b>⚠ ₹50</b> <i class="n">3</i></td></tr></table></div>
+   <div class="row" style="position:absolute;right:18px;bottom:16px;gap:8px"><span class="btn2" style="padding:7px 12px">Download CSV</span><span class="btn" style="padding:8px 12px;opacity:.35">Approve &amp; export bank file</span></div></div>
+</div><figcaption><b>ADM-A09 Payouts and COD reconciliation</b><ol>
+<li>Maker-checker: the preparer can't approve their own file; the export button is enabled only for a different Finance user (BRC §3, G-PM-05).</li>
+<li>Both pricing models side by side, % commission and flat fee (D-07); net = gross − commission/fee − attributable refunds − statutory deductions (AC-057-01).</li>
+<li>COD variance flagged per rider (AC-057-02) and blocks that rider's next payout until resolved (proposal – FB-09).</li></ol></figcaption></figure>
+</div>
+
+<h2>E. Not Wireframed (follow the templates in FF-UX-004)</h2>
+<p class="legend">CUS-S01, S02b, S04, S06a, S09 (gateway SDK), SX3, S15, S16 · RES-R01, R06 (side panel), R08–R11 · RID-D01, D02, D06, D10, D12, D13 · ADM-A01, A05, A06, A08, A10–A14. These reuse the list, detail, form and confirmation patterns above and will be sketched during sprint refinement (Definition of Ready: a story with a UI needs an approved wireframe or an agreed template).</p>
+</body>
+</html>

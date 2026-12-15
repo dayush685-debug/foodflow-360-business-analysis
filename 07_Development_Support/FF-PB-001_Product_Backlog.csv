@@ -1,0 +1,71 @@
+﻿Rank,ID,Epic,Item,MoSCoW,Baseline pts,Current est.,Sprint / release,Release,Screens,Status,Notes
+1,US-061,EP-13,OTP and critical SMS sent through a DLT-registered provider,Must,2,2,S0,R1.0,Backend,Done (simulated),–
+2,US-062,EP-13,push notifications delivered to all apps and the dashboard,Must,3,3,S0,R1.0,Backend,Done (simulated),–
+3,US-064,EP-13,"maps services for geocoding, zone checks, distance and ETA",Must,3,3,S0,R1.0,Backend,Done (simulated),–
+4,US-056,EP-12,"every order, offer and refund event logged with timestamps",Must,3,3,S0,R1.0,Backend,Done (simulated),–
+5,US-048,EP-12,give each admin user a role with specific permissions,Must,3,3,S0,R1.0,"ADM-A01, ADM-A11",Done (simulated),–
+6,US-001,EP-01,log in with my mobile number and an OTP,Must,5,5,S1,R1.0,"CUS-S01, CUS-S02",Done (simulated),–
+7,US-002,EP-01,set my delivery location with a map pin and address details,Must,5,5,S1,R1.0,CUS-S03,Done (simulated),–
+8,US-004,EP-01,"see the terms, privacy notice and grievance contact, give consent and request deletion of ",Must,2,2,S1,R1.0,"CUS-S02, CUS-S16",Done (simulated),–
+9,US-005,EP-02,"see restaurants that are open and deliver to my address, with ETA, rating and cuisine",Must,5,5,S1,R1.0,"CUS-S03, CUS-S04",Done (simulated),–
+10,US-006,EP-02,search for a restaurant or dish by name,Must,3,3,S1,R1.0,Backend,Done (simulated),–
+11,US-007,EP-02,"filter by veg-only, cuisine, rating and delivery time",Must,3,3,S1,R1.0,CUS-S04,Done (simulated),–
+12,US-008,EP-02,"browse a restaurant's menu by category with prices, veg markers, customisations, availabil",Must,5,5,S1,R1.0,CUS-S05/06,Done (simulated),–
+13,US-009,EP-03,build a cart from one restaurant and be warned before switching restaurants,Must,3,3,S1,R1.0,CUS-S07,Done (simulated),–
+14,US-010,EP-03,see every charge itemised before I pay,Must,3,3,S1,R1.0,CUS-S08,Done (simulated),–
+15,US-024,EP-08,log in and give my staff limited access,Must,3,3,S1,R1.0,"RES-R01, RES-R10",Done (simulated),–
+16,US-026,EP-08,mark an item in or out of stock with one tap,Must,2,2,S1,R1.0,RES-R05,Done (simulated),–
+17,US-028,EP-08,"open, close or pause the store with an auto-resume time",Must,2,2,S1,R1.0,RES-R07,Done (simulated),–
+18,US-029,EP-09,"get a repeating alert for each new order until I acknowledge it, and see orders in queues",Must,5,5,S1,R1.0,RES-R02,Done (simulated),–
+19,US-030,EP-09,accept an order with a prep time or reject it with a reason,Must,5,5,S1,R1.0,RES-R03,Done (simulated),–
+20,US-031,EP-09,"mark food ready, or extend prep time once",Must,3,3,S1,R1.0,RES-R04,Done (simulated),–
+21,US-025,EP-08,"create and edit my menu categories, items, prices, photos and add-ons",Must,5,5,S2,R1.0,"RES-R05, RES-R06",Committed (carried from S1),D-15: 8→5 pts; Carried from S1
+22,US-013,EP-04,choose cash on delivery when I am eligible,Must,3,3,S2,R1.0,CUS-S08,Committed (carried from S1),Carried from S1
+23,US-045,EP-11,dispatch to start based on expected food-ready time,Must,8,8,S2,R1.0,Backend,Committed – in progress,–
+24,US-046,EP-11,"orders offered to the nearest eligible rider, then the next one if declined or timed out",Must,8,7,S2,R1.0,Backend,Committed – in progress,D-15: 8→7 pts
+25,US-047,EP-11,"be alerted when no rider accepts in time, or ready food has had no rider for 15 min",Must,2,2,S2,R1.0,ADM-A02,Committed – in progress,–
+26,US-036,EP-10,log in with OTP and see my profile and verification status,Must,2,2,S2,R1.0,"RID-D01, RID-D02",Committed – in progress,–
+27,US-037,EP-10,go online or offline,Must,2,2,S2,R1.0,RID-D03,Committed – in progress,–
+28,US-038,EP-10,"see pickup distance, drop distance and earnings, then accept or decline an offer",Must,5,5,S2,R1.0,RID-D04,Committed – in progress,–
+29,US-039,EP-10,navigate with Google Maps and update my trip status,Must,3,3,S2,R1.0,"RID-D05, RID-D06, RID-D07, RID-D11",Committed – in progress,–
+30,US-040,EP-10,complete a delivery by entering the customer's OTP,Must,3,3,S2,R1.0,RID-D08,Committed – in progress,–
+31,US-041,EP-10,see the cash to collect on COD orders and my cash-in-hand,Must,5,3,S2,R1.0,"RID-D03, RID-D08, RID-D10",Committed – in progress,D-15: 5→3 pts
+32,US-042,EP-10,"see my earnings per order, day and week, and my payout history",Must,3,2,S2,R1.0,RID-D09,Committed – in progress,D-15: 3→2 pts
+33,US-015,EP-05,see my order's status timeline and be notified at each step,Must,5,5,S2,R1.0,"CUS-S10, CUS-S11, CUS-S13, CUS-SX3",Committed – in progress,–
+34,US-016,EP-05,see the rider's live location after pickup,Must,5,3,S2,R1.0,CUS-S12,Committed – in progress,D-15: 5→3 pts
+35,US-017,EP-05,"be told early when my order is running late, with a new ETA",Must,3,3,S2,R1.0,"CUS-S11, CUS-S12",Committed – in progress,–
+36,US-018,EP-05,see my delivery OTP once my order is picked up,Must,1,1,S2,R1.0,CUS-S12,Committed – in progress,–
+37,US-012,EP-04,"pay online by UPI, card or net banking and get a confirmed order",Must,8,6,S2,R1.0,CUS-S09,Committed – in progress,D-15: 8→6 pts
+38,US-014,EP-04,have my money returned automatically if I'm charged but no order is created,Must,3,3,S2,R1.0,Backend,Committed – in progress,–
+39,US-049,EP-12,"create a restaurant account, record documents and mark verification",Must,3,2,S2,R1.0,ADM-A05,Committed – in progress,D-15: 3→2 pts
+40,US-051,EP-12,see a live order list with delay flags and filters,Must,5,5,S2,R1.0,ADM-A02,Committed – in progress,–
+41,US-052,EP-12,manually assign or reassign a rider,Must,3,2,S2,R1.0,ADM-A03,Committed – in progress,D-15: 3→2 pts
+42,US-054,EP-12,"issue full or item-level refunds within my limit, re-enable COD and see issues per order",Must,5,4,S2,R1.0,"ADM-A03, ADM-A04, ADM-A10, ADM-A14",Committed – in progress,D-15: 5→4 pts
+43,US-055,EP-12,"change zone, fees, commission model, limits and promo codes without a code release",Must,5,3,S2,R1.0,"ADM-A07, ADM-A08",Committed – in progress,D-15: 5→3 pts
+44,US-050,EP-12,verify riders and record orientation completion,Must,2,2,S3,R1.0,ADM-A06,Forecast,–
+45,US-053,EP-12,cancel an order with a cause code,Must,3,3,S3,R1.0,"ADM-A03, RID-D11",Forecast,–
+46,US-019,EP-06,cancel my order and see the refund I'll get before confirming,Must,5,5,S3,R1.0,"CUS-S11, CUS-SX1",Forecast,–
+47,US-020,EP-06,"report missing, wrong or poor-quality items with an optional photo",Must,5,5,S3,R1.0,CUS-SX2,Forecast,–
+48,US-021,EP-06,see the status of my refund,Must,2,2,S3,R1.0,"CUS-S15, CUS-SX2, CUS-SX3",Forecast,–
+49,US-022,EP-07,rate the restaurant and the delivery,Must,3,3,S3,R1.0,CUS-S14,Forecast,–
+50,US-057,EP-12,"export payout statements and daily COD reconciliation as CSV, and record rider deposits",Must,3,3,S3,R1.0,"ADM-A09, ADM-A10, RID-D10",Forecast,–
+51,US-058,EP-12,a GST-compliant invoice generated for every order from an approved template,Must,3,3,S3,R1.0,CUS-S13,Forecast,–
+52,US-059,EP-12,every admin action logged with before/after values,Must,2,2,S3,R1.0,ADM-A12,Forecast,–
+53,US-044,EP-10,press an SOS button in an emergency,Should,3,3,R1.1,R1.1,RID-D12,R1.1 backlog (rank 1),–
+54,US-011,EP-03,apply a promo code and see the discount before paying,Should,3,3,R1.1,R1.1,"ADM-A08, CUS-S08",R1.1 backlog (rank 2),–
+55,US-063,EP-13,call the customer about an active order without either side seeing real numbers,Should,5,5,R1.1,R1.1,RID-D07,R1.1 backlog (rank 3),–
+56,US-043,EP-10,use the app in Hindi,Should,5,5,R1.1,R1.1,RID-D13,R1.1 backlog (rank 4),–
+57,US-032,EP-09,flag an item as unavailable in an accepted order,Should,5,5,R1.1,R1.1,RES-R04,R1.1 backlog (rank 5),–
+58,US-003,EP-01,save and label several addresses,Should,2,2,R1.1,R1.1,CUS-S16,R1.1 backlog (rank 6),–
+59,US-027,EP-08,set a packaging charge per item,Should,2,2,R1.1,R1.1,RES-R06,R1.1 backlog (rank 7),–
+60,US-033,EP-09,see order-level earnings and weekly payout statements,Should,5,5,R1.1,R1.1,RES-R08,R1.1 backlog (rank 8),–
+61,US-066,EP-02,get results even when I make a small spelling mistake,Should,2,2,R1.1,R1.1,Backend,R1.1 backlog (rank 9),–
+62,US-023,EP-07,reorder a previous order in one tap,Should,3,3,R1.1,R1.1,CUS-S15,R1.1 backlog (rank 10),–
+63,US-034,EP-09,see ratings and comments,Should,2,2,R1.1,R1.1,RES-R09,R1.1 backlog (rank 11),–
+64,US-060,EP-12,see KPIs by day and week on a dashboard,Should,5,5,R1.1,R1.1,ADM-A13,R1.1 backlog (rank 12),–
+65,US-035,EP-09,register myself and upload my documents,Should,5,5,R1.1,R1.1,RES-R11,R1.1 backlog (rank 13),–
+66,US-065,EP-10,be compensated when I wait beyond the food-ready time,Could,5,5,Post-pilot,Post-pilot,Backend,Pending D-09,–
+67,CHG-02,CHG,"Ops edits delivery address before pickup (≤ 1 km, in zone)",Should,3,3,R1.1,R1.1,ADM-A03,Approved for R1.1,FF-CHG-001
+68,CHG-03,CHG,Kitchen order ticket (KOT) printing,Should?,5,5,R1.1?,R1.1?,RES-R02,Under assessment,FF-CHG-001
+69,CHG-06,CHG,Delivery instructions field for the rider,Should,1,1,R1.1,R1.1,CUS-S08,Approved for R1.1,FF-CHG-001
+70,CHG-08,CHG,GST summary report export (Finance),Should,2,2,R1.1,R1.1,ADM-A09,Approved for R1.1,FF-CHG-001
