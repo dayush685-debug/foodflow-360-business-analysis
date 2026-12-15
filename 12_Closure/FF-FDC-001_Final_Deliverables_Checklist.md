@@ -32,7 +32,7 @@
 | 12 | 13 | 12 | 1 | 0 |
 | **Total** | **142** | **130** | **12** | **0** |
 
-Files in the repository (excluding Portfolio): **335**. Markdown documents: 123; CSV: 10; HTML: 3; scripts: 8.
+Files in the repository (excluding Portfolio): **150**. Markdown documents: 124; CSV: 10; HTML: 3; scripts: 10.
 
 ## 2. Deliverable List
 | Phase | Deliverable | Doc ID | File check | Approval (tracker) |
@@ -105,7 +105,7 @@ Files in the repository (excluding Portfolio): **335**. Markdown documents: 123;
 | 7 | Product Backlog (+CSV) – generated | FF-PB-001 | ✔ present | Approved (Gate 7) |
 | 7 | Sprint Planning Documents (S1, S2) | FF-SPP-001 | ✔ present | Approved (Gate 7) |
 | 7 | Sprint Backlogs S0–S3 – generated | FF-SB-001 | ✔ present | Approved (Gate 7) |
-| 7 | Developer Requirement Clarification Log (21 questions) | FF-DCL-001 | ✔ present | Approved (Gate 7) |
+| 7 | Developer Requirement Clarification Log (21 questions; 25 by v1.3) | FF-DCL-001 | ✔ present | Approved (Gate 7) |
 | 7 | Change Request Register (CHG-01..08) | FF-CHG-001 | ✔ present | Approved (Gate 7) |
 | 7 | Scope Creep Register (SC-01..06) | FF-SCR-001 | ✔ present | Approved (Gate 7) |
 | 7 | Updated RTM v2.0 (+CSV) – generated | FF-RTM-001 v2.0 | ✔ present | Approved (Gate 7) |

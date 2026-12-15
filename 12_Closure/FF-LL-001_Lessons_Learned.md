@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-LL-001 |
-| Version | 1.0 – Approved at Gate 12 |
+| Version | 1.1 – Approved at Gate 12 (v1.1: corrects when D-14 and D-16 were raised – FF-FINAL-AUDIT-001 D-11; no other change) |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Karan Malhotra (PM), Neha Kapoor (CTO), Priya Nair (Finance), Vikram Singh (Ops) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -29,7 +29,7 @@ A lesson is useful only if someone can act on it. Each one states: **what happen
 ## 3. Lessons from the Simulated Project [SIMULATED events, real reasoning]
 | ID | What happened | Impact | Root cause | Next time | Owner |
 |---|---|---|---|---|---|
-| **LL-02** | D-14 and D-16 (who pays for COD shortfalls and grace-period cancellations) were raised in Phase 9 and decided on 25-Feb, the day before launch | Two UAT cases blocked; Finance could not prepare payout procedures until launch eve (R-25) | Decision requests had no deadline linked to the build; Sponsor time was scarce (R-12 materialised) | Every decision request states **"needed by [date] because [build/test step]"** and a **default if not decided** | PM + BA |
+| **LL-02** | D-14 and D-16 (who pays for COD shortfalls and grace-period cancellations) were raised early (D-14 from design feedback FB-09 in Phase 6; D-16 from DQ-21 on 02-Feb in Phase 7), blocked two UAT cases in Phase 10, and were only decided on 25-Feb, the day before launch | Two UAT cases blocked; Finance could not prepare payout procedures until launch eve (R-25) | Decision requests had no deadline linked to the build; Sponsor time was scarce (R-12 materialised) | Every decision request states **"needed by [date] because [build/test step]"** and a **default if not decided** | PM + BA |
 | **LL-04** | D-17 (a 3-day contract tester, ≈ ₹15,000) was never decided and lapsed. 7 lower-priority test cases were dropped | Residual test risk accepted at Gate 10 | No default was stated, so silence meant "no" without anyone deciding it | State the default in the request. Applied for D-18: "if not decided, contracts end 26-Feb", and the decision was made | BA |
 | **LL-05** | Two success criteria were missed by design: Should stories 0 % (target ≥ 70 %) after D-13; KPI dashboard replaced by exports (PSC-09) | Closure shows "partly met" for decisions everyone agreed to | Decisions changed scope but not the success criteria document | When a decision changes a success criterion, **update FF-SUCCESS-001 in the same gate** | BA |
 | **LL-09** | Production API outage (4 min) from a connection pool sized for staging (TKT-009) | Sev 1 at Sunday peak | Production configuration was not in any checklist; no test environment has production load | Add a **production configuration review** to the release checklist; alert on pool use | CTO (MB-04) |

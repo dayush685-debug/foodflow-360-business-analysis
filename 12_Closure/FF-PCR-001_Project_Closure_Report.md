@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PCR-001 |
-| Version | 1.0 – Approved at Gate 12 |
+| Version | 1.1 – Approved at Gate 12 (v1.1: corrects when D-14 and D-16 were raised – FF-FINAL-AUDIT-001 D-11; no other change) |
 | Owner | Ayush Dubey, Business Analyst, with Karan Malhotra, PM (fictional) |
 | Reviewers | Neha Kapoor (CTO), Priya Nair (Finance), Vikram Singh (Ops), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -64,7 +64,7 @@
 | Go-live | 26-Feb | 26-Feb 11:00 | 0 |
 | Hypercare and closure | 01–05 Mar | 26-Feb – 05-Mar; Gate 12 on 05-Mar | 0 |
 
-**Where the schedule was really at risk:** not in the build, but in **decisions**. D-14 and D-16 (who pays for COD shortfalls and grace-period cancellations) were raised in Phase 9 and decided on 25-Feb, the day before launch (R-25). D-17 (a contract tester) was never decided and lapsed. This is risk R-12 (Sponsor's limited time) materialising.
+**Where the schedule was really at risk:** not in the build, but in **decisions**. D-14 and D-16 (who pays for COD shortfalls and grace-period cancellations) were raised early (D-14 from design feedback FB-09 in Phase 6; D-16 from DQ-21 on 02-Feb in Phase 7), blocked two UAT cases in Phase 10, and were only decided on 25-Feb, the day before launch (R-25). D-17 (a contract tester) was never decided and lapsed. This is risk R-12 (Sponsor's limited time) materialising.
 
 ## 5. Budget – Planned vs Actual [SIMULATED / ASSUMPTION – Finance to confirm final invoices]
 | Line | Gate 1 ROM | Gate 4 re-baseline | Forecast final | Variance vs Gate 4 |

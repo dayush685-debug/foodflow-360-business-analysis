@@ -321,7 +321,7 @@ md += f"""
 # =====================================================================================================
 # 4. Final deliverables checklist (ACTUAL check of files in this repository)
 tracker = (ROOT / "00_Project_Management" / "FF-TRACKER-001_Project_Tracker.md").read_text(encoding="utf-8")
-allfiles = [p for p in ROOT.rglob("*") if p.is_file() and "Portfolio" not in p.parts]
+allfiles = [p for p in ROOT.rglob("*") if p.is_file() and "Portfolio" not in p.parts and ".git" not in p.parts and "__pycache__" not in p.parts]
 deliv = []
 for line in tracker.splitlines():
     m = re.match(r"^\| (\d{1,2}) \| ", line)

@@ -19,8 +19,8 @@
 | 0.9 | 07-Jan-2027 | A. Dubey | Integrations, data model, state model; CTO review (simulated) |
 | 1.0 | 08-Jan-2027 | A. Dubey | Submitted for Gate 4 |
 | 1.1 | 15-Jan-2027 | A. Dubey | §5.5: restaurant alert on customer cancellation after acceptance (G-PM-06, FF-PM-009) |
-| 1.3 | 15-Dec-2026 (post-closure audit) | A. Dubey | §1 document map: counts corrected to the approved baselines (88 FRs, 66 stories, 49 rules). No requirement changed (FF-FINAL-AUDIT-001) |
 | 1.2 | 25-Feb-2027 | A. Dubey | §9 TBD log: status of every item at go-live. The log had not been updated since Gate 4; TBD-02 found still open during the handover parameter check |
+| 1.3 | 15-Dec-2026 (post-closure audit) | A. Dubey | §1 document map: counts corrected to the approved baselines (88 FRs, 66 stories, 49 rules). No requirement changed (FF-FINAL-AUDIT-001) |
 
 ---
 
