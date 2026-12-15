@@ -1,23 +1,70 @@
-# BA Interview Question Bank – 30 Questions Answered with FoodFlow Evidence
+# Master BA Interview Preparation Package – Index and Core 30 Questions
 
 | Document Control | |
 |---|---|
 | Document ID | FF-PORT-004 |
-| Version | 1.0 |
+| Version | 2.0 |
 | Author | Ayush Dubey |
-| Written | 15-Dec-2026 |
+| Written | 15-Dec-2026 (v1.0); 15-Dec-2026 (v2.0) |
+| Status | Final – self-prepared; not reviewed by a practising BA yet (see FF-MENTOR-REVIEW-001) |
 
-**How to use this:** each answer follows the same pattern. First the principle in one sentence, then a FoodFlow example with its document ID, then what you would do differently in a real setting. Interviewers trust specifics. They also trust you more when you say what was simulated, not less.
+| Version | Change |
+|---|---|
+| 1.0 | 30 questions answered with FoodFlow evidence |
+| 2.0 | Became the master index for the full package: 270 questions in Parts A–J, 8 practical exercises with model answers, and a study plan. The original 30 are kept below as the "core 30" quick-fire set. Objectives count corrected (7 → 8, BO-07 is split into 07a and 07b). |
 
 > **Standing line for any "was this real?" question:** "The company and stakeholders were fictional and the outcomes were simulated. The analysis and every document are my real work, and the repository labels which is which."
 
+## 1. Package Contents
+
+Every question in Parts A–J has four parts:
+- **Answer:** the reasoning, not just a definition.
+- **Example:** a real-world example.
+- **FoodFlow:** where to show it in the case study.
+- **Avoid:** mistakes to avoid.
+
+| Part | Topic | Questions | File |
+|---|---|---|---|
+| A | BA fundamentals | 50 | [FF-PORT-004A](Interview_Preparation/FF-PORT-004A_BA_Fundamentals.md) |
+| B | BRD and SRS | 30 | [FF-PORT-004B](Interview_Preparation/FF-PORT-004B_BRD_SRS_and_Requirement_Gathering.md) |
+| C | Agile and Scrum | 30 | [FF-PORT-004C](Interview_Preparation/FF-PORT-004C_Agile_Scrum_and_UAT_QA.md) |
+| D | SQL and data analysis (queries run on a practice database) | 30 | [FF-PORT-004D](Interview_Preparation/FF-PORT-004D_SQL_and_Data_Analysis.md) |
+| E | Scenario-based | 30 | [FF-PORT-004E](Interview_Preparation/FF-PORT-004E_Scenarios_and_Stakeholder_Management.md) |
+| F | Stakeholder management | 20 | [FF-PORT-004E](Interview_Preparation/FF-PORT-004E_Scenarios_and_Stakeholder_Management.md) |
+| G | UAT and QA | 20 | [FF-PORT-004C](Interview_Preparation/FF-PORT-004C_Agile_Scrum_and_UAT_QA.md) |
+| H | Requirement gathering | 20 | [FF-PORT-004B](Interview_Preparation/FF-PORT-004B_BRD_SRS_and_Requirement_Gathering.md) |
+| I | FoodFlow practical | 20 | [FF-PORT-004I](Interview_Preparation/FF-PORT-004I_FoodFlow_Practical_and_Challenge_Questions.md) |
+| J | Difficult and challenge questions | 20 | [FF-PORT-004I](Interview_Preparation/FF-PORT-004I_FoodFlow_Practical_and_Challenge_Questions.md) |
+| – | Practical exercises (8, with model answers) | – | [FF-PORT-004X](Interview_Preparation/FF-PORT-004X_Practical_Exercises.md) |
+| – | SQL practice database (synthetic) | – | [foodflow_practice.sql](Interview_Preparation/sql/foodflow_practice.sql) |
+| – | Core 30 quick-fire answers | 30 | Section 3 below |
+
+## 2. Study Plan (suggested: 2 weeks, about 1 hour a day)
+
+| Days | Focus | How to practise |
+|---|---|---|
+| 1–2 | Part I + Part J | Say the answers aloud with the documents open. Record yourself once. |
+| 3–4 | Parts A and B | Cover the answer, explain in your own words, then compare. |
+| 5 | Part H + exercises 1–2 | Write the user stories and ACs before reading the model answers. |
+| 6–7 | Parts C and G + exercises 3, 7 | Rebuild one RTM row and five test cases from scratch. |
+| 8 | Part D | Load the SQL practice file into SQLite and run every query yourself. |
+| 9–10 | Parts E and F + exercises 4–6, 8 | Answer each scenario with clarify → options → recommend → who decides. |
+| 11–12 | Mock interview | Ask a friend to pick 15 random questions, including 5 from Part J. |
+| 13–14 | Gaps | Revisit whatever you hesitated on. Check FF-PORT-006 for skill gaps. |
+
+**Before each interview:** the 60-second pitch (FF-PORT-005 §A), the answer checklist at the end of this document, and the standing honesty line above.
+
 ---
 
-## Part A – Technical BA Questions (1–15)
+## 3. Core 30 – Quick-Fire Answers (v1.0, unchanged except the objectives count)
+
+**How to use this:** each answer follows the same pattern. First the principle in one sentence, then a FoodFlow example with its document ID, then what you would do differently in a real setting. Interviewers trust specifics. They also trust you more when you say what was simulated, not less.
+
+### Core 1–15 – Technical BA Questions
 
 **1. What's the difference between a BRD and an SRS?**
 A BRD says what the *business* needs and why: objectives, scope, business requirements and rules, stakeholders. An SRS says what the *system* must do to meet those needs: functional and non-functional requirements, use cases and interfaces.
-*In FoodFlow:* the BRD has 31 business requirements traced to 7 objectives. The SRS breaks them into 88 functional and 38 non-functional requirements. For example, BR-18 (prep-time-aware assignment) became FR-DSP-01.
+*In FoodFlow:* the BRD has 31 business requirements traced to 8 objectives. The SRS breaks them into 88 functional and 38 non-functional requirements. For example, BR-18 (prep-time-aware assignment) became FR-DSP-01.
 
 **2. How do you write a good user story and acceptance criteria?**
 The story format is: role, need, benefit. It should be small enough for one sprint and valuable on its own (INVEST). Acceptance criteria use Given/When/Then with concrete values, so a tester can check them without asking.
@@ -91,7 +138,7 @@ Separate *project* success from *product* success. Project success means scope, 
 
 ---
 
-## Part B – Scenario Questions (16–30)
+### Core 16–30 – Scenario Questions
 
 **16. The Sponsor wants a new feature two weeks before launch. What do you do?**
 - Don't say no; log it as a change request.
@@ -181,7 +228,7 @@ Log each one in a scope creep register, even if it is small, and redirect it to 
 
 ---
 
-## Answer Checklist
+## 4. Answer Checklist
 Before an interview, make sure you can answer each of these without notes:
 - [ ] The problem in one sentence, and the positioning change (D-12)
 - [ ] One full trace: BO-03 → … → KPI-06
