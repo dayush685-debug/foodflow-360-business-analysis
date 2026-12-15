@@ -8,7 +8,7 @@
 | Reviewer | Senior BA / Project Mentor |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 1 (15-Dec-2026)** |
+| Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
 
 **Scoring:** Probability (P) 1–5 × Impact (I) 1–5 = Score. **High ≥ 15**, **Medium 8–14**, **Low ≤ 7**.
 **Response types:** Avoid · Mitigate · Transfer · Accept.

@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PM-001 |
-| Version | 1.0 – Submitted for Gate 5 |
+| Version | 1.0 – Approved at Gate 5 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Sana Sheikh (UX), Vikram Singh (Ops), Meera Joshi (CS) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |

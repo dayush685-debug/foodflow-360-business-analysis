@@ -8,7 +8,7 @@
 | Reviewers | Vikram Singh (Ops), Priya Nair (Finance), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 (project calendar: Week 4); revised Week 5 |
-| Status | **Approved – Gate 4 (15-Dec-2026)**; v1.1 additions approved at Gate 5 (15-Dec-2026); v1.2 change approved at Gate 6 (15-Dec-2026); v1.3 changes approved at Gate 7 (15-Dec-2026); v1.4 change approved at Gate 9 (15-Dec-2026); v1.5 changes approved at Gate 11 (15-Dec-2026) |
+| Status | **Approved – Gate 4 (15-Dec-2026)** – simulated approval; v1.1 additions approved at Gate 5 (15-Dec-2026); v1.2 change approved at Gate 6 (15-Dec-2026); v1.3 changes approved at Gate 7 (15-Dec-2026); v1.4 change approved at Gate 9 (15-Dec-2026); v1.5 changes approved at Gate 11 (15-Dec-2026) |
 
 The single authoritative list of business rules. It extends **FF-BRD-001 §10** (BRU-01 – BRU-40, approved at Gate 3) with five rules identified during SRS analysis (BRU-41 – BRU-45), plus two found during process modelling (BRU-46 – BRU-47, FF-PM-009). The BRD states *what* each rule is. This catalogue adds **rule type, configuration parameter, owner and where it's implemented**, so rules can be changed safely.
 

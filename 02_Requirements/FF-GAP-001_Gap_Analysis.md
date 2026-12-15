@@ -8,7 +8,7 @@
 | Reviewer | Senior BA / Project Mentor |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 2 (15-Dec-2026)** |
+| Status | **Approved – Gate 2 (15-Dec-2026)** – simulated approval |
 
 Gap analysis compares **where things are (current state)** with **where they need to be (desired state)**. The difference becomes requirements, process changes or business actions. Not every gap is closed by software.
 

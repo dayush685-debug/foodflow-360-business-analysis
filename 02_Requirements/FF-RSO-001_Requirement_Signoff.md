@@ -7,7 +7,7 @@
 | Owner | Ayush Dubey, Business Analyst |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
 | Created | 15-Dec-2026 (project calendar: 24-Dec-2026) |
-| Status | **Approved – Gate 2 (15-Dec-2026)** |
+| Status | **Approved – Gate 2 (15-Dec-2026)** – simulated approval |
 
 > **What is being signed:** agreement that the requirements below are complete and correct enough to write the BRD (Phase 3). This is **not** a final freeze. After the BRD is signed (Gate 3), changes go through Change Control.
 > **Simulation notice:** no real person has signed. Signature cells must stay empty or be marked SIMULATED.

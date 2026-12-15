@@ -3,12 +3,12 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-RPM-001 |
-| Version | 1.0 – Submitted for Gate 4 |
+| Version | 1.0 – Approved at Gate 4 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Karan Malhotra (PM), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
 | Created / Revised | 15-Dec-2026 (project calendar: Week 4) |
-| Status | **Approved – Gate 4 (15-Dec-2026)** – D-13 Options A + B accepted |
+| Status | **Approved – Gate 4 (15-Dec-2026)** – simulated approval – D-13 Options A + B accepted |
 
 MoSCoW (FF-PRIO-001) answers **"is it in this release?"** This matrix answers two further questions:
 1. **In what order should we build and protect things?** (weighted scoring)

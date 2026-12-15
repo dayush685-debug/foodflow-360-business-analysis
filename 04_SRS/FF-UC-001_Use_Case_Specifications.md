@@ -3,12 +3,12 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-UC-001 |
-| Version | 1.0 – Submitted for Gate 4 |
+| Version | 1.0 – Approved at Gate 4 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 (project calendar: Week 4) |
-| Status | **Approved – Gate 4 (15-Dec-2026)** |
+| Status | **Approved – Gate 4 (15-Dec-2026)** – simulated approval |
 
 Use cases describe **end-to-end interactions** between an actor and the system, including what goes wrong. User stories slice the work for sprints; use cases keep the whole journey coherent. Use case diagrams follow in Phase 5.
 

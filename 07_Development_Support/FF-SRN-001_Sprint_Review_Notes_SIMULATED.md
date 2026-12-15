@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-SRN-001 |
-| Version | 1.0 – Submitted for Gate 7 |
+| Version | 1.0 – Approved at Gate 7 |
 | Owner | Ayush Dubey, Business Analyst |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
 | Created / Revised | 15-Dec-2026 (project calendar: S0 review 15-Jan-2027; S1 review 29-Jan-2027; D-15 paper 01-Feb-2027) |

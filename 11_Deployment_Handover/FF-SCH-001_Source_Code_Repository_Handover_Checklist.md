@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-SCH-001 |
-| Version | 1.0 – Submitted for Gate 11 |
+| Version | 1.0 – Approved at Gate 11 |
 | Owner | Neha Kapoor, CTO (fictional) |
 | Prepared with | Ayush Dubey, BA |
 | From → To | Project team incl. 2 contract developers → FoodFlow BAU engineering |

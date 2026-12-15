@@ -8,7 +8,7 @@
 | Reviewer | Senior BA / Project Mentor; Karan Malhotra, PM (fictional) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 1 (15-Dec-2026)** |
+| Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
 
 > All named individuals are **fictional**. External groups (restaurants, riders, customers) will be represented by real-world-style **panels** recruited in Phase 2; panel members are TBD.
 

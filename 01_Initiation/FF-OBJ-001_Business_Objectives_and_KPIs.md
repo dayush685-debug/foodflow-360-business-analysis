@@ -8,7 +8,7 @@
 | Reviewer | Senior BA / Project Mentor |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 1 (15-Dec-2026)** |
+| Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
 
 ---
 

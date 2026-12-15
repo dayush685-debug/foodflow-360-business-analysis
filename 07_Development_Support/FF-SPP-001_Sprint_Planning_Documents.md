@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-SPP-001 |
-| Version | 1.0 – Submitted for Gate 7 |
+| Version | 1.0 – Approved at Gate 7 |
 | Owner | Ayush Dubey, Business Analyst (planning facilitated with Neha Kapoor, CTO, acting Scrum Master – fictional) |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
 | Created / Revised | 15-Dec-2026 (project calendar: S1 planning 18-Jan-2027; S2 planning 01-Feb-2027) |

@@ -8,7 +8,7 @@
 | Reviewer | Neha Kapoor (CTO), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 2 (15-Dec-2026)** |
+| Status | **Approved – Gate 2 (15-Dec-2026)** – simulated approval |
 
 > This is a **collection**: candidate functional requirements traced to BRs. In Phase 4 they become the SRS with user stories, Given-When-Then acceptance criteria and use cases. Wording follows "The system shall…". Priority inherits from the parent BR unless stated.
 > Configurable values (e.g., 3 min, ₹800) are **[ASSUMPTION]** defaults set via admin configuration (BR-24).

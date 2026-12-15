@@ -8,7 +8,7 @@
 | Reviewer | Senior BA / Project Mentor |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 1 (15-Dec-2026)** |
+| Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
 
 > **Validation status:** every problem below is a **hypothesis** derived from the simulated kickoff (FF-MOM-001) and publicly known industry context. None has been validated with real restaurants, riders or customers. Phase 2 discovery must confirm, refine or discard each one.
 

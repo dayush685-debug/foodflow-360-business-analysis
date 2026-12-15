@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PM-006 |
-| Version | 1.0 – Submitted for Gate 5 |
+| Version | 1.0 – Approved at Gate 5 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Vikram Singh (Ops), Priya Nair (Finance), Meera Joshi (CS), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |

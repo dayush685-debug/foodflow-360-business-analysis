@@ -1,6 +1,6 @@
 # Phase 4 Learning Notes – Requirement Analysis & SRS
 
-| Doc ID | FF-LEARN-P4 | Version | 1.0 | Created | 15-Dec-2026 |
+| Document ID | FF-LEARN-P4 | Version | 1.1 (final audit: points total corrected) | Created | 15-Dec-2026 |
 |---|---|---|---|---|---|
 
 ## 1. Concepts in plain language
@@ -14,7 +14,7 @@
 | **Use case** | Full end-to-end interaction, including alternate and failure paths | UC-03 place and pay (5 exception flows) |
 | **RTM** | A table proving every requirement is built and tested, and nothing is built without a reason | FF-RTM-001, 105 rows |
 | **INVEST** | Independent, Negotiable, Valuable, Estimable, Small, Testable | No story larger than 8 points |
-| **Story points** | Relative size, not hours; teams calibrate to their own velocity | 254 points in the backlog |
+| **Story points** | Relative size, not hours; teams calibrate to their own velocity | 243 points in the backlog (FF-US-001) |
 | **Definition of Done** | Quality bar for *every* story (tests, review, no Critical bugs) | FF-AC-001 header |
 | **State machine** | Allowed states and transitions; anything else is rejected | SRS §6: 10 transitions |
 

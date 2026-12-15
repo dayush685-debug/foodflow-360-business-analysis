@@ -8,7 +8,7 @@
 | Reviewer | Priya Nair, Finance (fictional) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 1 (15-Dec-2026)** |
+| Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
 
 > **Every figure in this document is an [ASSUMPTION].** Rates are illustrative Indian-market contract rates for a seed-stage startup and have not been validated against real quotes. Estimate class: **Rough Order of Magnitude (ROM), accuracy −25% to +75%.** It will be refined to a budget estimate after the SRS (Gate 4) when the Tech Lead can estimate from user stories.
 

@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-RCD-001 |
-| Version | 1.0 – Submitted for Gate 7 |
+| Version | 1.0 – Approved at Gate 7 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Priya Nair (Finance), Vikram Singh (Ops), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |

@@ -9,6 +9,8 @@
 
 **Status values:** Not Started · In Progress · Draft Complete · Approved · Rework
 **Approval values:** – · Pending · Approved · Rejected
+**Version column:** the document's current version (corrected in the final audit, FF-FINAL-AUDIT-001). Rows labelled *Revisions*, *Baseline changes* or *Log updates* record when a later version was made.
+**All approvals are simulated:** recorded by the learner on the Sponsor's behalf.
 
 ## Gate Status
 | Gate | Phase | Week | Status | Approved On |
@@ -30,12 +32,12 @@
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
 |---|---|---|---|---|---|---|---|
 | 1 | Project Charter | FF-CHARTER-001 | BA / PM | Approved | 1.0 | All Phase 1 docs | Approved |
-| 1 | Business Problem Statement | FF-PS-001 | BA | Approved | 1.0 | FF-MOM-001 | Approved |
-| 1 | Business Objectives & KPIs | FF-OBJ-001 | BA | Approved | 1.0 | FF-PS-001 | Approved |
-| 1 | Project Scope Document + In/Out Matrix | FF-SCOPE-001 | BA | Approved | 1.0 | FF-OBJ-001 | Approved |
-| 1 | Stakeholder Matrix & Register | FF-STK-001 | BA | Approved | 1.0 | – | Approved |
+| 1 | Business Problem Statement | FF-PS-001 | BA | Approved | 1.1 | FF-MOM-001 | Approved |
+| 1 | Business Objectives & KPIs | FF-OBJ-001 | BA | Approved | 1.1 | FF-PS-001 | Approved |
+| 1 | Project Scope Document + In/Out Matrix | FF-SCOPE-001 | BA | Approved | 1.1 | FF-OBJ-001 | Approved |
+| 1 | Stakeholder Matrix & Register | FF-STK-001 | BA | Approved | 1.1 | – | Approved |
 | 1 | RACI Matrix | FF-RACI-001 | BA / PM | Approved | 1.0 | FF-STK-001 | Approved |
-| 1 | Initial Risk Register | FF-RISK-001 | PM / BA | Approved | 1.0 | – | Approved |
+| 1 | Initial Risk Register | FF-RISK-001 | PM / BA | Approved | 1.2 | – | Approved |
 | 1 | High-Level Timeline | FF-PLAN-001 | PM / BA | Approved | 1.0 | D-04 | Approved |
 | 1 | Initial Budget Estimate | FF-BUDGET-001 | PM / BA | Approved | 1.0 | FF-SCOPE-001 | Approved |
 | 1 | Project Success Criteria | FF-SUCCESS-001 | BA | Approved | 1.0 | FF-OBJ-001 | Approved |
@@ -51,7 +53,7 @@
 | 2 | Customer Survey & Interviews (synthetic) | FF-MOM-004 | BA | Complete | 1.0 | FF-IQ-001 | n/a |
 | 2 | Business Rules Workshop MoM (simulated) | FF-MOM-005 | BA | Complete | 1.0 | FF-MOM-001 | n/a |
 | 2 | Business Requirement Register | FF-BRR-001 | BA | Approved | 1.0 | MoM-001–005 | Approved |
-| 2 | Business Requirement Prioritisation (MoSCoW) | FF-PRIO-001 | BA | Approved | 1.0 | FF-BRR-001 | Approved |
+| 2 | Business Requirement Prioritisation (MoSCoW) | FF-PRIO-001 | BA | Approved | 1.1 | FF-BRR-001 | Approved |
 | 2 | Functional Requirements Collection | FF-FRC-001 | BA | Approved | 1.0 | FF-BRR-001 | Approved |
 | 2 | Non-Functional Requirements Collection | FF-NFR-001 | BA | Approved | 1.0 | FF-BRR-001 | Approved |
 | 2 | Competitor Analysis | FF-COMP-001 | BA | Approved | 1.0 | Desk research | Approved |
@@ -95,17 +97,17 @@
 ## Deliverables – Phase 4
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
 |---|---|---|---|---|---|---|---|
-| 4 | Software Requirements Specification | FF-SRS-001 | BA | Approved (v1.1 approved at Gate 5) | 1.1 | FF-BRD-001 | Approved (Gate 4) |
+| 4 | Software Requirements Specification | FF-SRS-001 | BA | Approved (v1.1 approved at Gate 5) | 1.3 | FF-BRD-001 | Approved (Gate 4) |
 | 4 | Functional Requirements Document (88 FRs) | FF-FRD-001 | BA | Approved | 1.1 | FF-FRC-001 | Approved (Gate 4) |
-| 4 | Non-Functional Requirements Document (38 NFRs) | FF-NFRD-001 | BA | Approved | 1.0 | FF-NFR-001 | Approved (Gate 4) |
-| 4 | Business Rules Catalogue (45 rules; 47 in v1.1) | FF-BRC-001 | BA | Approved (v1.1 approved at Gate 5) | 1.1 | FF-BRD-001 §10 | Approved (Gate 4) |
+| 4 | Non-Functional Requirements Document (38 NFRs) | FF-NFRD-001 | BA | Approved | 1.1 | FF-NFR-001 | Approved (Gate 4) |
+| 4 | Business Rules Catalogue (45 rules; 47 in v1.1) | FF-BRC-001 | BA | Approved (v1.1 approved at Gate 5) | 1.5 | FF-BRD-001 §10 | Approved (Gate 4) |
 | 4 | User Stories (66 stories, 243 pts) | FF-US-001 | BA | Approved | 1.1 | FF-FRD-001 | Approved (Gate 4) |
-| 4 | Acceptance Criteria (126) | FF-AC-001 | BA | Approved (v1.2 approved at Gate 5) | 1.2 | FF-US-001 | Approved (Gate 4) |
+| 4 | Acceptance Criteria (126) | FF-AC-001 | BA | Approved (v1.2 approved at Gate 5) | 1.5 | FF-US-001 | Approved (Gate 4) |
 | 4 | Use Case Specifications (12) | FF-UC-001 | BA | Approved | 1.0 | FF-US-001 | Approved (Gate 4) |
 | 4 | Requirement Traceability Matrix (+CSV) | FF-RTM-001 | BA | Approved | 1.1 | All above | Approved (Gate 4) |
 | 4 | MVP vs Phase 2 Feature Matrix | FF-MVP-001 | BA | Approved | 1.0 | D-13 | Approved (Gate 4) |
 | 4 | Requirement Prioritisation Matrix & capacity check | FF-RPM-001 | BA | Approved | 1.0 | FF-US-001 | Approved (Gate 4) |
-| 4 | Learning Notes | FF-LEARN-P4 | Mentor | Complete | 1.0 | – | n/a |
+| 4 | Learning Notes | FF-LEARN-P4 | Mentor | Complete | 1.1 | – | n/a |
 | 4 | Revisions: FF-OBJ-001 v1.1 (unit economics), FF-RISK-001 v1.2 (R-19, R-20), FF-PRIO-001 v1.1 (cut-list correction) | – | BA | Complete | – | Gate 3 conditions | Approved (Gate 4) |
 | 4 | Generator script for FRD/NFRD/US/RTM | `tools/generate_srs_artifacts.py` | BA | Complete | – | – | n/a |
 
@@ -145,8 +147,8 @@
 | 7 | Product Backlog (+CSV) – generated | FF-PB-001 | BA | Approved | 1.0 | FF-US-001, FF-UX-001 | Approved (Gate 7) |
 | 7 | Sprint Planning Documents (S1, S2) | FF-SPP-001 | BA + CTO | Approved | 1.0 | FF-RPM-001 | Approved (Gate 7) |
 | 7 | Sprint Backlogs S0–S3 – generated | FF-SB-001 | BA | Approved | 1.0 | FF-PB-001 | Approved (Gate 7) |
-| 7 | Developer Requirement Clarification Log (21 questions) | FF-DCL-001 | BA | Approved | 1.0 | – | Approved (Gate 7) |
-| 7 | Change Request Register (CHG-01..08) | FF-CHG-001 | BA | Approved | 1.0 | – | Approved (Gate 7) |
+| 7 | Developer Requirement Clarification Log (21 questions; 25 by v1.3) | FF-DCL-001 | BA | Approved | 1.3 | – | Approved (Gate 7) |
+| 7 | Change Request Register (CHG-01..08) | FF-CHG-001 | BA | Approved | 1.3 | – | Approved (Gate 7) |
 | 7 | Scope Creep Register (SC-01..06) | FF-SCR-001 | BA | Approved | 1.0 | – | Approved (Gate 7) |
 | 7 | Updated RTM v2.0 (+CSV) – generated | FF-RTM-001 v2.0 | BA | Approved | 2.0 | RTM v1.1, FF-UX-001 | Approved (Gate 7) |
 | 7 | Sprint Review Notes S0/S1 + Decision Paper D-15 **[SIMULATED]** | FF-SRN-001 | BA | Approved | 1.0 | FF-SB-001 | Approved (Gate 7) |
@@ -220,8 +222,8 @@
 | 11 | Payment Gateway Verification Checklist (22 checks) | FF-PGV-001 | Finance + BA | Approved | 1.0 | IF-01 | Approved |
 | 11 | Hosting & Infrastructure Handover Checklist | FF-HIH-001 | CTO | Approved | 1.0 | NFR-REC-01 | Approved |
 | 11 | Source Code / Repository Handover Checklist | FF-SCH-001 | CTO | Approved | 1.0 | NFR-MNT-01 | Approved |
-| 11 | Technical Documentation (incl. platforms, runbook, rollback, 43 parameters – generated) | FF-TECH-001 | CTO + BA | Approved | 1.0 | FF-BRC-001 v1.5 | Approved |
-| 11 | Business User Manual | FF-BUM-001 | BA | Approved | 1.0 | FF-BRC-001 v1.5 | Approved |
+| 11 | Technical Documentation (incl. platforms, runbook, rollback, 43 parameters – generated) | FF-TECH-001 | CTO + BA | Approved | 1.1 | FF-BRC-001 v1.5 | Approved |
+| 11 | Business User Manual | FF-BUM-001 | BA | Approved | 1.1 | FF-BRC-001 v1.5 | Approved |
 | 11 | Knowledge Transfer Plan (KT-01..08) | FF-KTP-001 | BA + PM | Approved | 1.0 | – | Approved |
 | 11 | Go-Live Approval Document | FF-GLA-001 | BA + PM | Approved | 1.0 | all above | Approved |
 | 11 | Baseline changes: FF-BRC-001 v1.5 (BRU-22, BRU-49, TBD values); FF-SRS-001 v1.2 (§9 TBD log status) | – | BA | Approved | 1.5 / 1.2 | D-14, D-16, TBD-02 | Approved |
@@ -243,7 +245,7 @@
 | 12 | Final Deliverables Checklist (file check) – generated | FF-FDC-001 | BA | Approved | 1.0 | this tracker | Approved |
 | 12 | Client Feedback Report **[SIMULATED feedback]** | FF-CFR-001 | BA | Approved | 1.0 | – | Approved |
 | 12 | Lessons Learned (actual vs simulated lessons separated) | FF-LL-001 | BA | Approved | 1.0 | FF-PCR-001, FF-CFR-001 | Approved |
-| 12 | Final Project Sign-Off (no signatures) | FF-FSO-001 | BA + PM | Approved | 1.0 | all above | Approved |
+| 12 | Final Project Sign-Off (no signatures) | FF-FSO-001 | BA + PM | Approved | 1.1 | all above | Approved |
 | 12 | Updates to Gate 11 documents: FF-TECH-001 v1.1 (§10 incident notes), FF-BUM-001 v1.1; FF-CHG-001 v1.3 (CHG-13) | – | BA | Approved | – | FF-ISR-001 | Approved |
 | 12 | Generator script (tickets, KPIs, deliverables file check) | `tools/generate_phase12_artifacts.py` | BA | Complete | – | – | n/a |
 | 12 | Learning Notes | FF-LEARN-P12 | Mentor | Complete | 1.0 | – | n/a |

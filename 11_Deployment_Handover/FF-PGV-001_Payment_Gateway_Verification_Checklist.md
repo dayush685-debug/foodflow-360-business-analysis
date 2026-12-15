@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PGV-001 |
-| Version | 1.0 – Submitted for Gate 11 |
+| Version | 1.0 – Approved at Gate 11 |
 | Owner | Priya Nair, Finance & Compliance (fictional), with Ayush Dubey, BA |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |

@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-RTM-001 (v2.0) |
-| Version | 1.0 – Submitted for Gate 7 |
+| Version | 2.0 – Approved at Gate 7 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |

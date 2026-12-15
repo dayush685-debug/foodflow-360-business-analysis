@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-IVC-001 |
-| Version | 1.0 – Submitted for Gate 11 |
+| Version | 1.0 – Approved at Gate 11 |
 | Owner | Neha Kapoor, CTO (fictional), with Ayush Dubey, BA |
 | Reviewers | Rahul Verma (QA), Priya Nair (Finance) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |

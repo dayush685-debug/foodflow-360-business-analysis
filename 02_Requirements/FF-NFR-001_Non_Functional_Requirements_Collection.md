@@ -8,7 +8,7 @@
 | Reviewer | Neha Kapoor (CTO), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 2 (15-Dec-2026)** |
+| Status | **Approved – Gate 2 (15-Dec-2026)** – simulated approval |
 
 > Every NFR must be **measurable and testable**. Target values are **[ASSUMPTION]**, to be confirmed by the CTO in Phase 4 against architecture and cost.
 > **Pilot load assumption:** peak 100 orders/hour, 60 riders online, 40 restaurants. Design target = 3× pilot peak.

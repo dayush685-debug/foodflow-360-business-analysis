@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-DRC-001 |
-| Version | 1.0 – Submitted for Gate 11 |
+| Version | 1.0 – Approved at Gate 11 |
 | Owner | Karan Malhotra, PM, with Ayush Dubey, BA (fictional PM) |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA), Vikram Singh (Ops), Priya Nair (Finance) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |

@@ -9,7 +9,7 @@
 | Approver | Arjun Rao, Founder & CEO (Project Sponsor) – *fictional* |
 | Created | 15-Dec-2026 |
 | Last Revised | 15-Dec-2026 |
-| Approval Status | **Approved – Gate 1 (15-Dec-2026)** |
+| Approval Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
 | Related Docs | FF-PS-001, FF-OBJ-001, FF-SCOPE-001, FF-STK-001, FF-RACI-001, FF-RISK-001, FF-PLAN-001, FF-BUDGET-001, FF-SUCCESS-001, FF-MOM-001 |
 
 ### Revision History

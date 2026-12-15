@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-UX-006 |
-| Version | 1.0 – Submitted for Gate 6 |
+| Version | 1.0 – Approved at Gate 6 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Sana Sheikh (UX), Rahul Verma (QA), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |

@@ -1,6 +1,6 @@
 # Phase 3 Learning Notes – The Business Requirements Document
 
-| Doc ID | FF-LEARN-P3 | Version | 1.0 | Created | 15-Dec-2026 |
+| Document ID | FF-LEARN-P3 | Version | 1.0 | Created | 15-Dec-2026 |
 |---|---|---|---|---|---|
 
 ## 1. What a BRD is (and isn't)

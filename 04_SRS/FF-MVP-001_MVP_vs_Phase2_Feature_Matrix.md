@@ -3,12 +3,12 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-MVP-001 |
-| Version | 1.0 – Submitted for Gate 4 |
+| Version | 1.0 – Approved at Gate 4 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Karan Malhotra (PM), Neha Kapoor (CTO), Vikram Singh (Ops) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
 | Created / Revised | 15-Dec-2026 (project calendar: Week 4) |
-| Status | **Approved – Gate 4 (15-Dec-2026)** – D-13 Options A + B accepted |
+| Status | **Approved – Gate 4 (15-Dec-2026)** – simulated approval – D-13 Options A + B accepted |
 
 ## 1. Release Definitions
 | Release | Target date | Content | Delivered by |

@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-RN-001 |
-| Version | 1.0 – Submitted for Gate 11 |
+| Version | 1.0 – Approved at Gate 11 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA), Vikram Singh (Ops), Priya Nair (Finance) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |

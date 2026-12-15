@@ -1,6 +1,6 @@
 # Phase 2 Learning Notes – Requirement Gathering & Competitor Analysis
 
-| Doc ID | FF-LEARN-P2 | Version | 1.0 | Created | 15-Dec-2026 |
+| Document ID | FF-LEARN-P2 | Version | 1.0 | Created | 15-Dec-2026 |
 |---|---|---|---|---|---|
 
 ## 1. Concepts in plain language

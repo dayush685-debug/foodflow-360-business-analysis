@@ -8,7 +8,7 @@
 | Reviewer | Karan Malhotra (PM), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 2 (15-Dec-2026)** |
+| Status | **Approved – Gate 2 (15-Dec-2026)** – simulated approval |
 
 ## 1. Definitions used on this project
 

@@ -1,6 +1,6 @@
 # Phase 1 Learning Notes – Project Initiation & Scope
 
-| Doc ID | FF-LEARN-P1 | Version | 1.0 | Created | 15-Dec-2026 |
+| Document ID | FF-LEARN-P1 | Version | 1.0 | Created | 15-Dec-2026 |
 |---|---|---|---|---|---|
 
 ## 1. Concepts in plain language

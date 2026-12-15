@@ -8,7 +8,7 @@
 | Reviewers | Rahul Verma (QA Lead), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
 | Created / Revised | 15-Dec-2026 (project calendar: Week 4) |
-| Status | **Approved – Gate 4 (15-Dec-2026)**; v1.2 additions approved at Gate 5 (15-Dec-2026); v1.3 changes approved at Gate 7 (15-Dec-2026), incl. D-15; v1.4 change approved at Gate 9 (15-Dec-2026); v1.5 addition approved at Gate 10 (15-Dec-2026) |
+| Status | **Approved – Gate 4 (15-Dec-2026)** – simulated approval; v1.2 additions approved at Gate 5 (15-Dec-2026); v1.3 changes approved at Gate 7 (15-Dec-2026), incl. D-15; v1.4 change approved at Gate 9 (15-Dec-2026); v1.5 addition approved at Gate 10 (15-Dec-2026) |
 
 ## How to Read This
 - **Given-When-Then (GWT)** is used where behaviour depends on state, rules or money. **Checklist** format is used for simple display stories. Both are testable.

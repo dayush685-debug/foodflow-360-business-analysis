@@ -117,7 +117,7 @@ def control(doc_id, title, extra=""):
 | Document Control | |
 |---|---|
 | Document ID | {doc_id} |
-| Version | 1.0 – Submitted for Gate 7 |
+| Version | 1.0 – Approved at Gate 7 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |

@@ -8,7 +8,7 @@
 | Reviewer | Senior BA / Project Mentor; Neha Kapoor (CTO – effort sizing, fictional) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 (project calendar: Week 2) |
-| Status | **Approved – Gate 2 (15-Dec-2026)** |
+| Status | **Approved – Gate 2 (15-Dec-2026)** – simulated approval |
 
 **Business requirement (BR)** = *what* the business needs, and why, independent of the solution. Functional requirements (FF-FRC-001) describe *what the system does* to meet it.
 

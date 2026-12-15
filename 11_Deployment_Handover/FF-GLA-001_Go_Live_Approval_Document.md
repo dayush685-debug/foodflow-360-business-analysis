@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-GLA-001 |
-| Version | 1.0 – Submitted for Gate 11 |
+| Version | 1.0 – Approved at Gate 11 |
 | Owner | Ayush Dubey, Business Analyst, with Karan Malhotra, PM (fictional) |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA), Vikram Singh (Ops), Priya Nair (Finance), Meera Joshi (Support) – fictional |
 | Approver | Arjun Rao, Sponsor – decision taken by the learner on the Sponsor's behalf at Gate 11 |

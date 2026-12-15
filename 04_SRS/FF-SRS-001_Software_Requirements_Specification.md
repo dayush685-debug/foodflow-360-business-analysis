@@ -4,13 +4,13 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-SRS-001 |
-| Version | 1.2 – §9 TBD log brought up to date at go-live. v1.1: Gate 5 clarification (§5.5) |
+| Version | 1.3 – final audit: document-map counts corrected. v1.2: §9 TBD log brought up to date at go-live. v1.1: Gate 5 clarification (§5.5) |
 | Standard followed | Structure adapted from ISO/IEC/IEEE 29148 (requirements engineering) |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA Lead), Sana Sheikh (UX), Vikram Singh (Ops) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional); Neha Kapoor, CTO (technical feasibility) |
 | Created / Revised | 15-Dec-2026 (project calendar: 04–08 Jan 2027) |
-| Status | **Approved – Gate 4 (15-Dec-2026)**; v1.1 change approved at Gate 5 (15-Dec-2026); v1.2 approved at Gate 11 (15-Dec-2026) |
+| Status | **Approved – Gate 4 (15-Dec-2026)** – simulated approval; v1.1 change approved at Gate 5 (15-Dec-2026); v1.2 approved at Gate 11 (15-Dec-2026) |
 
 ### Revision History
 | Version | Date (project calendar) | Author | Change |
@@ -19,6 +19,7 @@
 | 0.9 | 07-Jan-2027 | A. Dubey | Integrations, data model, state model; CTO review (simulated) |
 | 1.0 | 08-Jan-2027 | A. Dubey | Submitted for Gate 4 |
 | 1.1 | 15-Jan-2027 | A. Dubey | §5.5: restaurant alert on customer cancellation after acceptance (G-PM-06, FF-PM-009) |
+| 1.3 | 15-Dec-2026 (post-closure audit) | A. Dubey | §1 document map: counts corrected to the approved baselines (88 FRs, 66 stories, 49 rules). No requirement changed (FF-FINAL-AUDIT-001) |
 | 1.2 | 25-Feb-2027 | A. Dubey | §9 TBD log: status of every item at go-live. The log had not been updated since Gate 4; TBD-02 found still open during the handover parameter check |
 
 ---
@@ -34,10 +35,10 @@ The SRS is a **set** of linked documents. This document is the umbrella; the det
 | Doc ID | Content |
 |---|---|
 | **FF-SRS-001** (this) | Product overview, interfaces, cross-module behaviour (pricing, dispatch, ETA, refunds), order state model, data model, integrations, technical dependencies |
-| FF-FRD-001 | 87 functional requirements by module |
+| FF-FRD-001 | 88 functional requirements by module |
 | FF-NFRD-001 | 38 non-functional requirements with verification methods |
-| FF-BRC-001 | Business rules catalogue (45 rules) with configuration parameters |
-| FF-US-001 | 65 user stories (product backlog) |
+| FF-BRC-001 | Business rules catalogue (45 rules at Gate 4; 49 in v1.5) with configuration parameters |
+| FF-US-001 | 66 user stories, 243 points (product backlog) |
 | FF-AC-001 | Acceptance criteria (Given-When-Then) for every story |
 | FF-UC-001 | 12 use case specifications |
 | FF-RTM-001 | Requirement traceability matrix (+ CSV) |

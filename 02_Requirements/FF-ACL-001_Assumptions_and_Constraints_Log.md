@@ -7,7 +7,7 @@
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewer | Karan Malhotra (PM) – fictional |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 2 (15-Dec-2026)** (living log – updated every phase) |
+| Status | **Approved – Gate 2 (15-Dec-2026)** – simulated approval (living log – updated every phase) |
 
 **Status values:** Open (not yet tested) · Supported (evidence agrees – note evidence quality) · Invalidated · Closed
 

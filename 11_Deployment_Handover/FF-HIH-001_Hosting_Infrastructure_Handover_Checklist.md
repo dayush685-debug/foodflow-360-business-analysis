@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-HIH-001 |
-| Version | 1.0 – Submitted for Gate 11 |
+| Version | 1.0 – Approved at Gate 11 |
 | Owner | Neha Kapoor, CTO (fictional) |
 | Prepared with | Ayush Dubey, BA (structure, business checks) |
 | Handed over **from** | Project delivery team, including the 2 contract developers (D-13 / D-15) |

@@ -8,7 +8,7 @@
 | Reviewer | Karan Malhotra, PM (fictional) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
-| Status | **Approved – Gate 1 (15-Dec-2026)** |
+| Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
 
 **R** = Responsible (does the work) · **A** = Accountable (owns the outcome; exactly **one** per row) · **C** = Consulted (two-way input before) · **I** = Informed (one-way update after)
 
