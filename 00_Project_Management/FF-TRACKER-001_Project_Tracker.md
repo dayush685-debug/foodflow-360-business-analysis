@@ -241,10 +241,10 @@
 | 12 | SLA Documentation (internal, partner, vendor) | FF-SLA-001 | BA + CTO | Approved | 1.0 | NFR-AVL/REC/OBS | Approved |
 | 12 | Maintenance Plan (R1.1 re-ranked, MB-01..15, run cost) | FF-MNT-001 | BA + CTO | Approved | 1.0 | FF-PB-001, FF-ISR-001 | Approved |
 | 12 | Business KPI Review (first 7 days) – generated | FF-KPI-001 | BA | Approved | 1.0 | FF-OBJ-001 | Approved |
-| 12 | Project Closure Report (planned vs actual) | FF-PCR-001 | BA + PM | Approved | 1.0 | all Phase 12 docs | Approved |
+| 12 | Project Closure Report (planned vs actual) | FF-PCR-001 | BA + PM | Approved | 1.1 | all Phase 12 docs | Approved |
 | 12 | Final Deliverables Checklist (file check) – generated | FF-FDC-001 | BA | Approved | 1.0 | this tracker | Approved |
 | 12 | Client Feedback Report **[SIMULATED feedback]** | FF-CFR-001 | BA | Approved | 1.0 | – | Approved |
-| 12 | Lessons Learned (actual vs simulated lessons separated) | FF-LL-001 | BA | Approved | 1.0 | FF-PCR-001, FF-CFR-001 | Approved |
+| 12 | Lessons Learned (actual vs simulated lessons separated) | FF-LL-001 | BA | Approved | 1.1 | FF-PCR-001, FF-CFR-001 | Approved |
 | 12 | Final Project Sign-Off (no signatures) | FF-FSO-001 | BA + PM | Approved | 1.1 | all above | Approved |
 | 12 | Updates to Gate 11 documents: FF-TECH-001 v1.1 (§10 incident notes), FF-BUM-001 v1.1; FF-CHG-001 v1.3 (CHG-13) | – | BA | Approved | – | FF-ISR-001 | Approved |
 | 12 | Generator script (tickets, KPIs, deliverables file check) | `tools/generate_phase12_artifacts.py` | BA | Complete | – | – | n/a |
@@ -287,13 +287,35 @@
 | CRC-02 | Ops edits delivery address before pickup (≤ 1 km, in zone) | Process walkthrough G-PM-01 (FF-PM-009) | Should, R1.1 candidate – Phase 7 change control |
 | CRC-03 | Kitchen order ticket (KOT) printing on accept | Design review FB-15 (FF-UX-007) | R1.1 candidate – Phase 7 change control; workaround: kitchen tablet view |
 
-## Portfolio (after Gate 12) – approved by the learner 15-Dec-2026; engagement closed
+## Portfolio (after Gate 12) – approved by the learner 15-Dec-2026; engagement closed; final release 15-Dec-2026
 | Stage | Deliverable | Doc ID | Owner | Status | Version |
 |---|---|---|---|---|---|
-| Portfolio | Case Study – 16 sections, real vs simulated stated on page 1 | FF-PORT-001 | BA | Complete | 1.0 |
-| Portfolio | Resume and LinkedIn text (incl. "what not to write") | FF-PORT-002 | BA | Complete | 1.0 |
-| Portfolio | Interview Presentation (12 slides + speaker notes) | FF-PORT-003 | BA | Complete | 1.0 |
-| Portfolio | Interview Question Bank (30: 15 technical, 15 scenario) | FF-PORT-004 | BA | Complete | 1.0 |
-| Portfolio | Walkthrough Script (60 s, 3 min, 12 min) | FF-PORT-005 | BA | Complete | 1.0 |
+| Portfolio | Case Study – 16 sections, real vs simulated stated on page 1 | FF-PORT-001 | BA | Complete | 1.1 |
+| Portfolio | Resume, LinkedIn and GitHub text (incl. "what not to write") | FF-PORT-002 | BA | Complete – repository URL pending publication | 2.0 |
+| Portfolio | Interview Presentation – 12 slides, 5–7 min (pptx + pdf) | FF-PORT-003 | BA | Complete | 2.0 |
+| Portfolio | Master Interview Preparation Package – index, core 30, links to Parts A–J (270 questions) and 8 exercises | FF-PORT-004 (+ 004A–004X) | BA | Complete | 2.0 |
+| Portfolio | Pitch and Walkthrough Scripts (60 s, 2 min, 5 min + screen-share appendix) | FF-PORT-005 | BA | Complete | 2.0 |
+| Portfolio | Skill-Gap Assessment (self-assessment) | FF-PORT-006 | BA | Complete | 1.0 |
+| Portfolio | External Review Request | FF-MENTOR-REVIEW-001 | BA | **Awaiting reviewer** | 1.0 |
 | Portfolio | Portfolio index | `Portfolio/README.md` | BA | Complete | – |
-| Portfolio | GitHub README and repository structure (root README rewritten) | `README.md` | BA | Complete | – |
+| Portfolio | GitHub README (18 sections) and repository structure | `README.md` | BA | Complete | – |
+| Release | Final Portfolio Audit | FF-FINAL-AUDIT-001 | BA | Complete | 1.1 |
+| Release | Final Release Record | FF-FINAL-RELEASE-001 | BA | Complete – GitHub status pending | 1.0 |
+
+## Final Execution Tracker (portfolio finalisation, 15-Dec-2026)
+*Statuses as defined in FF-FINAL-RELEASE-001. This section is updated as each task closes.*
+
+| # | Task | Output | Status |
+|---|---|---|---|
+| 1 | Full audit | FF-FINAL-AUDIT-001 (defects D-01..D-12 corrected) | COMPLETED AND VERIFIED |
+| 2 | Documentation quality check + PDFs | FF-PORT-001..006 status rows; `Portfolio/pdf/` (8 PDFs) | COMPLETED AND VERIFIED |
+| 3 | Repository preparation | README (18 sections), `.gitignore`, `.gitattributes`; LICENSE | COMPLETED AND VERIFIED (LICENSE: PENDING USER ACTION) |
+| 4 | GitHub publication | Public repository | PENDING USER ACTION – approval required |
+| 5 | Repository URL in FF-PORT-002 §2a/§2b | Verified URL | PENDING USER ACTION – after publication |
+| 6 | External review | FF-MENTOR-REVIEW-001 + request templates | COMPLETED (document); review PENDING USER ACTION |
+| 7 | Interview presentation | pptx + pdf, 12 slides | COMPLETED AND VERIFIED |
+| 8 | Pitches | FF-PORT-005 §A–C | COMPLETED BUT NOT VERIFIED (not yet rehearsed aloud) |
+| 9 | Interview package | FF-PORT-004 + 004A–004X; SQL practice DB | COMPLETED AND VERIFIED |
+| 10 | Resume, LinkedIn, GitHub text | FF-PORT-002 v2.0 | COMPLETED AND VERIFIED (URL pending) |
+| 11 | Skill-gap assessment | FF-PORT-006 | COMPLETED BUT NOT VERIFIED (self-assessment) |
+| 12 | Final release record | FF-FINAL-RELEASE-001 | COMPLETED AND VERIFIED |
