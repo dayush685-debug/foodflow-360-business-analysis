@@ -291,7 +291,7 @@
 | Stage | Deliverable | Doc ID | Owner | Status | Version |
 |---|---|---|---|---|---|
 | Portfolio | Case Study – 16 sections, real vs simulated stated on page 1 | FF-PORT-001 | BA | Complete | 1.1 |
-| Portfolio | Resume, LinkedIn and GitHub text (incl. "what not to write") | FF-PORT-002 | BA | Complete – repository URL pending publication | 2.0 |
+| Portfolio | Resume, LinkedIn and GitHub text (incl. "what not to write") | FF-PORT-002 | BA | Complete – verified repository URL added | 2.1 |
 | Portfolio | Interview Presentation – 12 slides, 5–7 min (pptx + pdf) | FF-PORT-003 | BA | Complete | 2.0 |
 | Portfolio | Master Interview Preparation Package – index, core 30, links to Parts A–J (270 questions) and 8 exercises | FF-PORT-004 (+ 004A–004X) | BA | Complete | 2.0 |
 | Portfolio | Pitch and Walkthrough Scripts (60 s, 2 min, 5 min + screen-share appendix) | FF-PORT-005 | BA | Complete | 2.0 |
@@ -300,7 +300,7 @@
 | Portfolio | Portfolio index | `Portfolio/README.md` | BA | Complete | – |
 | Portfolio | GitHub README (18 sections) and repository structure | `README.md` | BA | Complete | – |
 | Release | Final Portfolio Audit | FF-FINAL-AUDIT-001 | BA | Complete | 1.1 |
-| Release | Final Release Record | FF-FINAL-RELEASE-001 | BA | Complete – GitHub status pending | 1.0 |
+| Release | Final Release Record | FF-FINAL-RELEASE-001 | BA | Complete – publication verified | 1.1 |
 
 ## Final Execution Tracker (portfolio finalisation, 15-Dec-2026)
 *Statuses as defined in FF-FINAL-RELEASE-001. This section is updated as each task closes.*
@@ -309,13 +309,13 @@
 |---|---|---|---|
 | 1 | Full audit | FF-FINAL-AUDIT-001 (defects D-01..D-12 corrected) | COMPLETED AND VERIFIED |
 | 2 | Documentation quality check + PDFs | FF-PORT-001..006 status rows; `Portfolio/pdf/` (8 PDFs) | COMPLETED AND VERIFIED |
-| 3 | Repository preparation | README (18 sections), `.gitignore`, `.gitattributes`; LICENSE | COMPLETED AND VERIFIED (LICENSE: PENDING USER ACTION) |
-| 4 | GitHub publication | Public repository | PENDING USER ACTION – approval required |
-| 5 | Repository URL in FF-PORT-002 §2a/§2b | Verified URL | PENDING USER ACTION – after publication |
+| 3 | Repository preparation | README (18 sections), `.gitignore`, `.gitattributes`, LICENSE (CC BY 4.0) | COMPLETED AND VERIFIED |
+| 4 | GitHub publication | https://github.com/dayush685-debug/foodflow-360-business-analysis | COMPLETED AND VERIFIED (16-Dec-2026; 177 files; live main = local HEAD) |
+| 5 | Repository URL in FF-PORT-002 §2a/§2b | Verified URL | COMPLETED AND VERIFIED (FF-PORT-002 v2.1) |
 | 6 | External review | FF-MENTOR-REVIEW-001 + request templates | COMPLETED (document); review PENDING USER ACTION |
 | 7 | Interview presentation | pptx + pdf, 12 slides | COMPLETED AND VERIFIED |
 | 8 | Pitches | FF-PORT-005 §A–C | COMPLETED BUT NOT VERIFIED (not yet rehearsed aloud) |
 | 9 | Interview package | FF-PORT-004 + 004A–004X; SQL practice DB | COMPLETED AND VERIFIED |
-| 10 | Resume, LinkedIn, GitHub text | FF-PORT-002 v2.0 | COMPLETED AND VERIFIED (URL pending) |
+| 10 | Resume, LinkedIn, GitHub text | FF-PORT-002 v2.1 | COMPLETED AND VERIFIED |
 | 11 | Skill-gap assessment | FF-PORT-006 | COMPLETED BUT NOT VERIFIED (self-assessment) |
 | 12 | Final release record | FF-FINAL-RELEASE-001 | COMPLETED AND VERIFIED |

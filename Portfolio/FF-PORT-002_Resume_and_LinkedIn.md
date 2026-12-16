@@ -3,10 +3,10 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PORT-002 |
-| Version | 2.0 – final release (v1.0: first draft after Gate 12) |
+| Version | 2.1 – repository URL added after publication was verified (v2.0: final release; v1.0: first draft after Gate 12) |
 | Author | Ayush Dubey |
 | Date | 15-Dec-2026 |
-| Status | Final – repository URL pending publication (§2b) |
+| Status | Final – repository published and verified 16-Dec-2026 |
 | Related | FF-PORT-001 (case study), FF-FINAL-AUDIT-001 (source of every count used here) |
 
 > **Rule for everything on this page:** describe what you *did*, never what the simulated product *achieved*. Every number below is a count of real work, checked in FF-FINAL-AUDIT-001. "Reduced cancellations to 6.6 %" or "launched to 948 orders" would be false: those figures are simulated.
@@ -95,7 +95,7 @@ Requirements elicitation · BRD/SRS · User stories and acceptance criteria (Giv
 ### 2a. Projects section
 **Project name:** FoodFlow 360 – End-to-End Business Analysis Case Study
 **Associated with:** Self-directed portfolio project
-**Project URL:** **PENDING – repository not yet published**
+**Project URL:** https://github.com/dayush685-debug/foodflow-360-business-analysis
 
 **Description (≈ 1,150 characters)**
 
@@ -124,7 +124,7 @@ Requirements elicitation · BRD/SRS · User stories and acceptance criteria (Giv
 > 2️⃣ Never type a total by hand. My scripts caught several wrong counts in my own documents.
 > 3️⃣ Project success ≠ product success. On time and on budget says nothing yet about whether the business objectives were met.
 >
-> The full case study and every document are on GitHub: **PENDING – add the repository URL only after it has been published and opened successfully**
+> The full case study and every document are on GitHub: https://github.com/dayush685-debug/foodflow-360-business-analysis
 >
 > #BusinessAnalysis #BusinessAnalyst #RequirementsEngineering #Agile #ProductManagement
 

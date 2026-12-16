@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-FINAL-RELEASE-001 |
-| Version | 1.0 |
+| Version | 1.1 (v1.1: publication verified, §5 completed) |
 | Owner | Ayush Dubey, Business Analyst (release prepared with AI assistance) |
 | Date | 15-Dec-2026 |
 | Status | Final – **[ACTUAL]** record of the portfolio release; the engagement it packages is simulated |
@@ -23,7 +23,7 @@
 
 ## 1. Repository Structure — COMPLETED AND VERIFIED
 
-- **175 files outside `.git`:** 139 Markdown, 10 CSV, 10 Python, 8 PDF, 3 HTML, 1 SQL, 1 PPTX, 1 JS, plus `.gitignore` and `.gitattributes`. About 4.2 MB.
+- **177 published files:** 139 Markdown, 10 CSV, 10 Python, 8 PDF, 3 HTML, 1 SQL, 1 PPTX, 1 JS, plus `LICENSE`, `.gitignore` and `.gitattributes`. About 4.2 MB. Local-only notes in `_private/` are git-ignored.
 - **Folders:** one per lifecycle phase (`01_Initiation` … `12_Closure`), plus `00_Project_Management`, `99_Learning_Notes` and `Portfolio`.
 - **No empty folders, no duplicate documents, no temporary or system files** (checked with `find`).
 - **Decision:** the folder names were kept instead of being renamed to a generic structure (e.g. `/docs/brd`). Hundreds of cross-links and the generator scripts depend on these paths; renaming would have broken them for no reader benefit. The README explains the structure.
@@ -43,7 +43,7 @@
 | Document | Version | Verification |
 |---|---|---|
 | FF-PORT-001 Case Study | 1.1 | Title aligned; status row; rule reference corrected (audit D-10); links checked |
-| FF-PORT-002 Resume, LinkedIn, GitHub text | 2.0 | Every count cross-checked against FF-FINAL-AUDIT-001; URL deliberately **pending** |
+| FF-PORT-002 Resume, LinkedIn, GitHub text | 2.1 | Every count cross-checked against FF-FINAL-AUDIT-001; verified repository URL added after publication |
 | FF-PORT-003 Interview Presentation | 2.0 | 12 slides; `validate.py` PASSED; exported to PDF through PowerPoint; each slide image inspected |
 | FF-PORT-004 Interview Preparation Package | 2.0 | 270 questions, each with Answer / Example / FoodFlow / Avoid (checked by script); 25 SQL examples executed with 0 errors; every cited ID checked for existence **and meaning** |
 | FF-PORT-005 Pitch and Walkthrough Scripts | 2.0 | Word counts within time limits (≈ 150 words per minute) |
@@ -57,19 +57,21 @@
 - All relative links resolve, checked by script across every Markdown file.
 - **Not yet verified:** how GitHub renders the Mermaid diagrams. Check this after publication.
 
-## 5. GitHub Status — PENDING USER ACTION
+## 5. GitHub Status — COMPLETED AND VERIFIED
+
+**Repository:** https://github.com/dayush685-debug/foodflow-360-business-analysis (public, published 16-Dec-2026 with the author's explicit approval)
 
 | Item | Status |
 |---|---|
-| Git repository initialised locally, branch `main` | COMPLETED AND VERIFIED |
-| `.gitignore`, `.gitattributes` (LF normalisation) | COMPLETED AND VERIFIED |
-| Secret and personal-data scan | COMPLETED AND VERIFIED: no keys, passwords or tokens; no phone numbers or personal email addresses; only fictional names |
-| GitHub CLI | Installed and authenticated |
-| LICENSE | **PENDING USER ACTION**: licence choice needed |
-| Public repository `foodflow-360-business-analysis` created and pushed | **PENDING USER ACTION**: needs explicit approval before publishing |
-| Repository URL verified in a browser or by `gh repo view` | BLOCKED until publication |
-
-*This section will be updated after publication with the verified URL, the date and the commit ID.*
+| Final privacy and content audit before publication | COMPLETED AND VERIFIED: no keys, tokens or passwords; no local file paths; no personal identifiers in the files; `_private/` notes git-ignored and not published; no overclaims (external validation, real client, real launch) |
+| Commit metadata | Author email `dayush685@gmail.com` appears in commit metadata. It was already public in the author's other repositories, so this adds no new exposure |
+| LICENSE | COMPLETED AND VERIFIED: CC BY 4.0 (official text from GitHub's licence API); GitHub detects it as "Creative Commons Attribution 4.0 International" |
+| Repository created and pushed | COMPLETED AND VERIFIED: branch `main`. The first push timed out (HTTP 408), so the history was pushed in stages over HTTP/1.1 |
+| Remote matches local | COMPLETED AND VERIFIED: live `main` = local `7436c8a`; 9 commits; **177 files**, path list identical to the local tracked files (GitHub tree API, not truncated) |
+| Description and 11 topics | COMPLETED AND VERIFIED |
+| README rendering | COMPLETED AND VERIFIED: rendered by the GitHub API with 2 Mermaid diagrams and 20 section headings; public page returns HTTP 200 |
+| URL added to FF-PORT-002 §2a/§2b | COMPLETED AND VERIFIED (FF-PORT-002 v2.1) |
+| Existing repositories | NOT APPLICABLE: none were modified; the profile README was not published |
 
 ## 6. Presentation Status — COMPLETED AND VERIFIED
 
@@ -80,7 +82,7 @@ Files:
 - `Portfolio/pdf/FoodFlow_360_Interview_Presentation.pdf`
 - Generator: `tools/build_presentation.js`
 
-## 7. Resume Status — COMPLETED AND VERIFIED (URL pending)
+## 7. Resume Status — COMPLETED AND VERIFIED
 
 FF-PORT-002 v2.0 contains:
 - the resume entry (Project Name / Role / Duration format);
@@ -89,7 +91,7 @@ FF-PORT-002 v2.0 contains:
 - a headline, the GitHub "About" text and topics;
 - a "What Not to Write" table.
 
-The repository URL is marked **PENDING**. It must not be added until publication is verified.
+The verified repository URL was added in v2.1, after publication.
 
 ## 8. Interview Preparation Status — COMPLETED AND VERIFIED
 
@@ -117,10 +119,10 @@ FF-MENTOR-REVIEW-001 is ready, with a feedback form and email, LinkedIn and foll
 
 | # | Dependency | Owner | Status |
 |---|---|---|---|
-| 1 | Choose a licence | Author | PENDING USER ACTION |
-| 2 | Approve public publication of the repository | Author | PENDING USER ACTION |
-| 3 | After publication: verify the URL, add it to FF-PORT-002 §2a/§2b, update §5 of this document | Author (with assistant) | BLOCKED by #2 |
-| 4 | Check GitHub rendering of Mermaid diagrams and the README | Author | BLOCKED by #2 |
+| 1 | Choose a licence | Author | COMPLETED AND VERIFIED (CC BY 4.0) |
+| 2 | Approve public publication of the repository | Author | COMPLETED AND VERIFIED (approved 16-Dec-2026; published) |
+| 3 | After publication: verify the URL, add it to FF-PORT-002 §2a/§2b, update §5 of this document | Author (with assistant) | COMPLETED AND VERIFIED |
+| 4 | Visually check the README and Mermaid diagrams on github.com in a browser | Author | PENDING USER ACTION (the API confirms the diagrams render; nobody has looked at them in a browser yet) |
 | 5 | Send the review request to at least 2 practising BAs | Author | PENDING USER ACTION |
 | 6 | Rehearse the 60-second, 2-minute and 5-minute pitches aloud, timed | Author | PENDING USER ACTION |
 | 7 | Complete FF-CFR-001 §7 (learner's own review questions) | Author | PENDING USER ACTION |
@@ -143,8 +145,8 @@ FF-MENTOR-REVIEW-001 is ready, with a feedback form and email, LinkedIn and foll
 | Use | Ready? | Condition |
 |---|---|---|
 | Share privately (zip or a private link) with a mentor for review | **Yes** | – |
-| Publish publicly on GitHub | **Yes, technically** | Needs your approval and a licence choice |
-| Put on a resume and LinkedIn | **After publication** | Only with the verified URL; use the FF-PORT-002 wording, which describes work done, not simulated results |
+| Publish publicly on GitHub | **Done** | https://github.com/dayush685-debug/foodflow-360-business-analysis |
+| Put on a resume and LinkedIn | **Yes** | Use the FF-PORT-002 v2.1 wording, which describes work done, not simulated results |
 | Use in interviews | **Yes, with preparation** | Rehearse the pitches; practise Part J aloud; be ready to explain any document in depth |
 | Describe as "externally validated" | **No** | Only after a real reviewer completes FF-MENTOR-REVIEW-001 |
 | Describe as real work experience | **No** | Never; it is a simulated case study |

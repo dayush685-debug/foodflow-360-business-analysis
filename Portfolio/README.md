@@ -33,6 +33,6 @@ Read-only PDF copies of the portfolio documents, for sharing or printing. The Ma
 
 ## Before Sharing
 
-1. Add the repository URL to FF-PORT-002 §2a and §2b **only after** the repository is published and the link has been opened successfully.
+1. ✔ Done: the repository was published and verified on 16-Dec-2026, and its URL is in FF-PORT-002 §2a and §2b: https://github.com/dayush685-debug/foodflow-360-business-analysis
 2. Record real reviewer feedback in FF-CFR-001 §7 (via FF-MENTOR-REVIEW-001), separately from the simulated feedback.
 3. Read the "What Not to Write" table in FF-PORT-002 §4 once more.
