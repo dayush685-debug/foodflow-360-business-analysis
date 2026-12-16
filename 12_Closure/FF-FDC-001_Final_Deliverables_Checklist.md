@@ -32,7 +32,7 @@
 | 12 | 13 | 12 | 1 | 0 |
 | **Total** | **142** | **130** | **12** | **0** |
 
-Files in the repository (excluding Portfolio): **154**. Markdown documents: 127; CSV: 10; HTML: 3; scripts: 10.
+Files in the repository (excluding Portfolio): **152**. Markdown documents: 125; CSV: 10; HTML: 3; scripts: 10.
 
 ## 2. Deliverable List
 | Phase | Deliverable | Doc ID | File check | Approval (tracker) |
