@@ -312,6 +312,6 @@ FoodFlow Technologies Pvt. Ltd., its people and its data are **fictional**. Comp
 
 ## 18. Author
 
-**Ayush Dubey**, aspiring Business Analyst. The case study was written in December 2026.
+**Ayush Dubey**, aspiring Business Analyst · GitHub [@dayush685-debug](https://github.com/dayush685-debug). The case study was written in December 2026.
 
 Feedback is welcome. If you're a practising BA or product manager willing to review it, see the [review request](Portfolio/FF-MENTOR-REVIEW-001_External_Review_Request.md).
