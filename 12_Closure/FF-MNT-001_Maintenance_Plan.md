@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-MNT-001 |
-| Version | 1.0 – Approved at Gate 12 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: MB-07 (QI-39). Before that: v1.0 – Approved at Gate 12 |
 | Owner | Ayush Dubey, Business Analyst, with Neha Kapoor, CTO (fictional) |
 | Reviewers | Karan Malhotra (PM), Priya Nair (Finance), Vikram Singh (Ops) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -64,7 +64,7 @@ The R1.1 backlog (13 Should stories, 47 pts, plus change requests) was ranked in
 | MB-04 | Production configuration review step in every release checklist | Preventive | TKT-009, LL-09 | CTO | Before next release |
 | MB-05 | CHG-13 IFSC validation | Perfective | TKT-011 | PO | R1.1 |
 | MB-06 | Gateway incident report; assess a backup payment method | Preventive | TKT-005 | CTO + Finance | Before city 2 |
-| MB-07 | Add the gateway-fee GST line to the reconciliation rule (BRU-47 note) and template | Corrective (documentation) | TKT-008 | Finance + PO | Done in template; catalogue note by 12-Mar |
+| MB-07 | Write a reconciliation rule for the gateway-fee GST line (none exists) and update the template | Corrective (documentation) | TKT-008 | Finance + PO | Done in template; catalogue note by 12-Mar |
 | MB-08 | Assess a second SMS provider (IF-03) | Preventive | TKT-017 | CTO | Week 6 |
 | MB-09 | Monthly dependency and security patches | Preventive | NFR-SEC | CTO | Monthly |
 | MB-10 | Android target API level update (Google Play requires apps to target a recent API level each year [PUBLIC-UNVERIFIED]) | Adaptive | FF-TECH-001 §4 | CTO | Before the Play deadline |

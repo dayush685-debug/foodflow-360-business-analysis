@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-BUM-001 |
-| Version | 1.1 – §3.1 step 4 and §6.7 note added from hypercare (Phase 12, pending Gate 12). v1.0 approved at Gate 11 |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: support channel, menu edits, refunds (QI-10, 14, 36). Before that: v1.1 – §3.1 step 4 and §6.7 note added from hypercare (Phase 12, pending Gate 12). v1.0 approved at Gate 11 |
 | Owner | Ayush Dubey, Business Analyst |
 | Co-authors / reviewers | Vikram Singh (Ops), Pooja (Ops desk), Meera Joshi (Support), Priya Nair (Finance), Sana Sheikh (UX) – fictional |
 | Approver | Vikram Singh, Head of Operations (business owner of this manual) |
@@ -20,7 +20,7 @@ Every section is a list of **tasks**: what you want to do, then the steps. Rules
 | You are | Call / message | Hours |
 |---|---|---|
 | Restaurant or rider | Ops helpline (number on your welcome card) | 10:00–01:00 |
-| Customer | In-app Help → chat or call Support | 10:00–01:00 |
+| Customer | In-app Help → report an issue or request a call-back | 10:00–01:00 |
 | FoodFlow staff with a system problem | On-call developer (escalation sheet) | 10:00–01:00 during hypercare |
 
 ---
@@ -62,7 +62,8 @@ Every section is a list of **tasks**: what you want to do, then the steps. Rules
 
 ### 3.6 Menu and stock
 - **Item sold out?** Tap the switch next to it. Customers see it unavailable within seconds. Switch it back when you have stock.
-- **Change prices, items or add-ons:** owner login → Menu → Edit. Changes apply to new orders only.
+- **Change a price, name, description or photo:** owner login → Menu → Edit. Changes apply to new orders only.
+- **New item, category or add-on:** send it to Ops, who load it for you (D-15).
 - **Close for a while:** Store → **Pause** → choose when to reopen. The store reopens by itself at that time.
 
 ### 3.7 Staff logins
@@ -139,7 +140,7 @@ Admin → **Settings** → choose the parameter → new value → reason → **s
 A restaurant goes live only with FSSAI, PAN, GST (if applicable), bank details, a signed agreement and at least one menu category. A rider becomes eligible only after documents **and** orientation are recorded.
 
 ### 5.7 Business alerts
-Alert responses are listed in FF-TECH-001 §7 (A-01..A-08). When an alert fires, the first action is always yours; call the on-call developer if the system itself looks wrong.
+Alert responses are listed in FF-TECH-001 §7 (A-01..A-08) and FF-PLM-001 (A-09, A-10). When an alert fires, the first action is always yours; call the on-call developer if the system itself looks wrong.
 
 ---
 
@@ -178,7 +179,7 @@ Each morning, compare the gateway settlement report with FoodFlow payments and t
 Order → **Issues** → see what the customer reported (photo, items) → choose items → **Refund**.
 - Up to **₹300**: you can issue it.
 - Above ₹300: it goes to **Ops approval** automatically.
-- Item refunds cover the item, its share of packaging and tax on those lines; **not** delivery or platform fees, unless the whole order failed.
+- Item refunds cover the item and its tax; **not** delivery or platform fees, unless the whole order failed.
 
 ### 7.2 Re-enable cash on delivery
 COD is switched off after a customer refuses one COD order. If the refusal was not the customer's fault, choose Customer → **Re-enable COD** and record the reason.

@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-SLA-001 |
-| Version | 1.0 – Approved at Gate 12 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: no live chat (QI-36). Before that: v1.0 – Approved at Gate 12 |
 | Owner | Ayush Dubey, Business Analyst, with Neha Kapoor, CTO (fictional) |
 | Reviewers | Vikram Singh (Ops), Priya Nair (Finance), Meera Joshi (Support), Legal advisor – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -57,8 +57,8 @@ These are **business rules** already approved in the rules catalogue. They are r
 |---|---|---|---|---|
 | Customer refund – prepaid, automatic cases | Initiated immediately; credited per bank timeline (typically 5–7 working days [ASSUMPTION]) | BRU-20–27, BRU-47 | Refund initiation time from order event | Finance |
 | Customer refund – Support decision | Decision within 24 h of complaint | BRU-28 | Complaint → decision time | Support |
-| Customer support hours | Same as operating hours, chat and phone | FF-BUM-001 §2, §7 | First reply time ≤ 5 min (chat) | Support |
-| Rider payout | Every Monday and Thursday | D-08, BRU-30–32 | Payout file uploaded by 12:00 on payout day | Finance |
+| Customer support hours | Same as operating hours, by help form and call-back (no live chat in R1.0) | FF-BUM-001 §2, §7 | First call-back within the Sev 3 response time (4 h) | Support |
+| Rider payout | Every Monday and Thursday | D-08, BRU-39 | Payout file uploaded by 12:00 on payout day | Finance |
 | Rider COD shortfall | Only the acknowledged shortfall is deducted; payout never blocked in full | BRU-49 (D-14) | Disputes resolved before the next payout | Finance + Ops |
 | Restaurant payout | Weekly; twice weekly if CHG-05 is switched on | BRU (payout schedule), CHG-05 | Statement + transfer by Wednesday 12:00 | Finance |
 | Restaurant grace-period cancellations | Restaurant paid in full | BRU-22 (D-16) | Included in weekly statement | Finance |

@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PCR-001 |
-| Version | 1.1 – Approved at Gate 12 (v1.1: corrects when D-14 and D-16 were raised – FF-FINAL-AUDIT-001 D-11; no other change) |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: OTP wording, criteria count, RTM v3.0 (QI-04, 11, 27). Before that: v1.1 Approved at Gate 12 (v1.1: corrects when D-14 and D-16 were raised – FF-FINAL-AUDIT-001 D-11; no other change) |
 | Owner | Ayush Dubey, Business Analyst, with Karan Malhotra, PM (fictional) |
 | Reviewers | Neha Kapoor (CTO), Priya Nair (Finance), Vikram Singh (Ops), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -43,7 +43,7 @@
 | PSC-03 | Scope | 100 % Must; ≥ 70 % Should | Must 52/52 (16 simplified); Should **0/13** | ⚠ **Partly met** – Should target missed by a Gate 4 decision (D-13: "zero room for Should items"), but the criterion itself was never re-baselined (LL-05) |
 | PSC-04 | Quality at launch | 0 Critical, 0 High open; Medium only with workaround | 0 Critical, 0 High, 0 Medium; 7 Minor/Cosmetic with workarounds (FF-RN-001 §5) | ✅ **Met** |
 | PSC-05 | End-to-end flow | Prepaid and COD orders passed by the business panel | UAT-SC-01..05 passed; 46/46 UAT cases after re-runs | ✅ **Met** |
-| PSC-06 | Traceability | 100 % of Must requirements traced to design, test, UAT | 52/52 Must stories and 123/123 Must ACs traced (FF-RTT-001); UAT traced to BR (FF-UATSC-001) | ✅ **Met** |
+| PSC-06 | Traceability | 100 % of Must requirements traced to design, test, UAT | 52/52 Must stories and 123/123 Must ACs traced (FF-RTT-001); one chain per requirement, with tests and UAT cases, in FF-RTM-001 v3.0 | ✅ **Met** |
 | PSC-07 | Formal approvals | G1–G12 documented | G1–G12 recorded (G12 on 15-Dec-2026, FF-FSO-001 §6) | ✅ **Met** – all approvals simulated |
 | PSC-08 | Handover | Manuals, technical docs, KT, repo access 100 % | FF-HIH-001 22/22, FF-SCH-001 16/16, KT-01..08 done; KT completion criteria met in hypercare (§8) | ✅ **Met** |
 | PSC-09 | Measurement ready | Admin dashboard shows each KPI in UAT | All 12 KPIs **calculated from exports** in UAT (UAT-46); dashboard US-060 is R1.1 | ⚠ **Met with deviation** – the KPIs are capturable; the dashboard isn't built |
@@ -85,7 +85,7 @@
 | Should stories | 13 stories, 47 pts (incl. US-066, split out at Gate 4) | **0 / 13** | All in R1.1/R1.2, re-ranked with hypercare evidence (FF-MNT-001 §4) |
 | Could stories | 1 (US-065 wait compensation) | 0 | Waits for D-09 |
 | Business rules | 45 at Gate 4 | 49 in force (v1.5) | +BRU-46/47 (process modelling), +BRU-48 (dev), +BRU-49 (UAT, D-14) |
-| Acceptance criteria | 126 at Gate 4 | 133 (v1.5) | Gaps found in design, development, testing and UAT were added through change control |
+| Acceptance criteria | 121 at Gate 4, 126 at Gate 5 | 133 (v1.5) | Gaps found in design, development, testing and UAT were added through change control |
 | Change requests | – | 13 logged | 0 pts added to R1.0; 3 approved for R1.1; 1 configuration (CHG-05); 2 deferred to later phases; 1 simplification set; 6 under assessment |
 | Developer clarifications | – | 25 answered, 0 open | FF-DCL-001 v1.3 |
 
@@ -100,7 +100,7 @@
 
 **Defect leakage:** 0 Critical/High defects in production. Two **Sev 1 incidents** happened in hypercare (gateway delay; connection pool), but neither was a requirements defect. One was a vendor failure, the other a production configuration error. That points to a test-environment limit, not a requirements gap (LL-09).
 
-**Requirement gaps by stage:** process modelling (BRU-46/47, FF-PM-009), design (BRU-19 delivery OTP, FB-07), development (BRU-08, 30, 48 clarified, FF-DCL-001), system test (3 gaps, FF-DR-001), UAT (landmark, AC-039-05), operation (TKT-008, 011, 019). Gaps kept appearing at every stage. That is normal, and it is why change control and a living rules catalogue matter more than a "perfect" first SRS.
+**Requirement gaps by stage:** process modelling (BRU-46/47, FF-PM-009), design (OTP length conflict between BRU-19 and BRU-42, FB-07), development (BRU-08, 30, 48 clarified, FF-DCL-001), system test (3 gaps, FF-DR-001), UAT (landmark, AC-039-05), operation (TKT-008, 011, 019). Gaps kept appearing at every stage. That is normal, and it is why change control and a living rules catalogue matter more than a "perfect" first SRS.
 
 ## 8. Handover and Transition to Business-as-Usual
 | KT completion criterion (FF-KTP-001 §7) | Evidence [SIMULATED] | Met |

@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PLM-001 |
-| Version | 1.1 – thresholds tuned after hypercare week (05-Mar). v1.0 issued 26-Feb 09:00 |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: week-4 KPI-06 reading (QI-16). Before that: v1.1 thresholds tuned after hypercare week (05-Mar). v1.0 issued 26-Feb 09:00 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Vikram Singh (Ops), Priya Nair (Finance), Meera Joshi (Support) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -72,7 +72,7 @@ Data source until the KPI dashboard (US-060) ships in R1.1: the daily order and 
 | When | Decision | Data needed | Owner |
 |---|---|---|---|
 | Week 4 (26-Mar) | **Recalibrate KPI targets** from 4 weeks of real data (FF-OBJ-001 §1 step 2) | KPI-01..12 | Sponsor + PO |
-| Week 4 | **D-09** rider wait compensation | KPI-06 by restaurant; A-04/A-09 counts; rider feedback | Sponsor |
+| Week 4 | **D-09** rider wait compensation | KPI-06 by restaurant, with its 75th percentile and food-wait guardrail (FF-OBJ-001 §7.2); A-04/A-09 counts; rider feedback | Sponsor |
 | Week 4 | **D-16 review**: does FoodFlow keep paying for grace-period cancellations? | Grace cancellations count and cost (week 1: 7 orders, ₹2,130 [SIMULATED]) | Sponsor + Finance |
 | Week 4 | **D-19** late-delivery compensation rule | Late orders > 50 min, complaints, goodwill given | Sponsor + Ops |
 | Week 8 | Judge BO-04, BO-05, BO-06 against recalibrated targets | KPI-07, 08, 10, 11 | Sponsor |

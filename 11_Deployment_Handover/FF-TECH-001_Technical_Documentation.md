@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-TECH-001 |
-| Version | 1.1 – §9 updated and §10 hypercare incident notes added in Phase 12 (pending Gate 12). v1.0 approved at Gate 11 |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: 44th parameter (QI-37). Before that: v1.1 – §9 updated and §10 hypercare incident notes added in Phase 12 (pending Gate 12). v1.0 approved at Gate 11 |
 | Owner | Neha Kapoor, CTO (fictional) – technical content; Ayush Dubey, BA – structure, business configuration, alerts, platform notes |
 | Reviewers | Rahul Verma (QA), Vikram Singh (Ops), Priya Nair (Finance) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -148,6 +148,7 @@ Generated from FF-BRC-001 (rules catalogue). Values are set through the admin pa
 | BRU-10 | Restaurant cancellation penalty | `restaurant.cancel_threshold_week` | 3 | Ops + Finance |
 | BRU-10 | Restaurant cancellation penalty | `restaurant.cancel_penalty` | ₹0 in pilot – TBD-02 closed 25-Feb | Ops + Finance |
 | BRU-11 | Acceptance-rate review | `restaurant.min_accept_rate` | 80% | Ops |
+| BRU-12 | Eligible rider | `rider.offline_after_sec` *(added 24-Dec-2026; agreed in DQ-23 but missing here)* | 45 | Ops |
 | BRU-13 | Offer timeout | `dispatch.offer_timeout_sec` | 30 | Ops |
 | BRU-15 | Dispatch timing | `dispatch.buffer_min` | 2 | Ops |
 | BRU-16 | "Nearest" definition | `maps.fallback_road_factor` | 1.4 | CTO + Ops |
@@ -181,7 +182,7 @@ Generated from FF-BRC-001 (rules catalogue). Values are set through the admin pa
 | BRU-47 | Refund failure fallback | `refund.manual_sla_days` | 3 | Finance |
 | BRU-48 | Last-order buffer | `store.last_order_buffer_min` | 20 | Ops |
 
-**43 parameters** from 31 rules. Rules without a parameter (18: BRU-01, BRU-06, BRU-12, BRU-14, BRU-18, BRU-20, BRU-21, BRU-23, BRU-24, BRU-26, BRU-27, BRU-29, BRU-33, BRU-34, BRU-37, BRU-40, BRU-46, BRU-49) are fixed policy, process or computation rules. Also set at launch: the release switch `zone.indore.live` (operational flag, not a business rule). TBD values were closed at go-live (FF-SRS-001 v1.2 §9) [SIMULATED decisions].
+**44 parameters** from 32 rules (43 were checked at go-live). Rules without a parameter (17: BRU-01, BRU-06, BRU-14, BRU-18, BRU-20, BRU-21, BRU-23, BRU-24, BRU-26, BRU-27, BRU-29, BRU-33, BRU-34, BRU-37, BRU-40, BRU-46, BRU-49) are fixed policy, process or computation rules. Also set at launch: the release switch `zone.indore.live` (operational flag, not a business rule). TBD values were closed at go-live (FF-SRS-001 v1.2 §9) [SIMULATED decisions].
 <!-- PARAMS:END -->
 
 ## 7. Monitoring and Business Alerts

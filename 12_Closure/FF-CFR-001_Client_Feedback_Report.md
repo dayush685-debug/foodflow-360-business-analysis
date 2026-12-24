@@ -85,5 +85,5 @@ No real client exists, so no real client feedback can be reported. The only real
 | Question | Learner's answer |
 |---|---|
 | Which deliverable would you show an interviewer first, and why? | *(to be completed by the learner)* |
-| Where was the mentor's guidance least useful? | *(to be completed by the learner)* |
+| Which guidance or tool was least useful? | *(to be completed by the learner)* |
 | What would you do differently on a real project? | *(to be completed by the learner)* |
