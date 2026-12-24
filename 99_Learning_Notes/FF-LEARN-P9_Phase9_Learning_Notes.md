@@ -1,6 +1,6 @@
 # Phase 9 Learning Notes – QA Validation and Defect Management
 
-| Document ID | FF-LEARN-P9 | Version | 1.0 | Owner | Mentor (for Ayush Dubey) |
+| Document ID | FF-LEARN-P9 | Version | 1.0 | Owner | Ayush Dubey (study notes, AI-assisted) |
 |---|---|---|---|---|---|
 
 > Everything in Phase 9 is **[SIMULATED]**. In a portfolio or interview, say so: *"I designed a simulated execution to practise triage and reporting."* Presenting simulated results as real is fabrication.

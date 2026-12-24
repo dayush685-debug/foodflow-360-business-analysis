@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-MENTOR-REVIEW-001 |
-| Version | 1.0 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: AI wording (QI-01). Before that: v1.0 |
 | Author | Ayush Dubey |
 | Date | 15-Dec-2026 |
 | Status | **Awaiting reviewer – no external review has taken place** |
@@ -15,7 +15,7 @@
 
 ## 1. Introduction (for the reviewer)
 
-Thank you for considering a review. FoodFlow 360 is a **self-directed, simulated** business analysis case study. It covers a fictional multi-vendor food-delivery start-up launching a pilot in a Tier-2 Indian city. The documents and analysis are my own work. The stakeholders, approvals, sprints, test results, UAT sessions and launch are **simulated** and labelled as such throughout.
+Thank you for considering a review. FoodFlow 360 is a **self-directed, simulated** business analysis case study. It covers a fictional multi-vendor food-delivery start-up launching a pilot in a Tier-2 Indian city. I produced the documents and analysis with AI assistance (drafting, structuring, checking). The stakeholders, approvals, sprints, test results, UAT sessions and launch are **simulated** and labelled as such throughout.
 
 I'm preparing for entry-level BA roles. I'd value an honest view of whether this work shows the right skills, and what a hiring manager would question.
 
@@ -53,7 +53,7 @@ I'm preparing for entry-level BA roles. I'd value an honest view of whether this
 | 1 | [Case study](FF-PORT-001_Case_Study.md) | Overall story, honesty, clarity | 5 min |
 | 2 | [BRD](../03_BRD/FF-BRD-001_Business_Requirements_Document.md) | Sections 3, 4, 9 and 17 | 5 min |
 | 3 | [User stories](../04_SRS/FF-US-001_User_Stories.md) and [acceptance criteria](../04_SRS/FF-AC-001_Acceptance_Criteria.md) | Any 3 stories and their ACs | 5 min |
-| 4 | [RTM v2.0](../07_Development_Support/FF-RTM-001_Requirement_Traceability_Matrix_v2.md) | Pick any row and follow it | 3 min |
+| 4 | [RTM v3.0](../12_Closure/FF-RTM-001_Requirement_Traceability_Matrix_v3.md) | Pick any row and follow it | 3 min |
 | 5 | [Decision paper D-15](../07_Development_Support/FF-SRN-001_Sprint_Review_Notes_SIMULATED.md) (§3) | Quality of analysis and recommendation | 3 min |
 | 6 | [UAT completion report](../10_UAT/FF-UCR-001_UAT_Completion_Report.md) | Sign-off logic, honesty about conditions | 3 min |
 | 7 | [Skill-gap assessment](FF-PORT-006_Skill_Gap_Assessment.md) | Is the self-assessment realistic? | 2 min |
@@ -122,7 +122,7 @@ I'm preparing for entry-level BA roles. I'd value an honest view of whether this
 
 ## 8. Request Templates
 
-> Replace the parts in square brackets before sending. **Add the repository link only after the repository has been published and opened successfully.** Don't send a link you haven't checked.
+> Replace the parts in square brackets before sending.
 
 ### 8.1 Email
 
@@ -132,11 +132,11 @@ Dear [Name],
 
 I'm an aspiring business analyst preparing for entry-level roles. I've completed a self-directed case study, **FoodFlow 360**: an end-to-end analysis of a fictional food-delivery platform, from charter and BRD through SRS, user stories, process models, test design and UAT to closure.
 
-The documents and analysis are my own work. The company, stakeholders, approvals and test results are **simulated**, and clearly labelled as such.
+I produced the documents and analysis with AI assistance (drafting, structuring, checking). The company, stakeholders, approvals and test results are **simulated**, and clearly labelled as such.
 
 Would you be willing to spend 20–30 minutes reviewing it? A short review document lists the seven documents worth reading and five specific questions, so it should be quick to give feedback.
 
-Repository: [link – add after publication]
+Repository: https://github.com/dayush685-debug/foodflow-360-business-analysis
 
 Honest criticism would help me most, especially anything that would concern a hiring manager. I'm happy to work around your schedule, or to walk you through it on a short call if you prefer.
 

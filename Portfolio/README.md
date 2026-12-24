@@ -1,6 +1,6 @@
 # Portfolio – FoodFlow 360 Case Study
 
-> Simulated engagement: the company, stakeholders, approvals and outcomes are fictional; the analysis and documents are real work. See the [repository README](../README.md).
+> Simulated engagement: the company, stakeholders, approvals and outcomes are fictional; the documents are real and were produced with AI assistance. See the [repository README](../README.md).
 
 ## Documents
 
@@ -33,6 +33,6 @@ Read-only PDF copies of the portfolio documents, for sharing or printing. The Ma
 
 ## Before Sharing
 
-1. ✔ Done: the repository was published and verified on 16-Dec-2026, and its URL is in FF-PORT-002 §2a and §2b: https://github.com/dayush685-debug/foodflow-360-business-analysis
+1. Confirm that the AI-assistance statement in the [repository README](../README.md) matches how you worked.
 2. Record real reviewer feedback in FF-CFR-001 §7 (via FF-MENTOR-REVIEW-001), separately from the simulated feedback.
 3. Read the "What Not to Write" table in FF-PORT-002 §4 once more.

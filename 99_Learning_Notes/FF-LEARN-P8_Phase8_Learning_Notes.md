@@ -1,6 +1,6 @@
 # Phase 8 Learning Notes – QA Strategy and Test Case Development
 
-| Document ID | FF-LEARN-P8 | Version | 1.0 | Owner | Mentor (for Ayush Dubey) |
+| Document ID | FF-LEARN-P8 | Version | 1.0 | Owner | Ayush Dubey (study notes, AI-assisted) |
 |---|---|---|---|---|---|
 
 ## 1. Why a BA Works on Testing at All

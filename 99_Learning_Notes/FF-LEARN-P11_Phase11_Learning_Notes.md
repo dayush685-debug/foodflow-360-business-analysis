@@ -1,6 +1,6 @@
 # Phase 11 Learning Notes – Deployment and Handover
 
-| Document ID | FF-LEARN-P11 | Version | 1.0 | Owner | Mentor (for Ayush Dubey) |
+| Document ID | FF-LEARN-P11 | Version | 1.0 | Owner | Ayush Dubey (study notes, AI-assisted) |
 |---|---|---|---|---|---|
 
 > Nothing was deployed. In an interview, say: *"In my case study I prepared the go-live and handover pack and simulated the go/no-go decision."* Never say "I deployed FoodFlow" or "I launched an app on the Play Store".

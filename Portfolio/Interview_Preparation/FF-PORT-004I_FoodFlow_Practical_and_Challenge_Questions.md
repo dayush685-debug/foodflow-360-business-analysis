@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PORT-004I |
-| Version | 1.0 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: J2, J3, J8, J19, J20 (QI-05). Before that: v1.0 |
 | Author | Ayush Dubey |
 | Date | 15-Dec-2026 |
 | Status | Final |
@@ -39,14 +39,14 @@
 
 **I3. What were the objectives, and how would you know they were met?**
 - **Answer:** 8 business objectives (BO-01 to BO-07b), measured by 14 KPIs, each with a formula, target, source and owner.
-- **Example:** KPI-07 order completion rate = delivered ÷ placed, target ≥ 92 %.
+- **Example:** KPI-07 order completion rate = delivered ÷ placed, target ≥ 94 %.
 - **FoodFlow:** FF-OBJ-001.
 - **Avoid:** KPIs without formulas or owners.
 
 **I4. Walk me through your traceability.**
 - **Answer:** Business objective → business requirement → functional requirement → user story → acceptance criterion → test case → UAT case. Show one chain end to end.
 - **Example:** BR-18 (timed rider assignment) → FR-DSP-01 → dispatch stories → ACs → system tests → UAT.
-- **FoodFlow:** RTM v2.0 (FF-RTM-001); FF-RTT-001.
+- **FoodFlow:** RTM v3.0 (FF-RTM-001); FF-RTT-001.
 - **Avoid:** Saying "everything is traced" without showing a single row.
 
 **I5. How many requirements did you write, and how were they prioritised?**
@@ -104,7 +104,7 @@
 - **Avoid:** Claiming real test execution.
 
 **I13. What was the most valuable defect found?**
-- **Answer:** The missing landmark on the rider's drop card (UDEF-02). It wasn't a coding bug; no AC said which address fields riders should see. Real users found what 184 executed test cases didn't.
+- **Answer:** The missing landmark on the rider's drop card (UDEF-02). It wasn't a coding bug; no AC said which address fields riders should see. In the simulation, a user found what 184 test cases had not.
 - **Example:** Tell it in order: what the rider saw, why the tests missed it, what changed (AC-039-05), what you learned.
 - **FoodFlow:** UDEF-02; AC-039-05; LL-13.
 - **Avoid:** Picking a defect without a lesson.
@@ -149,10 +149,10 @@
 - **Avoid:** Listing tools you didn't use.
 
 **I18. What did you learn?**
-- **Answer:** Three real lessons:
+- **Answer:** Three lessons (the events behind them were simulated, so say so):
   - Test the forecast, not just velocity (LL-03).
   - Decide money rules before testing (LL-02).
-  - Users find what specification-based tests can't (LL-13).
+  - Plan UAT around real tasks, because specification-based tests only check the specification (LL-13, simulated).
 
   Plus one about your own work: counts typed by hand drift, so generate them (LL-06).
 - **Example:** "In D-13 the trigger tested velocity. In D-15 I made the guardrail test the forecast gap."
@@ -180,20 +180,20 @@
 ## Part J – Difficult and Challenge Questions (20)
 
 **J1. "So this project wasn't real?"**
-- **Answer:** "The company and stakeholders are fictional, and every simulated event is labelled. The BA work is real: I wrote the requirements, models, analysis, test design and decision papers, and the repository shows it. I built it to practise the full lifecycle before doing it in a job."
+- **Answer:** "The company and stakeholders are fictional, and every simulated event is labelled. The BA documents are real: requirements, models, analysis, test design and decision papers. I produced them with AI assistance, and I can explain any of them. I built it to practise the full lifecycle before doing it in a job."
 - **Example:** Offer straight away: "Would you like to see the table that separates real work from simulated events?"
 - **FoodFlow:** FF-PCR-001 §2 (real vs simulated table); the simulation disclaimer in the README.
 - **Avoid:** Being defensive, or blurring the line.
 
 **J2. "Who approved your documents?"**
-- **Answer:** "Nobody external. Approvals are simulated. I recorded them on the sponsor's behalf, and the tracker says so. I've asked a practising BA to review the portfolio; until that happens I don't call it validated."
+- **Answer:** "Nobody external. Approvals are simulated. I recorded them on the sponsor's behalf, and the tracker says so. No practising BA has reviewed the portfolio yet, so I don't call it validated."
 - **Example:** In a real job, sign-off comes from the sponsor or business owner after a review meeting, and you should expect comments and rework.
 - **FoodFlow:** LL-16; FF-MENTOR-REVIEW-001.
 - **Avoid:** Implying a real sign-off.
 
 **J3. "Did you use AI to write this?"**
-- **Answer:** Be truthful about how you worked. If you used an AI assistant, say how: drafting, checking, scripting. Then say what you personally decided and verified. Prove ownership by explaining any decision in depth on request.
-- **Example:** "I used an AI assistant as a tool. I can walk you through why the dispatch timing works the way it does, or why we chose option A+B in D-15."
+- **Answer:** "Yes. AI tools helped draft and structure documents, write the checking scripts and audit the result. The README says so. I directed the work, reviewed the documents and can defend the decisions. Test me on any of them." Add your own specifics, and only what is true.
+- **Example:** "An AI audit found that my KPI-05 contradicted my own dispatch rule. The clock started at restaurant acceptance, but the rule deliberately waits 12 minutes. I can draw that timeline for you and show why the clock now starts at the search."
 - **FoodFlow:** Any decision paper, e.g. D-15 (FF-SRN-001 §3), as your depth test.
 - **Avoid:** Denying it if it's true. Interviewers test depth; if you can't explain your own document, it fails.
 
@@ -224,6 +224,7 @@
 **J8. "What's wrong with your BRD?"**
 - **Answer:** Name real weaknesses:
   - Some targets are assumptions that still need validating.
+  - It stopped being updated after Gate 3, so by launch it disagreed with the rules catalogue about who pays for grace-period cancellations. v1.1 fixes that.
   - Some sources are simulated.
   - At Gate 3 it relied on working assumptions for open decisions.
 - **Example:** "The checkout conversion target of ≥ 60 % is an assumption, to be recalibrated after 4 weeks of pilot data."
@@ -239,7 +240,7 @@
 **J10. "Explain this RTM row to me." (They point to a random row.)**
 - **Answer:** Read the row left to right and explain each link and why it exists. If you don't remember a detail, open the source document; don't guess.
 - **Example:** "BR-18 comes from rider findings about waiting; FR-DSP-01 defines when the search starts; the tests check that timing at the boundaries."
-- **FoodFlow:** RTM v2.0 (FF-RTM-001).
+- **FoodFlow:** RTM v3.0 (FF-RTM-001).
 - **Avoid:** Bluffing.
 
 **J11. "What's the difference between your FR and your user story? They look the same."**
@@ -290,14 +291,14 @@
 - **FoodFlow:** D-13; D-15; FF-OBJ-001 [ASSUMPTION].
 - **Avoid:** "They'd have agreed with everything."
 
-**J19. "This took months. Why not just get a job and learn there?"**
+**J19. "You put a lot into this. Why not just get a job and learn there?"**
 - **Answer:** Explain your situation honestly. For example: "I'm applying. This shows what I can already do, and it gives interviewers something concrete to test me on."
 - **Example:** "I'm applying in parallel. This gave me something concrete to show, and to be tested on, while I do."
 - **FoodFlow:** FF-PORT-002 (how the project is described on your resume).
-- **Avoid:** Sounding defensive about the time.
+- **Avoid:** Suggesting it took 12 weeks or months. The 12 weeks are the simulated calendar; say how long it really took.
 
 **J20. "Explain your project to someone who has never heard of a BA."**
-- **Answer:** "A small company wanted to launch a food-delivery app. Before anyone wrote code, I worked out what problem it should solve, who it was for, exactly what it must do, and how we'd know it worked. Then I checked it was built and tested against that."
+- **Answer:** "A small company wanted to launch a food-delivery app. Before anyone wrote code, I worked out what problem it should solve, who it was for, exactly what it must do, and how we'd know it worked. Then I planned how it would be tested against that. It was a practice project, so the app itself was never built."
 - **Example:** It's like an architect's brief before builders start: what the family needs, the budget, and how you'll know the house works.
 - **FoodFlow:** FF-PORT-005 §A (60-second pitch).
 - **Avoid:** Jargon (BRD, RTM, MoSCoW) in this answer.

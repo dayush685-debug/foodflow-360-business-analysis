@@ -1,6 +1,6 @@
 # Phase 7 Learning Notes – Development Support and Requirement Management
 
-| Document ID | FF-LEARN-P7 | Version | 1.0 | Owner | Mentor (for Ayush Dubey) |
+| Document ID | FF-LEARN-P7 | Version | 1.0 | Owner | Ayush Dubey (study notes, AI-assisted) |
 |---|---|---|---|---|---|
 
 ## 1. How a BA Works with Developers

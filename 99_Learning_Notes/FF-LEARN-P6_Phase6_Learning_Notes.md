@@ -1,6 +1,6 @@
 # Phase 6 Learning Notes – Wireframing and UI/UX (the BA's role)
 
-| Document ID | FF-LEARN-P6 | Version | 1.0 | Owner | Mentor (for Ayush Dubey) |
+| Document ID | FF-LEARN-P6 | Version | 1.0 | Owner | Ayush Dubey (study notes, AI-assisted) |
 |---|---|---|---|---|---|
 
 ## 1. What a BA Does in Design (and doesn't)

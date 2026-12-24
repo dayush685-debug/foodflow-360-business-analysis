@@ -1,6 +1,6 @@
 # Phase 12 Learning Notes – Post-Launch Support and Project Closure
 
-| Document ID | FF-LEARN-P12 | Version | 1.0 | Owner | Mentor (for Ayush Dubey) |
+| Document ID | FF-LEARN-P12 | Version | 1.0 | Owner | Ayush Dubey (study notes, AI-assisted) |
 |---|---|---|---|---|---|
 
 > The pilot week did not happen. In an interview, say: *"In my case study I designed the post-launch monitoring, SLA and closure pack, and simulated a hypercare week to show how I'd evaluate it."* Never present the KPI figures or tickets as real results.

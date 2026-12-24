@@ -171,7 +171,7 @@
 **A22. What is requirements traceability and why does it matter?**
 - **Answer:** Linking each requirement backward to its reason and forward to design, build and tests. It answers "why does this exist?", "what breaks if it changes?" and "is it tested?".
 - **Example:** Impact analysis of a rule change in minutes rather than days.
-- **FoodFlow:** RTM v2.0 plus FF-RTT-001: 123/123 Must criteria traced to tests.
+- **FoodFlow:** RTM v3.0 plus FF-RTT-001: 123 of 124 Must criteria have a system test.
 - **Avoid:** Building an RTM at the end just to tick a box.
 
 **A23. What is impact analysis?**

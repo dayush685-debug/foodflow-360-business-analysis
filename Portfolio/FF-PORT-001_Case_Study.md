@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PORT-001 |
-| Version | 1.1 – final release (v1.0: first version after Gate 12; v1.1: title aligned to "FoodFlow 360", status row added, one rule reference corrected in §5 (refund timing is the BRD §10.4 rule, not BRU-16/17, which were workshop IDs – FF-FINAL-AUDIT-001 D-10)) |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: AI and time disclosure, OTP story, counts (QI-01, 03, 04, 27). Before that: v1.1 final release (v1.0: first version after Gate 12; v1.1: title aligned to "FoodFlow 360", status row added, one rule reference corrected in §5 (refund timing is the BRD §10.4 rule, not BRU-16/17, which were workshop IDs – FF-FINAL-AUDIT-001 D-10)) |
 | Author | Ayush Dubey, Business Analyst |
 | Written | 15-Dec-2026 |
 | Status | Final – self-prepared; not yet reviewed externally (FF-MENTOR-REVIEW-001) |
@@ -15,10 +15,14 @@
 >
 > | Real [ACTUAL] | Simulated [SIMULATED] |
 > |---|---|
-> | The analysis and every document in this repository: 142 tracked deliverables, 130 of them separate files, written by me | Stakeholders, interviews, survey answers, workshops |
+> | The analysis and every document in this repository: 142 tracked deliverables, 130 of them separate files, produced with AI assistance | Stakeholders, interviews, survey answers, workshops |
 > | The requirement set, models, wireframes, traceability and test design | Sprints, builds, test execution results, defects, UAT sessions |
-> | 8 Python scripts I wrote to generate and cross-check counts, traceability and checklists | Gate approvals (I recorded them on the Sponsor's behalf) |
+> | Python scripts that generate and cross-check counts, traceability and checklists, written with AI assistance | Gate approvals (I recorded them on the Sponsor's behalf) |
 > | The self-review findings and corrections described in §16 | Deployment, go-live, support tickets and pilot KPIs |
+>
+> **AI assistance.** AI tools helped draft, structure and check these documents and write the scripts. I directed the work, reviewed the deliverables and am responsible for them. No practising BA has reviewed them yet.
+>
+> **Time.** The 12 weeks are the simulated project calendar (14-Dec-2026 to 05-Mar-2027), not the time spent. The documents were prepared in December 2026.
 >
 > **No software was built, tested or deployed. No real client approved anything.** Market facts are labelled [SOURCED] or [PUBLIC-UNVERIFIED] where they appear in the source documents. Where this case study gives a number from the simulation, it is marked [SIMULATED].
 
@@ -63,7 +67,7 @@
 | 1 | Initiation & scope | Charter, problem statement, SMART objectives, 14 KPIs, scope, 21 stakeholders, RACI, risks, budget | G1 |
 | 2 | Discovery & competitor analysis | Interview guides, simulated interviews and survey, 31 business requirements, MoSCoW, competitor and gap analysis | G2 |
 | 3 | BRD | 18-section BRD, review log | G3 |
-| 4 | Analysis & SRS | SRS, 88 functional and 38 non-functional requirements, 45 business rules, 66 user stories, 126 acceptance criteria, 12 use cases, RTM | G4 |
+| 4 | Analysis & SRS | SRS, 88 functional and 38 non-functional requirements, 45 business rules, 66 user stories, 121 acceptance criteria, 12 use cases, RTM | G4 |
 | 5 | Process modelling | Journey maps, AS-IS/TO-BE flows, swimlanes, activity diagrams, 8 exception flows, BPMN-style documentation | G5 |
 | 6 | UX design support | 60-screen inventory, navigation, 31 wireframed screens, 8 layout templates, design review | G6 |
 | 7 | Development support | Product backlog, sprint plans, clarification log, change and scope-creep registers, RTM v2.0 | G7 |
@@ -100,8 +104,8 @@ The Sponsor's seven vague goals were turned into **SMART objectives**. Each one 
 |---|---|---|
 | Simplify ordering | BO-01: ≥ 60 % checkout conversion; median time to order ≤ 3 min, within 4 weeks | KPI-01, 02 |
 | Improve restaurant order management | BO-02: median acceptance ≤ 2 min; restaurant cancellations ≤ 2 % | KPI-03, 04 |
-| Improve rider assignment | BO-03: assignment ≤ 3 min; median rider wait ≤ 8 min | KPI-05, 06 |
-| Increase completion | BO-04: ≥ 92 % of placed orders delivered by week 8 | KPI-07, 09, 12 |
+| Improve rider assignment | BO-03: rider accepts within 3 min of the search starting (median); rider wait ≤ 8 min (median) | KPI-05, 06 |
+| Increase completion | BO-04: ≥ 94 % of placed orders delivered by week 8 | KPI-07, 09, 12 |
 | Reduce cancellations | BO-05: ≤ 6 % total, tracked by cause | KPI-08 |
 | Improve satisfaction | BO-06: rating ≥ 4.2; 30-day repeat ≥ 25 % | KPI-10, 11 |
 | Scalable business model | BO-07a: positive contribution margin per order by month 6. BO-07b: a new zone needs configuration only | KPI-13, 14 |
@@ -110,7 +114,7 @@ The Sponsor's seven vague goals were turned into **SMART objectives**. Each one 
 - **No baseline existed**, because FoodFlow was a new platform. So every target is labelled [ASSUMPTION], with a commitment to recalibrate after 4 weeks of pilot data. I didn't invent a baseline.
 - **"Scalable" was split in two.** BO-07a covers the economics and BO-07b the technology. They fail for different reasons and have different owners.
 - **Project success was kept separate from product success.** [FF-SUCCESS-001](../01_Initiation/FF-SUCCESS-001_Project_Success_Criteria.md) defines 9 project criteria (on time, on budget, scope, quality, and so on). These are judged at closure. The business objectives are judged over their own windows (4 weeks to 6 months).
-- **Unit economics were modelled early.** The illustrative contribution margin per order (≈ ₹10.50 [ASSUMPTION]) showed that matching a zero-commission competitor would leave FoodFlow with no margin.
+- **Unit economics were modelled early.** The illustrative contribution margin per order (≈ ₹5.50 [ASSUMPTION]) showed that matching a zero-commission competitor would leave FoodFlow with no margin.
 
 ---
 
@@ -185,7 +189,7 @@ Rules such as "COD cap ₹800", "offer timeout 30 s" and "dispatch buffer 2 min"
 - **Undecided values had to be visible.** Values not yet decided were logged as TBD items. When that log was not reviewed, it caused a real problem (see §16, LL-01).
 
 **The capacity check (Gate 4)**
-The Must scope came to 204 story points, against roughly 144 points of team capacity. Rather than hide the gap, I wrote a decision paper with options, cost and a recommendation. The Sponsor chose D-13: two contract developers funded from contingency, and 6 stories simplified. This kept the launch date, but left **no room for Should stories**. That consequence comes back at closure (§15).
+The Must scope came to 204 story points, against roughly 144 points of team capacity. Rather than hide the gap, I prepared a decision paper with options, cost and a recommendation. The (fictional) Sponsor chose D-13: two contract developers funded from contingency, and 6 stories simplified. This kept the launch date, but left **no room for Should stories**. That consequence comes back at closure (§15). Looking back, I would also have asked which Must stories could wait: filters, ratings and the refund screen could have made room for the SOS button and the Hindi rider app (FF-RPM-001 §6).
 
 ---
 
@@ -195,7 +199,7 @@ The Must scope came to 204 story points, against roughly 144 points of team capa
 - By priority: 52 Must, 13 Should, 1 Could.
 - By persona: customer, restaurant owner and staff, rider, Ops, Support, Finance and admin.
 - Every story is traced to a functional requirement, a business requirement and a use case.
-- [FF-AC-001](../04_SRS/FF-AC-001_Acceptance_Criteria.md) holds **126 acceptance criteria** in Given/When/Then style. By launch there were 133, because gaps found later were added through change control.
+- [FF-AC-001](../04_SRS/FF-AC-001_Acceptance_Criteria.md) held **121 acceptance criteria** at Gate 4, mostly Given/When/Then. By launch there were 133, because gaps found later were added through change control.
 
 **Example: the story behind the main differentiator**
 
@@ -204,7 +208,7 @@ The Must scope came to 204 story points, against roughly 144 points of team capa
 > - **AC-045-02:** Given prep time 5 min and rider travel time 9 min, then the search starts immediately.
 > - **Rule BRU-15:** search starts at food-ready time − travel time − buffer, where the buffer is the parameter `dispatch.buffer_min` = 2.
 
-**How I wrote the criteria**
+**How I prepared the criteria**
 - Each criterion uses concrete numbers, so a tester can check it without asking anyone.
 - Boundary cases are covered, as in AC-045-02 where the search start has already passed.
 
@@ -222,7 +226,7 @@ All diagrams are written in Mermaid, so they can be version-controlled and diffe
 | End-to-end order lifecycle | [FF-PM-002](../05_Process_Models/FF-PM-002_End_to_End_Order_Lifecycle.md) | Swimlane and sequence diagrams; where each KPI's clock starts and stops |
 | AS-IS / TO-BE flowcharts | [FF-PM-003](../05_Process_Models/FF-PM-003_Business_Process_Flowcharts_AS-IS_TO-BE.md) | BP-01..05 |
 | Activity diagrams | [FF-PM-004](../05_Process_Models/FF-PM-004_Activity_Diagrams.md) | AD-01..05 |
-| Exception flows | [FF-PM-006](../05_Process_Models/FF-PM-006_Exception_Handling_Flows.md) | EX-01..08: payment failure, rider no-show, item out of stock, customer unreachable, COD refusal and more |
+| Exception flows | [FF-PM-006](../05_Process_Models/FF-PM-006_Exception_Handling_Flows.md) | EX-01..08: failed payment, restaurant rejection, no rider, cancellation, refund, late delivery, customer unreachable, rider emergency |
 | BPMN-style documentation | [FF-PM-007](../05_Process_Models/FF-PM-007_BPMN_Process_Documentation.md) | P1–P5 |
 
 **Why "KPI clocks" matter:** each KPI is defined as the time between two system events (for example "rider arrived" → "picked up"). Marking these events on the lifecycle diagram turned each KPI into a data requirement. Without the events, the KPI could not be measured.
@@ -244,16 +248,16 @@ All diagrams are written in Mermaid, so they can be version-controlled and diffe
 | [Interaction specifications](../06_Design/FF-UX-005_UI_Interaction_Specifications.md) | States, errors, empty states and timers |
 | [Design review checklist](../06_Design/FF-UX-006_Design_Review_Checklist.md) | 40 checks |
 
-**The BA's role in design:** I wrote these wireframes to test the requirements, not to replace a designer. Design choices that came from requirements include:
+**The BA's role in design:** I prepared these wireframes to test the requirements, not to replace a designer. Design choices that came from requirements include:
 - **The full price breakdown appears before payment**, the transparency differentiator (BR-03).
 - **The restaurant's new-order alert repeats until someone acts**, because a missed order is the most expensive failure for a restaurant.
-- **The design review found a missing rule.** Without a delivery OTP, anyone could mark an order "delivered", so BRU-19 was added at Gate 6.
+- **Drawing the screens exposed a rule conflict.** The login OTP rule said 6 digits and the delivery OTP wireframe showed 4. BRU-19 now defines the delivery OTP separately: 4 digits, easier to read aloud at the door (FB-07).
 
 ---
 
 ## 10. Requirement Traceability Matrix (RTM)
 
-Traceability is held in two linked matrices. [FF-RTM-001 v2.0](../07_Development_Support/FF-RTM-001_Requirement_Traceability_Matrix_v2.md) (with CSV) runs from the objective to the sprint. [FF-RTT-001](../08_QA_Strategy/FF-RTT-001_Requirement_to_Test_Traceability.md) adds the test cases, and the UAT scenarios trace back to business requirements:
+[FF-RTM-001 v3.0](../12_Closure/FF-RTM-001_Requirement_Traceability_Matrix_v3.md) (with CSV) follows each requirement from objective to UAT case in one row. [FF-RTT-001](../08_QA_Strategy/FF-RTT-001_Requirement_to_Test_Traceability.md) shows the same link at acceptance-criterion level:
 
 ```
 Business objective → Business requirement → Functional requirement → User story → Use case
@@ -276,7 +280,8 @@ Business objective → Business requirement → Functional requirement → User 
 
 **How the RTM was kept accurate**
 - The RTM, backlog and test traceability are **generated by Python scripts** from the source documents rather than edited by hand. This was a deliberate choice: when a story changed, regenerating them updated every downstream count.
-- The requirement-to-test view ([FF-RTT-001](../08_QA_Strategy/FF-RTT-001_Requirement_to_Test_Traceability.md)) shows **52/52 Must stories and 123/123 Must acceptance criteria covered by at least one test case**.
+- The requirement-to-test view ([FF-RTT-001](../08_QA_Strategy/FF-RTT-001_Requirement_to_Test_Traceability.md)) shows **52/52 Must stories and 123 of 124 Must acceptance criteria covered by at least one system test case**. The last one, AC-039-05, came out of UAT and is covered by UAT-12 and a designed addendum test.
+- **What the first version missed:** it checked that links existed, not that they made sense. The December audit found 23 non-functional requirements with no test link and seven wrong IDs in one process document. Both are corrected ([FF-TRACEABILITY-AUDIT-001](../00_Project_Management/FF-TRACEABILITY-AUDIT-001_Traceability_Audit.md)).
 
 ---
 
@@ -316,7 +321,7 @@ Business objective → Business requirement → Functional requirement → User 
 - **Defects:** 8 UAT defects, including 2 Critical, all fixed before launch.
 - **Feedback:** 30 items, each sorted into one of 5 categories: positive, defect or gap, change request, already-decided scope, or decision needed.
 
-**The key insight:** a rider on the panel couldn't find the customer's landmark. None of the 192 system test cases had caught it, because **system tests check what was specified, while users check what they need**. The fix was a new acceptance criterion, AC-039-05.
+**The scripted insight:** in the simulated session, a rider couldn't find the customer's landmark. None of the 192 system test cases had caught it, because **system tests check what was specified, while users check what they need**. The fix was a new acceptance criterion, AC-039-05.
 
 **How I resolved disagreements**
 - **Severity is judged against an agreed rubric**, not by who argues hardest.
@@ -353,7 +358,7 @@ Business objective → Business requirement → Functional requirement → User 
 | [Payment gateway](../11_Deployment_Handover/FF-PGV-001_Payment_Gateway_Verification_Checklist.md) / [integration](../11_Deployment_Handover/FF-IVC-001_Integration_Verification_Checklist.md) checklists | 22 payment checks, including refunds, webhooks and settlement |
 | [Go-live approval](../11_Deployment_Handover/FF-GLA-001_Go_Live_Approval_Document.md) | Go / no-go criteria and rollback triggers |
 | [Release notes R1.0](../11_Deployment_Handover/FF-RN-001_Release_Notes_R1.0.md) | Known issues, with a message for each partner group |
-| [Technical documentation](../11_Deployment_Handover/FF-TECH-001_Technical_Documentation.md) | Platforms, runbook, rollback, 43 configurable parameters |
+| [Technical documentation](../11_Deployment_Handover/FF-TECH-001_Technical_Documentation.md) | Platforms, runbook, rollback, 44 configurable parameters |
 | [Business user manual](../11_Deployment_Handover/FF-BUM-001_Business_User_Manual.md) | Restaurant, rider, Ops, Support and Finance procedures |
 | [Knowledge transfer plan](../11_Deployment_Handover/FF-KTP-001_Knowledge_Transfer_Plan.md) | KT-01..08 sessions, each with **proof of understanding** criteria |
 
@@ -367,7 +372,7 @@ Business objective → Business requirement → Functional requirement → User 
 
 ## 15. Project Closure
 
-**Post-launch documents I wrote** ([12_Closure/](../12_Closure/))
+**Post-launch documents I prepared** ([12_Closure/](../12_Closure/))
 - **[Monitoring plan](../12_Closure/FF-PLM-001_Post_Launch_Monitoring_Plan.md):** three layers (system, operations, business), 10 business alerts, a decision calendar and stop-the-line criteria.
 - **[Ticket register](../12_Closure/FF-ISR-001_Issue_and_Support_Ticket_Register.md):** each ticket is linked to a rule, story or decision.
 - **[SLA](../12_Closure/FF-SLA-001_SLA_Documentation.md):** internal response targets, partner commitments, and points to check in vendor contracts.
@@ -414,7 +419,7 @@ Every item has an owner and a date.
 
 ## 16. Key Learnings & Recommendations
 
-### Lessons from doing the BA work [ACTUAL – these happened to me]
+### Lessons from producing these documents [ACTUAL]
 
 | # | What happened | What I do now |
 |---|---|---|
@@ -423,6 +428,7 @@ Every item has an owner and a date.
 | LL-07 | Re-running an earlier generator pulled a later acceptance criterion into documents already approved at an earlier gate | Pin generated documents to the baseline version approved at their gate |
 | LL-08 | Two simulated results were dated after the snapshot time they were reported in | Every status document states its "as at" time, and nothing after it is reported as done |
 | LL-03 | A velocity trigger passed while the scope gap stayed open | Set triggers on the **outcome** (does the remaining scope fit?), not on an input |
+| Deep audit | Every ID existed, but some pointed to the wrong thing, and two KPI targets contradicted the design | Check what a link **means**, and test each KPI against a worked example before baselining it |
 | LL-16 | All gates were approved by one person on one date | In a real project: named approvers, review evidence and real dates. In interviews, I say plainly that the approvals were simulated |
 
 ### Lessons from the simulated project [SIMULATED events, real reasoning]

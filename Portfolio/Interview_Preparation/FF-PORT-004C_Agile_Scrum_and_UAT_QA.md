@@ -192,7 +192,7 @@
 **C27. How do you keep traceability in Agile without heavy documents?**
 - **Answer:** Use IDs: story → FR → BR, and AC → test case. Keep a living RTM, updated as part of the DoD.
 - **Example:** DoD item D7: "RTM updated (sprint, status)".
-- **FoodFlow:** RTM v2.0 (FF-RTM-001).
+- **FoodFlow:** RTM v3.0 (FF-RTM-001).
 - **Avoid:** Building the RTM at the end for audit.
 
 **C28. What are Agile estimation techniques you know?**

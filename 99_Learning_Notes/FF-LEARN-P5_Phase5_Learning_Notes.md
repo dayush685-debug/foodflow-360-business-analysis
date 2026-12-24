@@ -1,6 +1,6 @@
 # Phase 5 Learning Notes – Business Process Modelling and User Flows
 
-| Document ID | FF-LEARN-P5 | Version | 1.0 | Owner | Mentor (for Ayush Dubey) |
+| Document ID | FF-LEARN-P5 | Version | 1.0 | Owner | Ayush Dubey (study notes, AI-assisted) |
 |---|---|---|---|---|---|
 
 ## 1. Why Phase 5 Exists

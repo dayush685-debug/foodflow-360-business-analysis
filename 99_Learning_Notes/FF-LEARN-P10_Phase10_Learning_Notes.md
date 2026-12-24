@@ -1,6 +1,6 @@
 # Phase 10 Learning Notes – User Acceptance Testing
 
-| Document ID | FF-LEARN-P10 | Version | 1.0 | Owner | Mentor (for Ayush Dubey) |
+| Document ID | FF-LEARN-P10 | Version | 1.0 | Owner | Ayush Dubey (study notes, AI-assisted) |
 |---|---|---|---|---|---|
 
 > The UAT strategy and plan are real BA work. The session, participants, feedback and results are **[SIMULATED]**. In an interview, say: *"I designed and documented a simulated UAT to practise facilitation, triage and sign-off."*
@@ -81,7 +81,7 @@ Without these, "conditional" just means "approved, and we'll forget the conditio
 8. Faking signatures, or presenting simulated acceptance as real.
 
 ## 9. Interview Questions and Model Answers
-1. **How is UAT different from system testing?** System test verifies against the specification; UAT validates that real users can do their real work. In my case study UAT used real devices, real timers and the BRD business criteria, and found issues QA couldn't, like a sleeping restaurant tablet.
+1. **How is UAT different from system testing?** System test verifies against the specification; UAT validates that real users can do their real work. In my case study I designed UAT around users' own devices, production timers and the BRD business criteria. The sessions were simulated.
 2. **Who should sign off UAT?** The business owner and the sponsor, not QA or the BA. The BA prepares the evidence and the recommendation.
 3. **A user says a feature is missing. What do you do?** Log it and check the baseline. If it's agreed and missing, it's a defect. If it's silent, it's a gap. If it's new, it's a change request. If it's planned or out of scope, reply with the reason. Never promise in the room.
 4. **How do you tell critical from cosmetic?** By business impact and workaround: money, legal, safety, data and the core flow are critical. Appearance-only issues are cosmetic. The invoice date was critical; a typo was cosmetic.

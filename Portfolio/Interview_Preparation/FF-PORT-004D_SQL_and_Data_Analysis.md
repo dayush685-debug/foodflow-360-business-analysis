@@ -41,7 +41,7 @@ FROM orders;
 ```
 - *Result on the practice data (generated):* 1 row: (completion_pct=75)
 - **Example:** In SQL Server, `SUM(...) / COUNT(*)` on integers returns 0. That is why the query uses `100.0`.
-- **FoodFlow:** KPI-07 (≥ 92 %), FF-OBJ-001.
+- **FoodFlow:** KPI-07 (≥ 94 %), FF-OBJ-001.
 - **Avoid:** Defining the denominator differently from the requirement. Payment-failed orders count as "placed" only if the KPI definition says so.
 
 **D4. Show the cancellation rate by cause (KPI-08).**

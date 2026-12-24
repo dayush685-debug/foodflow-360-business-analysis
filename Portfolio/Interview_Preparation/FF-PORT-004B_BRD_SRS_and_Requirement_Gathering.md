@@ -70,7 +70,7 @@
   - Specify interfaces and data.
   - Keep the trace from every functional requirement back to its business requirement.
 - **Example:** BR-18 → FR-DSP-01 (dispatch timing) plus NFR-PERF-04 (offer delivered ≤ 3 s).
-- **FoodFlow:** RTM v2.0.
+- **FoodFlow:** RTM v3.0.
 - **Avoid:** Writing the SRS from scratch and losing the "why".
 
 **B10. Why separate the FRD, NFRD and rules catalogue instead of one SRS?**

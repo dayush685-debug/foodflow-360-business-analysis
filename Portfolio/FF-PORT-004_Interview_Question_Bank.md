@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PORT-004 |
-| Version | 2.0 |
+| Version | 2.1 – deep-audit corrections, 24-Dec-2026: honesty line, RTM answer (QI-01, 26). Before that: v2.0 |
 | Author | Ayush Dubey |
 | Written | 15-Dec-2026 (v1.0); 15-Dec-2026 (v2.0) |
 | Status | Final – self-prepared; not reviewed by a practising BA yet (see FF-MENTOR-REVIEW-001) |
@@ -11,9 +11,10 @@
 | Version | Change |
 |---|---|
 | 1.0 | 30 questions answered with FoodFlow evidence |
+| 2.1 | Honesty line and RTM answer corrected after FF-DEEP-AUDIT-001 |
 | 2.0 | Became the master index for the full package: 270 questions in Parts A–J, 8 practical exercises with model answers, and a study plan. The original 30 are kept below as the "core 30" quick-fire set. Objectives count corrected (7 → 8, BO-07 is split into 07a and 07b). |
 
-> **Standing line for any "was this real?" question:** "The company and stakeholders were fictional and the outcomes were simulated. The analysis and every document are my real work, and the repository labels which is which."
+> **Standing line for any "was this real?" question:** "The company and stakeholders were fictional and the outcomes were simulated. The documents are real, I produced them with AI assistance, and the repository labels which is which."
 
 ## 1. Package Contents
 
@@ -82,7 +83,7 @@ I use MoSCoW, backed by evidence of value and a capacity check. "Must" means the
 
 **6. What is an RTM and how do you keep it current?**
 It links each objective → business requirement → functional requirement → story → design → sprint → test → UAT, so you can answer "why does this exist?" and "is it tested?".
-*In FoodFlow:* I generated the RTM with a Python script from the source documents, so a change to a story flowed through to every count. Must-requirement coverage was 52/52 stories and 123/123 acceptance criteria.
+*In FoodFlow:* a script builds the RTM from the source documents, so a change to a story reaches every count. System tests cover 52/52 Must stories and 123 of 124 Must criteria. *Honest addition:* an audit later found links that existed but pointed to the wrong requirement. A matrix proves a link is there, not that it is right.
 
 **7. Which elicitation techniques would you use, and when?**
 - **Interviews:** to understand depth and motivations.
