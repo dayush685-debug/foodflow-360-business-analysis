@@ -1,9 +1,11 @@
 # Boundary Value Test Cases
 
+> **Filtered view.** These cases are copied from [FF-TC-001](FF-TC-001_Detailed_Test_Cases.md), the complete suite. Read that file first.
+
 | Document Control | |
 |---|---|
 | Document ID | FF-TC-004 |
-| Version | 1.0 – Approved at Gate 8 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: filtered-view note (QI-33). Before that: v1.0 Approved at Gate 8 |
 | Owner | Rahul Verma, QA Lead (fictional) with Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Vikram Singh (Ops), Priya Nair (Finance) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |

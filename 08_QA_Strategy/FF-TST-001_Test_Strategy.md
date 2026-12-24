@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-TST-001 |
-| Version | 1.0 – Approved at Gate 8 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: load model, iOS, SRS references (QI-18, 19, 32). Before that: v1.0 Approved at Gate 8 |
 | Owner | Rahul Verma, QA Lead (fictional) – co-authored with Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Arjun Rao (Sponsor/PO), Priya Nair (Finance), Vikram Singh (Ops) – fictional |
 | Created / Revised | 15-Dec-2026 (project calendar: Week 9, 08–12 Feb 2027) |
@@ -22,8 +22,8 @@ The **strategy** answers *how we will test and why*, for the whole release. The 
 | # | Quality objective | Why it matters (business link) | Measured by |
 |---|---|---|---|
 | QO-1 | **No money error reaches a customer, restaurant or rider** | Wrong charges or refunds destroy trust and create GST and consumer-law exposure (BO-07a margin, CR-02 GST, CR-05 consumer protection, CR-07 RBI) | 100 % pass on money tests (bill, COD cap, refunds, payouts, invoices) |
-| QO-2 | **The order state machine never gets stuck or goes backwards** | A stuck order = hungry customer + food waste + support call (BO-04 ≥ 92 % delivered, BO-05 cancellations ≤ 6 %) | All state-transition, timer and race-condition tests pass |
-| QO-3 | **Every order gets a rider or a fair cancellation** | Dispatch failure is the top operational risk (BO-03 assignment ≤ 3 min) | Dispatch suite passes; escalation timers verified at their boundaries |
+| QO-2 | **The order state machine never gets stuck or goes backwards** | A stuck order = hungry customer + food waste + support call (BO-04 ≥ 94 % delivered, BO-05 cancellations ≤ 6 %) | All state-transition, timer and race-condition tests pass |
+| QO-3 | **Every order gets a rider or a fair cancellation** | Dispatch failure is the top operational risk (BO-03: rider accepts ≤ 3 min after the search starts) | Dispatch suite passes; escalation timers verified at their boundaries |
 | QO-4 | **Users always know what is happening** | "Where is my order?" drives support load and ratings (BO-06) | Tracking and notification tests pass; no silent failure |
 | QO-5 | **Personal data and payments are protected** | DPDP Act 2023 and RBI payment rules (CR-01, CR-07; NFR-SEC-01..06) | Security tests pass; no card data stored; no cross-user data access |
 | QO-6 | **The app works on the phones our users actually own** | Riders and many customers use low-end Android (BO-01 conversion; NFR-PERF-01) | Device and network matrix in §9 passes |
@@ -66,7 +66,7 @@ We cannot test everything equally in 2–3 weeks. **Risk = likelihood of a defec
 | **Negative** | Confirm invalid / hostile input is refused safely | TC-PAY-007 forged webhook rejected |
 | **Boundary value analysis** | Every numeric or time threshold | ₹800 / ₹801 COD; 59 / 61 s grace; 179 / 180 s accept |
 | **Equivalence partitioning** | Group inputs that behave the same; test one per group | Payment methods: UPI, card, net banking, COD |
-| **Decision table** | Rules with several conditions | Cancellation: state × timing × cause → refund % and cost bearer (FF-SRS-001 §5.5) |
+| **Decision table** | Rules with several conditions | Cancellation: state × timing × cause → refund % and cost bearer (FF-SRS-001 §5.4 and §6.2) |
 | **State transition** | Order lifecycle | Valid transitions pass; invalid (Deliver before Pickup) refused – TC-DEL-007 |
 | **Race / concurrency** | Two actors, same moment | RCD-03: cancel vs accept, two riders accept, late webhook |
 | **Exploratory (time-boxed)** | Finding what scripts miss | 2 × 90-min charters per app per cycle, notes logged |
@@ -95,7 +95,7 @@ We cannot test everything equally in 2–3 weeks. **Risk = likelihood of a defec
 
 ## 8. Non-Functional Testing
 ### 8.1 Performance (NFR-PERF)
-- Pilot load model **[ASSUMPTION]**: 1,000 orders/day, peak hour = 20 % → 200 orders/hour, 3 × safety factor = **600 orders/hour**, 300 concurrent app users, 60 riders online.
+- Pilot load model **[ASSUMPTION]**: peak 100 orders/hour (A-13); design target 3 × = 300 orders/hour (NFR-CAP-01). The peak run uses **600 orders/hour**, twice the design target, to find the breaking point, 300 concurrent app users, 60 riders online.
 - Targets: Home p90 ≤ 2.0 s; search p90 ≤ 1.5 s; new-order alert ≤ 5 s; rider offer ≤ 3 s p95; webhook to confirmation ≤ 5 s.
 - Tool **[RECOMMENDATION]**: k6 or JMeter (free). One 30-min peak run + one 2-h soak in W10.
 
@@ -113,7 +113,7 @@ Five design checks were "Not yet" at Gate 6 (FF-UX-006). They are tested here:
 | D6 – 320 dp width | DEV-01: smallest device in matrix | No horizontal scroll; Pay and Deliver buttons visible |
 | E5 – OTP on lock screen | TC-PLT-010 | OTP never in notification text |
 
-**Device matrix [ASSUMPTION]:** Android 10, 12, 14 (low-end 3 GB RAM, mid, high); iOS 16 and 17 (customer app only); tablet Android 12 (restaurant); Chrome + Edge (admin). Network: 4G, throttled 3G, offline → online for rider app.
+**Device matrix [ASSUMPTION]:** Android 10, 12, 14 (low-end 3 GB RAM, mid, high); tablet Android 12 (restaurant); Chrome + Edge (admin). Network: 4G, throttled 3G, offline → online for rider app.
 
 ## 9. Test Automation Approach [RECOMMENDATION]
 With 1 QA lead and ~3 weeks, **automate where repeat value is highest**:

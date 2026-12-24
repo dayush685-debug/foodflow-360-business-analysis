@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-USR-001 |
-| Version | 1.0 – Approved at Gate 10 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: UAT-18 wording (QI-40). Before that: v1.0 – Approved at Gate 10 |
 | Facilitator / minute-taker | Ayush Dubey (BA); observer notes by Sana Sheikh (UX) |
 | Written | 15-Dec-2026 (project calendar: 22–24 Feb 2027) |
 | Status | **Approved – Gate 10** – learner, on the Sponsor's behalf (simulated), 15-Dec-2026 |
@@ -31,7 +31,7 @@
 - **C1 noticed the Home screen** on her budget phone: "a second longer the first time" (UFB-02). Nobody else mentioned speed. This is evidence for the open OI-02 decision.
 - **Cancellation after grace surprised C1:** she cancelled at about 70 s and saw ₹0. The app showed ₹0 *before* she confirmed, as specified, but she did not know that free cancellation had ended (UFB-03 → CHG-10, a countdown).
 - **C3 (retired, COD, large font)** completed a COD order without help. He tapped Submit twice on the rating screen and saw an error, although the rating was saved (UFB-07 → UDEF-08).
-- **C2's delay notification** arrived when RA extended prep by 15 min: "This is exactly what I wanted." She also asked for scheduled orders (UFB-04). That request was already decided (CHG-04, Phase 2) and was recorded as one more data point for its trigger.
+- **C2's delay notification** arrived when RA used the full 10 min extension and still finished 3 min late: "This is exactly what I wanted." She also asked for scheduled orders (UFB-04). That request was already decided (CHG-04, Phase 2) and was recorded as one more data point for its trigger.
 
 ### Restaurants
 - **RA – the most important finding of the day.** RA's counter tablet went to sleep after 2 minutes, as it does during normal service. The browser stopped the alert, no sound played, and the order auto-cancelled at 3 minutes. Rajesh: "My tablet went to sleep and I never heard the order" (UFB-09 → **UDEF-01, Critical**). In system test the dashboard was always in the foreground on a laptop.

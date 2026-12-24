@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-TPL-001 |
-| Version | 1.0 – Approved at Gate 8 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: iOS, SRS reference (QI-19, 32). Before that: v1.0 Approved at Gate 8 |
 | Owner | Rahul Verma, QA Lead (fictional) – with Ayush Dubey, BA |
 | Approver | Arjun Rao (Sponsor/PO), Neha Kapoor (CTO) – fictional |
 | Created / Revised | 15-Dec-2026 (project calendar: Week 9, 08–12 Feb 2027) |
@@ -15,11 +15,11 @@
 ## 1. Test Items
 | Item | Version under test | Source |
 |---|---|---|
-| Customer app (Android, iOS) | Release candidate RC1 (S0–S2), RC2 (+S3) | Sprint backlogs FF-SB-001 |
+| Customer app (Android) | Release candidate RC1 (S0–S2), RC2 (+S3) | Sprint backlogs FF-SB-001 |
 | Restaurant dashboard (web/tablet) | RC1, RC2 | |
 | Rider app (Android) | RC1, RC2 | |
 | Admin panel (web) | RC1, RC2 | |
-| Integrations | Gateway sandbox, SMS test sink → DLT, FCM/APNs, maps | FF-SRS-001 §7 |
+| Integrations | Gateway sandbox, SMS test sink → DLT, FCM, maps | FF-SRS-001 §3.3 |
 
 ## 2. Features to be Tested
 All 52 Must stories (178 points after D-15), through **39 scenarios / 192 test cases** (FF-TSC-001, FF-TC-001):

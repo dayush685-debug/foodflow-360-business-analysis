@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-TER-001 |
-| Version | 1.0 – Approved at Gate 9 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: device matrix (QI-19). Before that: v1.0 Approved at Gate 9 |
 | Owner | Rahul Verma, QA Lead (fictional) with Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Priya Nair (Finance), Vikram Singh (Ops) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -63,7 +63,7 @@ Not all exit criteria are met (§5). That is stated openly rather than rounded u
 
 **Exploratory testing:** 6 of 8 planned charters were run (2 dropped for capacity): EXP-CUS-1 (checkout under poor network), EXP-CUS-2 (cancel and refund), EXP-RES-1 (peak-hour dashboard), EXP-RID-1 (pickup at indoor locations → **DEF-011**), EXP-RID-2 (COD cash), EXP-ADM-1 (config changes during live orders).
 
-**Accessibility and device checks:** ACC-01 contrast (pass), ACC-02 font scaling (DEF-021, fixed), DEV-01 320 dp (DEF-021, fixed). The device matrix ran on 5 devices (3 Android, 1 iOS, 1 tablet) and 2 browsers.
+**Accessibility and device checks:** ACC-01 contrast (pass), ACC-02 font scaling (DEF-021, fixed), DEV-01 320 dp (DEF-021, fixed). The device matrix ran on 4 devices (3 Android phones, 1 tablet) and 2 browsers.
 
 **Performance:** peak run at 600 orders/hour for 30 minutes, plus a 2-hour soak, both on 18-Feb. Results:
 - rider offer p95 3.8 s → **2.6 s** after the DEF-017 fix;

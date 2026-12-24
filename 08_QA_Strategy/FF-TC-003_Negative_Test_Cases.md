@@ -1,9 +1,11 @@
 # Negative Test Cases
 
+> **Filtered view.** These cases are copied from [FF-TC-001](FF-TC-001_Detailed_Test_Cases.md), the complete suite. Read that file first.
+
 | Document Control | |
 |---|---|
 | Document ID | FF-TC-003 |
-| Version | 1.0 – Approved at Gate 8 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: price example; filtered-view note (QI-14, 33). Before that: v1.0 Approved at Gate 8 |
 | Owner | Rahul Verma, QA Lead (fictional) with Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Vikram Singh (Ops), Priya Nair (Finance) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -48,7 +50,7 @@
 ### TS-08 – Bill calculation (Order placement)
 | Test Case ID | Requirement ID | Test Scenario | Preconditions | Test Steps | Expected Result | Actual Result | Status | Priority | Type |
 |---|---|---|---|---|---|---|---|---|---|
-| TC-CART-008 | US-010, AC-010-04, BRU-45 | TS-08 Bill calculation – Price change before Pay | Customer on checkout showing ₹387 | 1) Restaurant raises naan price to ₹45 2) customer taps Pay | Updated bill shown and must be confirmed; amount charged = amount last shown |  | Not Run | P1 | Negative |
+| TC-CART-008 | US-010, AC-010-04, BRU-45 | TS-08 Bill calculation – Price change before Pay | Customer on checkout showing ₹387 | 1) Restaurant raises naan price to ₹50 2) customer taps Pay | Updated bill shown and must be confirmed; amount charged = amount last shown |  | Not Run | P1 | Negative |
 
 ### TS-10 – Online payment – failures, webhooks, reversal (Payments)
 | Test Case ID | Requirement ID | Test Scenario | Preconditions | Test Steps | Expected Result | Actual Result | Status | Priority | Type |

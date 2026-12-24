@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-UATC-001 |
-| Version | 1.0 – Approved at Gate 10 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: UAT-02 without packaging, UAT-18 and UAT-33 match the rules (QI-14, 40). Before that: v1.0 Approved at Gate 10 |
 | Owner | Ayush Dubey, Business Analyst with Rahul Verma, QA Lead |
 | Reviewers | Vikram Singh (Ops – UAT business owner), Priya Nair (Finance), Meera Joshi (Support), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -32,7 +32,7 @@ First run: 39 passed, 5 failed, 2 blocked. All 5 failures were fixed and passed 
 | ID | Scenario | Title | Participants | Expected result (business) | Refs | Priority | Day | First run | Final | Feedback / defects |
 |---|---|---|---|---|---|---|---|---|---|---|
 | UAT-01 | 01 | Find an open restaurant for my address and search for a dish | C1, C2 | Only open restaurants that deliver to the address are listed with ETA, rating and cuisine; 'paneer' found in ≤ 3 taps | BR-01, BR-02; US-005, US-006, US-007 | High | Mon 22-Feb | Passed (RC2.1) | **Passed with comments** (RC2.1) | UFB-02, UFB-04 |
-| UAT-02 | 01 | See every charge before paying and pay by UPI | C1 | Bill itemises food, packaging, delivery, platform fee, GST and rounding; ₹387 shown = ₹387 charged | BR-03, BR-04; US-009, US-010, US-012; BRU-45 | Critical | Mon 22-Feb | Passed (RC2.1) | **Passed** (RC2.1) | UFB-01, UFB-05 |
+| UAT-02 | 01 | See every charge before paying and pay by UPI | C1 | Bill itemises food, delivery, platform fee, GST and rounding; ₹387 shown = ₹387 charged | BR-03, BR-04; US-009, US-010, US-012; BRU-45 | Critical | Mon 22-Feb | Passed (RC2.1) | **Passed** (RC2.1) | UFB-01, UFB-05 |
 | UAT-03 | 01 | Pay by card and by net banking | C4 | Both orders confirmed; restaurant receives them; no card data stored by FoodFlow | BR-04; US-012 | Critical | Mon 22-Feb | Passed (RC2.1) | **Passed** (RC2.1) | – |
 | UAT-04 | 01 | Follow my order from confirmation to delivery | C4, D1 | Every status change shows within 10 s with a notification; rider location only after pickup; OTP shown after pickup | BR-05; US-015, US-016, US-018 | High | Mon 22-Feb | Passed (RC2.1) | **Passed** (RC2.1) | UFB-06 |
 | UAT-05 | 02 | Hear every new order and accept it with a prep time | RA | Alert repeats every 10 s with a full-width banner until acknowledged; acceptance sets food-ready time | BR-12; US-029, US-030; AC-029-01 | Critical | Mon 22-Feb | Failed (RC2.1) | **Passed** (RC2.2) | UFB-09, UDEF-01 |
@@ -167,7 +167,7 @@ Notes: –
 
 **UAT-18 – Told early when the order will be late**  
 Data: Accepted order, ETA 19:55  
-Steps: 1 RA extends prep by 15 min · 2 C2 watches the app  
+Steps: 1 RA extends prep by 10 min, the maximum · 2 RA marks the food ready 3 min later than that · 3 C2 watches the app  
 Notes: C2: "This is exactly what I wanted." (Exactly-10-min boundary is DEF-009, deferred)
 
 **UAT-19 – Cancel before the restaurant accepts**  
@@ -242,7 +242,7 @@ Notes: Seen by C3 in 4 s
 
 **UAT-33 – Change a price and an add-on; pause the store with auto-resume**  
 Data: RB menu  
-Steps: 1 Change Chicken Biryani price · 2 Add 'Extra raita' · 3 Pause for 30 min  
+Steps: 1 Change Chicken Biryani price · 2 Send 'Extra raita' to Ops, who load it by CSV (D-15) · 3 Pause for 30 min  
 Notes: –
 
 **UAT-34 – Counter staff have limited access**  

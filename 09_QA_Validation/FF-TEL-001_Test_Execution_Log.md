@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-TEL-001 |
-| Version | 1.0 – Approved at Gate 9 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: refund note without packaging (QI-14). Before that: v1.0 Approved at Gate 9 |
 | Owner | Rahul Verma, QA Lead (fictional) with Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Priya Nair (Finance), Vikram Singh (Ops) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -51,7 +51,7 @@ One row per execution: first runs in cycle 1 (C1, builds RC1/RC1.1) and cycle 2 
 | TC-PAY-015 | C1 | 15-Feb | RC1 | Ayush (BA) | Real | ₹800.50 rounded to ₹800 → COD offered. Duplicate of DEF-001. | Failed | DEF-016 | EV-C1-PAY-015 |
 | TC-PAY-016 | C1 | 15-Feb | RC1 | Ayush (BA) | Fast | As expected | Passed |  | EV-C1-PAY-016 |
 | TC-PAY-017 | C1 | 15-Feb | RC1 | Ayush (BA) | Fast | As expected | Passed |  | EV-C1-PAY-017 |
-| TC-REF-005 | C1 | 15-Feb | RC1 | Ayush (BA) | Fast | Quote ₹47.25 (₹40 + ₹5 packaging + GST) | Passed |  | EV-C1-REF-005 |
+| TC-REF-005 | C1 | 15-Feb | RC1 | Ayush (BA) | Fast | Quote ₹47.25 (₹45 + GST) | Passed |  | EV-C1-REF-005 |
 | TC-REF-006 | C1 | 15-Feb | RC1 | Ayush (BA) | Fast | ₹387.00 refunded | Passed |  | EV-C1-REF-006 |
 | TC-REF-007 | C1 | 15-Feb | RC1 | Ayush (BA) | Real | ₹300.00 queued for Ops; ₹250 issued; ₹300.01 queued (correct). | Failed | DEF-010 | EV-C1-REF-007 |
 | TC-REF-008 | C1 | 15-Feb | RC1 | Ayush (BA) | Fast | As expected | Passed |  | EV-C1-REF-008 |

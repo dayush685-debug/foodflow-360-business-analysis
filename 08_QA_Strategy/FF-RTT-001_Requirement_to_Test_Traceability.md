@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-RTT-001 |
-| Version | 1.0 – Approved at Gate 8 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: coverage claim, NFR map, addendum tests (QI-12, 26). Before that: v1.0 Approved at Gate 8 |
 | Owner | Rahul Verma, QA Lead (fictional) with Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Vikram Singh (Ops), Priya Nair (Finance) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -13,12 +13,13 @@
 
 > **Not executed.** These are designed test cases. **No test has been run.** "Actual Result" is empty and "Status" is "Not Run" for every case. Execution (simulated) is Phase 9.
 
-Extends the RTM (FF-RTM-001 v2.0) to the test level. It proves **every requirement has a test** (forward) and **every test traces to a requirement** (backward: each test case's Requirement ID field). Coverage is computed by the generator, not counted by hand.
+Extends the RTM (FF-RTM-001 v2.0) to the test level. It shows that **every Must story and every Must acceptance criterion in the Gate 8 baseline has a test** (forward) and that **every test traces to a requirement** (backward: each test case's Requirement ID field). Coverage is computed by the generator, not counted by hand.
 
 ## 1. Coverage Summary
 | Requirement set | Total | Covered | Coverage |
 |---|---|---|---|
-| Must numbered acceptance criteria | 123 | 123 | 100% |
+| Must numbered acceptance criteria (Gate 8 baseline) | 123 | 123 | 100% |
+| Must criterion added later at UAT (AC-039-05) | 1 | 0 | UAT-12, plus addendum test TC-ADD-01 (§2.2) |
 | Must stories (incl. checklist-only stories) | 52 | 52 | 100% |
 | Business rules (excluding 3 contractual/notice/R1.1) | 45 | 45 | 100% |
 | Performance / security / reliability NFRs | 15 | 15 | 100% |
@@ -45,7 +46,48 @@ Problems detected by the generator: **none**
 | NFR-SEC-05 | TC-PLT-013 |
 | NFR-SEC-06 | TC-AUTH-005 |
 
-Other NFR categories (usability, accessibility, compatibility) are tested through the checklists in FF-TST-001 §8.3.
+### 2.1 The other 23 NFRs (added 24-Dec-2026)
+Version 1.0 said the remaining categories were tested through checklists. Only some are. This table shows what each one relies on. **Design evidence** means a planned check or a related test exists; nothing was run.
+
+| NFR | Priority | Design evidence in this project | Position |
+|---|---|---|---|
+| NFR-CAP-01 Load 300 orders/h | Must | Peak run at 600 orders/h (FF-TST-001 §8.1) | Covered |
+| NFR-SCAL-01 New zone by configuration | Must | TC-ADM-013 | Covered |
+| NFR-REC-01 Backup and restore | Must | Restore drill, FF-DRC-001 C2 | Covered |
+| NFR-PRIV-01 Consent and deletion | Must | TC-AUTH-002, TC-AUTH-009, UAT-31 | Covered; legal checklist simulated |
+| NFR-PRIV-02 Phone never shown | Must | TC-ORD-025 (dashboard); FF-HIH-001 H-19 (logs) | Partly: no rider-app check |
+| NFR-PRIV-03 Retention | Must | Retention job, FF-HIH-001 H-14 | Covered by checklist |
+| NFR-AUD-01 Immutable audit log | Must | TC-ADM-015 | Covered; 1-year retention not checked |
+| NFR-OBS-01 Alerts | Must | FF-DRC-001 C4, FF-HIH-001 H-17 | Partly: no alert-firing test |
+| NFR-MNT-01 Repository, CI, API docs | Must | FF-SCH-001 | Covered by checklist |
+| NFR-COMP-01 Low-end Android | Must | Device matrix, FF-TST-001 §8.3 | Covered; APK size not checked |
+| NFR-COMP-02 Browsers | Must | Device matrix, FF-TST-001 §8.3 | Covered |
+| NFR-COMP-03 Play target API level | Must | Play release checks, FF-DRC-001 F2–F5 | Partly: pre-launch report not cited |
+| NFR-AVL-01 Availability | Must | Post-launch measure, FF-KPI-001 §3 | Cannot be proven before launch |
+| NFR-PRIV-04 Rider location only while online | Must | Play background-location declaration, FF-DRC-001 F3 | Gap at Gate 8; closed by TC-ADD-03 (designed) |
+| NFR-USA-01 Checkout ≤ 4 taps | Must | – | Gap at Gate 8; closed by TC-ADD-04 (designed) |
+| NFR-USA-02 Rider app one-handed, outdoors | Must | – | Gap at Gate 8; closed by TC-ADD-05 (designed) |
+| NFR-LOC-01 INR, IST, address format | Must | UAT-45 checks the invoice date only | Gap at Gate 8; closed by TC-ADD-06 (designed) |
+| NFR-AVL-02 Maintenance window | Should | Used in hypercare, TKT-016 | Process check |
+| NFR-USA-03 Staff trained in ≤ 10 min | Should | – | **Gap** |
+| NFR-ACC-01 Contrast and scaling | Should | ACC-01, ACC-02, FF-TST-001 §8.3 | Covered |
+| NFR-EFF-01 Battery use | Should | – | **Gap** |
+| NFR-LOC-02 Hindi | Should | Deferred with US-043 | R1.1 |
+| NFR-COST-01 Billing alerts | Should | FF-IVC-001 IV-02d, FF-DRC-001 C6 | Covered by checklist |
+
+**Result:** six NFRs had no planned verification, four of them Must. The addendum below adds designed tests for the four Must gaps. NFR-USA-03 and NFR-EFF-01 (both Should) stay open.
+
+### 2.2 Addendum tests (designed 24-Dec-2026)
+**Designed, never executed**, and not counted in the 192 cases baselined at Gate 8.
+
+| ID | Requirement | Steps | Expected result | Priority |
+|---|---|---|---|---|
+| TC-ADD-01 | AC-039-05, US-039 | Customer saves a landmark; rider accepts the order and opens the drop card | Full address and landmark shown; customer phone number not shown | P1 |
+| TC-ADD-02 | BR-18, US-045 | 10 orders with prep 10–25 min and riders 3–8 min away; compare arrival with food-ready time | At least 8 of 10 riders arrive between 5 min before and 3 min after food-ready time [ASSUMPTION] | P1 |
+| TC-ADD-03 | NFR-PRIV-04 | Rider goes offline; watch location calls for 10 min. Repeat with the customer app in the background | No location sent in either case | P1 |
+| TC-ADD-04 | NFR-USA-01 | Returning customer with a filled cart goes to the payment screen; count taps | 4 taps or fewer | P2 |
+| TC-ADD-05 | NFR-USA-02 | 5 riders complete accept → pickup → deliver one-handed, outdoors | All finish without help; every target ≥ 48 dp | P2 |
+| TC-ADD-06 | NFR-LOC-01 | Review amounts, times and addresses on every R1.0 screen | ₹ format, IST and Indian address format everywhere | P3 |
 
 ## 2a. Business Rules → Tests
 | Rule | Test cases / reason excluded |

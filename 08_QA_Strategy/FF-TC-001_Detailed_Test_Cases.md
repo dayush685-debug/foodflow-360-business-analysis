@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-TC-001 |
-| Version | 1.0 – Approved at Gate 8 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: bill example without packaging line (QI-14). Before that: v1.0 Approved at Gate 8 |
 | Owner | Rahul Verma, QA Lead (fictional) with Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Vikram Singh (Ops), Priya Nair (Finance) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -78,11 +78,11 @@ The complete R1.0 test suite, grouped by test scenario. Each case traces to stor
 ### TS-08 – Bill calculation (Order placement)
 | Test Case ID | Requirement ID | Test Scenario | Preconditions | Test Steps | Expected Result | Actual Result | Status | Priority | Type |
 |---|---|---|---|---|---|---|---|---|---|
-| TC-CART-004 | US-010, AC-010-01, BRU-04, BRU-05, BRU-45 | TS-08 Bill calculation – Bill example A rounds up (RCD-02) | Cart: Paneer Butter Masala ₹240 + 2 × Butter Naan ₹40; packaging 10/5; 1.8 km; illustrative tax table | 1) Open checkout | Lines: item 320.00, packaging 20.00, delivery 20.00, platform 5.00, GST 17.00, GST 4.50, rounding +0.50; payable ₹387 |  | Not Run | P1 | Positive |
-| TC-CART-005 | US-010, AC-010-01, BRU-45 | TS-08 Bill calculation – Bill example B rounds down (RCD-02) | Item total ₹199; no packaging; 3.2 km | 1) Open checkout | GST 9.95 and 6.30; rounding −0.25; payable ₹250 |  | Not Run | P1 | Positive |
+| TC-CART-004 | US-010, AC-010-01, BRU-04, BRU-05, BRU-45 | TS-08 Bill calculation – Bill example A rounds up (RCD-02) | Cart: Paneer Butter Masala ₹250 + 2 × Butter Naan ₹45; 1.8 km; illustrative tax table | 1) Open checkout | Lines: item 340.00, delivery 20.00, platform 5.00, GST 17.00, GST 4.50, rounding +0.50; payable ₹387 |  | Not Run | P1 | Positive |
+| TC-CART-005 | US-010, AC-010-01, BRU-45 | TS-08 Bill calculation – Bill example B rounds down (RCD-02) | Item total ₹199; 3.2 km | 1) Open checkout | GST 9.95 and 6.30; rounding −0.25; payable ₹250 |  | Not Run | P1 | Positive |
 | TC-CART-006 | US-010, AC-010-02, BRU-04 | TS-08 Bill calculation – Delivery fee slab boundary | Addresses at 2.8 km, 3.0 km and 3.2 km road distance | 1) Open checkout for each | 2.8 → ₹20; 3.0 → ₹20; 3.2 → ₹30 |  | Not Run | P1 | Boundary |
 | TC-CART-007 | US-010, AC-010-03, BRU-02 | TS-08 Bill calculation – Minimum order value | Item totals ₹98 and ₹99 | 1) Open checkout for each | ₹98 → Pay disabled, 'Add ₹1 more'; ₹99 → Pay enabled |  | Not Run | P1 | Boundary |
-| TC-CART-008 | US-010, AC-010-04, BRU-45 | TS-08 Bill calculation – Price change before Pay | Customer on checkout showing ₹387 | 1) Restaurant raises naan price to ₹45 2) customer taps Pay | Updated bill shown and must be confirmed; amount charged = amount last shown |  | Not Run | P1 | Negative |
+| TC-CART-008 | US-010, AC-010-04, BRU-45 | TS-08 Bill calculation – Price change before Pay | Customer on checkout showing ₹387 | 1) Restaurant raises naan price to ₹50 2) customer taps Pay | Updated bill shown and must be confirmed; amount charged = amount last shown |  | Not Run | P1 | Negative |
 
 ### TS-09 – Online payment – success paths (Payments)
 | Test Case ID | Requirement ID | Test Scenario | Preconditions | Test Steps | Expected Result | Actual Result | Status | Priority | Type |
@@ -270,7 +270,7 @@ The complete R1.0 test suite, grouped by test scenario. Each case traces to stor
 ### TS-28 – Refund approval, execution and failure handling (Refunds)
 | Test Case ID | Requirement ID | Test Scenario | Preconditions | Test Steps | Expected Result | Actual Result | Status | Priority | Type |
 |---|---|---|---|---|---|---|---|---|---|
-| TC-REF-005 | US-054, SRS §5.4, RCD-02 | TS-28 Refund approval, execution and failure handling – Item-level refund amount | Issue for 1 Butter Naan (₹40, packaging ₹5) | 1) Support opens refund | Quote ₹47.25; fees and rounding not included |  | Not Run | P1 | Positive |
+| TC-REF-005 | US-054, SRS §5.4, RCD-02 | TS-28 Refund approval, execution and failure handling – Item-level refund amount | Issue for 1 Butter Naan (₹45) | 1) Support opens refund | Quote ₹47.25; fees and rounding not included |  | Not Run | P1 | Positive |
 | TC-REF-006 | US-054, SRS §5.4 | TS-28 Refund approval, execution and failure handling – Whole-order refund includes everything paid | Paid ₹387 | 1) Approve full refund | ₹387.00 refunded |  | Not Run | P1 | Positive |
 | TC-REF-007 | US-054, AC-054-01, AC-054-02, BRU-28 | TS-28 Refund approval, execution and failure handling – Support limit ₹300 | Refunds of ₹250, ₹300.00 and ₹300.01 | 1) Support approves each | ₹250 and ₹300.00 issued; ₹300.01 waits for Ops/Finance |  | Not Run | P1 | Boundary |
 | TC-REF-008 | US-054, AC-054-03, BRU-29 | TS-28 Refund approval, execution and failure handling – COD order refund | COD order with valid issue | 1) Support approves | UPI/bank details required; refund queued for Finance |  | Not Run | P1 | Positive |
