@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PM-004 |
-| Version | 1.0 – Approved at Gate 5 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: AD-04 geofence (QI-21). Before that: v1.0 Approved at Gate 5 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -92,11 +92,11 @@ flowchart TB
 ```mermaid
 flowchart TB
     S((Start - rider assigned)) --> A["Navigate to restaurant"]
-    A --> B["Tap Arrived"]
-    B --> C{"Within 200 m geofence?"}
-    C -->|No| C1["Refuse pickup, show message"] --> B
-    C -->|Yes| D["Collect food, tap Picked up"]
-    D --> FORK1["FORK"]
+    A --> B["Tap Arrived - starts the wait clock"]
+    B --> D["Collect food, tap Picked up"]
+    D --> C{"Within 200 m geofence, allowing for GPS accuracy?"}
+    C -->|No| C1["Refuse pickup, show message"] --> D
+    C -->|Yes| FORK1["FORK"]
     FORK1 --> E["Customer sees live location and OTP"]
     FORK1 --> F["Rider navigates to customer"]
     E --> JOIN1["JOIN"]

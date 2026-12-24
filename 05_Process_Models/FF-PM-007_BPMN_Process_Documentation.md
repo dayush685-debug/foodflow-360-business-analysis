@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PM-007 |
-| Version | 1.0 – Approved at Gate 5 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: seven wrong IDs, refund timing (QI-13, 24). Before that: v1.0 Approved at Gate 5 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Vikram Singh (Ops), Priya Nair (Finance), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -64,8 +64,8 @@ flowchart LR
 | 4 | Restaurant | Accept with prep time / reject | XOR gateway; Timer 180 s | BRU-08, 21, 24 | ACCEPTED or EX-02 |
 | 5 | Platform | Compute dispatch time and search | Timer | BRU-12, 15, 16 | Offer |
 | 6 | Rider | Accept offer | XOR; Timer 30 s | BRU-13 | Rider assigned or next rider |
-| 7 | Restaurant | Mark ready | Task | FR-RES-07 | READY |
-| 8 | Rider | Pick up | Task | FR-RID-06 | PICKED_UP |
+| 7 | Restaurant | Mark ready | Task | FR-RES-09 | READY |
+| 8 | Rider | Pick up | Task | FR-RID-07 | PICKED_UP |
 | 9 | Rider | Deliver with OTP (COD: collect) | XOR | BRU-19, 30, 32 | DELIVERED |
 | 10 | Customer | Rate | Task (optional) | BRU-36 | Rating |
 | End | – | Order closed | End event | – | KPI clocks closed |
@@ -74,13 +74,13 @@ flowchart LR
 | Step | Lane | Task / event | Type | Rule | SLA |
 |---|---|---|---|---|---|
 | 1 | Customer | Report issue within 24 h | Start (message) | BRU-28 | – |
-| 2 | Platform | Create ticket, link order | Task | FR-CUS-24 | Instant |
+| 2 | Platform | Create ticket, link order | Task | FR-CUS-21, FR-ADM-14 | Instant |
 | 3 | Support | Review evidence | Task | – | First response ≤ 2 h (operating hours) |
 | 4 | Support | Valid? | XOR | – | – |
 | 5 | Support / Ops / Finance | Approve by limit | XOR | BRU-28 | Decision ≤ 24 h |
-| 6 | Platform | Refund (online) / collect details (COD) | XOR | BRU-29 | Initiate ≤ 1 h after approval |
+| 6 | Platform | Refund (online) / collect details (COD) | XOR | BRU-29 | Initiate ≤ 2 h after the decision (BRD §10.4) |
 | 7 | Platform | Retry failed refund; escalate after 3 failures in 24 h | Timer + XOR | BRU-47 | – |
-| End | – | Resolved / Rejected | End events | – | KPI-10 |
+| End | – | Resolved / Rejected | End events | – | – |
 
 ### 3.3 P3 Onboard-to-Live
 | Step | Lane | Task / event | Type | Rule | SLA |
@@ -89,8 +89,8 @@ flowchart LR
 | 2 | Ops | Collect documents (FSSAI, GST, bank / DL, RC, bank) | Task | BRU-33, 34 | – |
 | 3 | Ops | Verify | XOR | BRU-33, 34 | ≤ 3 working days |
 | 4 | Ops | Menu upload (restaurant) / orientation (rider) | Task | BRU-34 | – |
-| 5 | Ops | Activate | Task | FR-ADM-03 | – |
-| End | – | Live / Rejected with reason | End events | – | KPI-11 |
+| 5 | Ops | Activate | Task | FR-ADM-02 (restaurant), FR-ADM-03 (rider) | – |
+| End | – | Live / Rejected with reason | End events | – | LRC-01, LRC-02 |
 
 ### 3.4 P4 Collect-to-Pay
 | Step | Lane | Task / event | Type | Rule | Frequency |
@@ -100,7 +100,7 @@ flowchart LR
 | 3 | Finance | Reconcile gateway settlements vs orders | Task | – | – |
 | 4 | Finance | Reconcile rider COD deposits vs collected | Task | BRU-32 | Daily |
 | 5 | Finance | Exceptions? | XOR | – | – |
-| 6 | Finance | Approve and export bank file | Task | FR-ADM-09 | – |
+| 6 | Finance | Approve and export bank file | Task | FR-ADM-10 | – |
 | 7 | Bank | Execute transfers | Message | – | Restaurants Wed; riders Mon/Thu |
 | End | – | Payout complete, statement sent | End + Message | – | – |
 
@@ -150,7 +150,7 @@ flowchart LR
 flowchart LR
     subgraph PL["Pool - FoodFlow"]
         subgraph LPL["Lane - Platform"]
-            T{{"Timer - payout cycle close"}} --> A1["Close weekly cycle"]
+            T{{"Timer - payout cycle close"}} --> A1["Close cycle - restaurants weekly, riders Mon and Thu"]
             A1 --> AND1{"AND"}
             AND1 --> A2["Restaurant statements"]
             AND1 --> A3["Rider statements incl. COD held"]
@@ -175,8 +175,8 @@ flowchart LR
 
 | Process | Primary KPI | Control |
 |---|---|---|
-| P1 | KPI-07 on-time delivery, KPI-08 cancellations | State machine (SRS §6), timers |
-| P2 | KPI-10 resolution time | Approval limits (BRU-28), audit log |
-| P3 | KPI-11 time to activate | Go-live checklists (BRU-33, 34) |
+| P1 | KPI-07 order completion, KPI-08 cancellations, KPI-09 delivery time | State machine (SRS §6), timers |
+| P2 | No KPI in FF-OBJ-001; first response ≤ 2 h and decision ≤ 24 h (§3.2) | Approval limits (BRU-28), audit log |
+| P3 | No KPI in FF-OBJ-001; verification ≤ 3 working days (§3.3), LRC-01 / LRC-02 | Go-live checklists (BRU-33, 34) |
 | P4 | Payout accuracy (Finance), COD variance = ₹0 | Maker-checker on payouts, daily COD reconciliation |
 | P5 | Config changes audited 100 % | Role-based access, change log (FF-BRC-001 §3) |

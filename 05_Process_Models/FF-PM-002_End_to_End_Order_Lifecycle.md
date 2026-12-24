@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PM-002 |
-| Version | 1.0 – Approved at Gate 5 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: KPI-05 clock, food-wait row (QI-06, 16). Before that: v1.0 Approved at Gate 5 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Vikram Singh (Ops), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -107,9 +107,10 @@ sequenceDiagram
 | T-A | Checkout → order placed | Checkout start → PLACED | Median ≤ 3 min from menu open (incl. browsing) | KPI-01, 02 | – |
 | T-B | Payment confirmation | Pay tap → webhook | p95 ≤ 30 s | KPI-12 | Poll at 2 min; auto-resolve at 15 min |
 | T-C | Restaurant acceptance | PLACED → ACCEPTED | Median ≤ 2 min; hard stop 3 min | KPI-03, 04 | Ops flag at 2 min; auto-cancel at 3 min |
-| T-D | Rider assignment | ACCEPTED → rider accepted | Median ≤ 3 min after dispatch start | KPI-05 | Ops alert at 5 min |
+| T-D | Rider assignment | Dispatch search start → rider accepted | Median ≤ 3 min | KPI-05 | Ops alert at 5 min |
 | T-E | Rider wait at pickup | Rider arrived → picked up | Median ≤ 8 min | KPI-06 | Measured (D-09) |
 | T-F | Ready without rider | READY → rider assigned | – | – | Ops cancel prompt at 15 min |
+| T-F2 | Food waiting for rider | READY → PICKED_UP | Median ≤ 5 min | KPI-06 guardrail | Reviewed with KPI-06 |
 | T-G | Last mile | Picked up → delivered | Within ETA | KPI-09 | Delay alert at > 10 min slip |
 | T-H | Total delivery time | PLACED → DELIVERED | Mean ≤ 40 min for ≤ 5 km | KPI-07, 09 | Late flag on Ops list |
 

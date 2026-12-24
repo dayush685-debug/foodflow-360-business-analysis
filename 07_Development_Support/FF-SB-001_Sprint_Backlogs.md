@@ -41,7 +41,7 @@ A sprint backlog is the set of stories the team **commits to in one sprint**, pl
 | US-009 | EP-03 | build a cart from one restaurant and be warned before switching restaurants | 3 | Aditi (M) / Karan (BE) | Done (simulated) | – |
 | US-010 | EP-03 | see every charge itemised before I pay | 3 | Aditi (M) / Karan (BE) | Done (simulated) | – |
 | US-024 | EP-08 | log in and give my staff limited access | 3 | Sameer (Web) / Divya (BE) | Done (simulated) | – |
-| US-025 | EP-08 | create and edit my menu categories, items, prices, photos and add-ons | 5 | Sameer (Web) / Divya (BE) | Not done → S2 | Re-estimated 5→8 (photo handling, add-ons; scope creep SC-05 removed) |
+| US-025 | EP-08 | edit my menu items, prices, photos and stock (Ops loads categories and add-ons for me) | 5 | Sameer (Web) / Divya (BE) | Not done → S2 | Re-estimated 5→8 (photo handling, add-ons; scope creep SC-05 removed) |
 | US-026 | EP-08 | mark an item in or out of stock with one tap | 2 | Sameer (Web) / Divya (BE) | Done (simulated) | – |
 | US-028 | EP-08 | open, close or pause the store with an auto-resume time | 2 | Sameer (Web) / Divya (BE) | Done (simulated) | – |
 | US-029 | EP-09 | get a repeating alert for each new order until I acknowledge it, and see orders in queues | 5 | Sameer (Web) / Divya (BE) | Done (simulated) | – |
@@ -54,7 +54,7 @@ A sprint backlog is the set of stories the team **commits to in one sprint**, pl
 
 | Story | Epic | Story (short) | Pts | Owners | Status | Notes |
 |---|---|---|---|---|---|---|
-| US-025 | EP-08 | create and edit my menu categories, items, prices, photos and add-ons | 5 | Sameer (Web) / Divya (BE) | Committed (carried from S1) | Re-estimated 5→8 (photo handling, add-ons; scope creep SC-05 removed); D-15: Ops bulk menu import by CSV; owners edit name, price, stock, photo [US-025 checklist changes] |
+| US-025 | EP-08 | edit my menu items, prices, photos and stock (Ops loads categories and add-ons for me) | 5 | Sameer (Web) / Divya (BE) | Committed (carried from S1) | Re-estimated 5→8 (photo handling, add-ons; scope creep SC-05 removed); D-15: Ops bulk menu import by CSV; owners edit name, price, stock, photo [US-025 checklist changes] |
 | US-013 | EP-04 | choose cash on delivery when I am eligible | 3 | Karan (BE) / Aditi (M) | Committed (carried from S1) | Blocked 4 days on COD-cap clarification DQ-02 |
 | US-045 | EP-11 | dispatch to start based on expected food-ready time | 8 | Farhan (BE-c) / Divya (BE) | Committed – in progress | – |
 | US-046 | EP-11 | orders offered to the nearest eligible rider, then the next one if declined or timed out | 7 | Farhan (BE-c) / Divya (BE) | Committed – in progress | D-15: No longest-idle tie-break in R1.0 (nearest only) |

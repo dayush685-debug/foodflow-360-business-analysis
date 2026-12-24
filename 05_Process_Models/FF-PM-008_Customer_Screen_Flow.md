@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PM-008 |
-| Version | 1.0 – Approved at Gate 5 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: OTP lockout (QI-39). Before that: v1.0 – Approved at Gate 5 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Sana Sheikh (UX), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -49,7 +49,7 @@ flowchart TB
 | ID | Screen | Purpose | Entry | Key elements | Exits | Stories | Exceptions |
 |---|---|---|---|---|---|---|---|
 | S01 | Splash | Load the app, check the session | App open | Logo, version check | S02 / S03 / force-update prompt | US-001 | No network → retry banner |
-| S02 | Login | Authenticate | No session | Phone field, OTP field, resend timer, consent text | S02b / S03 | US-001, 004 | Wrong OTP 3× → lockout per BRU-42/43 |
+| S02 | Login | Authenticate | No session | Phone field, OTP field, resend timer, consent text | S02b / S03 | US-001, 004 | Wrong OTP 5× → 15 min lockout, BRU-42 |
 | S02b | Profile setup | Capture name, request location | New user | Name, location permission | S03 | US-002 | Location denied → manual address |
 | S03 | Home | Show what's available nearby | Login, back nav | Address chip, open restaurants, ETA, delivery fee, closed section | S03a, S04, S05 | US-002, 003, 005 | Out of zone → "Not yet in your area" |
 | S03a | Search / filter | Find quickly | Search bar | Query, veg filter, typo tolerance | S05 | US-006, 007, 066 | No results → suggestions |

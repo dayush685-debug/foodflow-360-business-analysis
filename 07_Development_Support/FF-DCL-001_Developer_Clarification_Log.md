@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-DCL-001 |
-| Version | 1.3 – Approved at Gate 7; DQ-22/23 added in Phase 8; DQ-24/25 added and DQ-22/23 answered in Phase 9; DQ-20 answered in Phase 10; DQ-21 decided in Phase 11 (living log) |
+| Version | 1.4 – deep-audit corrections, 24-Dec-2026: summary count (QI-38). Before that: v1.3 – Approved at Gate 7; DQ-22/23 added in Phase 8; DQ-24/25 added and DQ-22/23 answered in Phase 9; DQ-20 answered in Phase 10; DQ-21 decided in Phase 11 (living log) |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -53,4 +53,4 @@
 | Revealed scope creep | 1 (DQ-08 → SC-05) |
 | Blocked a story | 1 (DQ-02 → US-013 carried over) |
 
-**Pattern the BA should act on:** 4 of 21 questions came from rules being missing or ambiguous at the boundaries (DQ-02, DQ-07, DQ-12, DQ-21). The Phase 8 test design should probe the remaining rule boundaries **before** the build, not after.
+**Pattern the BA should act on:** 4 of 25 questions came from rules being missing or ambiguous at the boundaries (DQ-02, DQ-07, DQ-12, DQ-21). The Phase 8 test design should probe the remaining rule boundaries **before** the build, not after.

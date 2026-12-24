@@ -47,7 +47,7 @@ The product backlog is the **single ordered list of everything the product might
 | 18 | US-029 | EP-09 | get a repeating alert for each new order until I acknowledge it, and see orders in queues | Must | 5 | 5 | S1 | R1.0 | RES-R02 | Done (simulated) | – |
 | 19 | US-030 | EP-09 | accept an order with a prep time or reject it with a reason | Must | 5 | 5 | S1 | R1.0 | RES-R03 | Done (simulated) | – |
 | 20 | US-031 | EP-09 | mark food ready, or extend prep time once | Must | 3 | 3 | S1 | R1.0 | RES-R04 | Done (simulated) | – |
-| 21 | US-025 | EP-08 | create and edit my menu categories, items, prices, photos and add-ons | Must | 5 | 5 | S2 | R1.0 | RES-R05, RES-R06 | Committed (carried from S1) | D-15: 8→5 pts; Carried from S1 |
+| 21 | US-025 | EP-08 | edit my menu items, prices, photos and stock (Ops loads categories and add-ons for me) | Must | 5 | 5 | S2 | R1.0 | RES-R05, RES-R06 | Committed (carried from S1) | D-15: 8→5 pts; Carried from S1 |
 | 22 | US-013 | EP-04 | choose cash on delivery when I am eligible | Must | 3 | 3 | S2 | R1.0 | CUS-S08 | Committed (carried from S1) | Carried from S1 |
 | 23 | US-045 | EP-11 | dispatch to start based on expected food-ready time | Must | 8 | 8 | S2 | R1.0 | Backend | Committed – in progress | – |
 | 24 | US-046 | EP-11 | orders offered to the nearest eligible rider, then the next one if declined or timed out | Must | 8 | 7 | S2 | R1.0 | Backend | Committed – in progress | D-15: 8→7 pts |

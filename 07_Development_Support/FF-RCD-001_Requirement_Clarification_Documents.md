@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-RCD-001 |
-| Version | 1.0 – Approved at Gate 7 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: packaging inside item price (QI-14). Before that: v1.0 Approved at Gate 7 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Priya Nair (Finance), Vikram Singh (Ops), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -47,18 +47,19 @@ All amounts are computed in **paise**. Rounding is applied **once**, half-up to 
 ### Example A – bill with rounding up (wireframe order FF-10482)
 | Line | Calculation | Amount |
 |---|---|---|
-| Item total | 240 + 2 × 40 | ₹320.00 |
-| Packaging | 10 + 2 × 5 | ₹20.00 |
+| Item total | 250 + 2 × 45 (packaging is inside the item price in R1.0) | ₹340.00 |
 | Delivery fee | 1.8 km → slab ≤ 3 km | ₹20.00 |
 | Platform fee | fixed | ₹5.00 |
-| GST on food and packaging | 5 % × 340 | ₹17.00 |
+| GST on food | 5 % × 340 | ₹17.00 |
 | GST on fees | 18 % × 25 | ₹4.50 |
 | Subtotal | | ₹386.50 |
 | Rounding | half-up | +₹0.50 |
 | **Amount payable** | | **₹387** |
 
+*v1.1:* R1.0 has no separate packaging line, because US-027 is planned for R1.1 and restaurants include packaging in item prices until then (FF-MVP-001 §3). v1.0 of this example showed ₹20 packaging on top of lower item prices. The totals and refunds are unchanged.
+
 ### Example B – rounding down
-Item total ₹199, no packaging, delivery 3.2 km → ₹30 (AC-010-02 boundary), platform ₹5. GST food 5 % × 199 = ₹9.95; GST fees 18 % × 35 = ₹6.30. Subtotal ₹250.25 → rounding −₹0.25 → **₹250**.
+Item total ₹199, delivery 3.2 km → ₹30 (AC-010-02 boundary), platform ₹5. GST food 5 % × 199 = ₹9.95; GST fees 18 % × 35 = ₹6.30. Subtotal ₹250.25 → rounding −₹0.25 → **₹250**.
 
 ### Example C – minimum order and COD cap (BRU-02, BRU-30 v1.3)
 | Case | Result |
@@ -71,17 +72,17 @@ Item total ₹199, no packaging, delivery 3.2 km → ₹30 (AC-010-02 boundary),
 | Case | Calculation | Refund |
 |---|---|---|
 | Whole-order refund on FF-10482 (e.g. BRU-20) | Everything paid, including rounding | **₹387.00** |
-| One Butter Naan missing | 40 + packaging 5 + GST 5 % × 45 = 2.25 | **₹47.25** (fees and rounding not refunded) |
-| Paneer Butter Masala quality issue | 240 + 10 + 5 % × 250 = 12.50 | **₹262.50** – within Support's ₹300 limit |
+| One Butter Naan missing | 45 + GST 5 % × 45 = 2.25 | **₹47.25** (fees and rounding not refunded) |
+| Paneer Butter Masala quality issue | 250 + 5 % × 250 = 12.50 | **₹262.50** – within Support's ₹300 limit |
 | Whole biryani order quality, ₹520 | > ₹300 | Needs Ops/Finance approval (AC-054-02) |
 | Any refund on a COD order | Same amounts | Paid by UPI or bank transfer after details are captured (BRU-29) |
 
 ### Example E – restaurant share of an order *(illustrative)*
-**[ASSUMPTION – to confirm with Finance and the tax advisor (CR-02):** commission base = item total + packaging, excluding GST; GST on food is paid by FoodFlow as the e-commerce operator.**]**
+**[ASSUMPTION – to confirm with Finance and the tax advisor (CR-02):** commission base = item total, excluding GST; GST on food is paid by FoodFlow as the e-commerce operator.**]**
 
 | Line | % model (12 %) | Flat-fee model (₹30 per order, illustrative) |
 |---|---|---|
-| Restaurant gross (item total + packaging) | ₹340.00 | ₹340.00 |
+| Restaurant gross (item total, packaging included in the price) | ₹340.00 | ₹340.00 |
 | Commission or fee | −₹40.80 | −₹30.00 |
 | Restaurant-fault refund on this order (naan, ex-GST) | −₹45.00 | −₹45.00 |
 | Statutory deductions | per tax advisor | per tax advisor |

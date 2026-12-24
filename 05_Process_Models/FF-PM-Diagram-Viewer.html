@@ -173,7 +173,7 @@
     K --&gt; L([&quot;Pack - app not told food is ready&quot;])
 </pre></figure><figure id="d9"><figcaption>TO-BE (FoodFlow)</figcaption><pre class="mermaid">flowchart LR
     A([&quot;Order PLACED&quot;]) --&gt; B[&quot;Repeating alert and full-width banner&quot;]
-    B --&gt; C{&quot;Acknowledged within 3 min?&quot;}
+    B --&gt; C{&quot;Accepted or rejected within 3 min?&quot;}
     C --&gt;|No| D([&quot;Auto-cancel, full refund, counts against restaurant&quot;])
     C --&gt;|Yes| E{&quot;Can fulfil?&quot;}
     E --&gt;|No| F([&quot;Reject with reason code&quot;])
@@ -245,7 +245,7 @@
         A3 --&gt;|No| A5[&quot;Continue&quot;]
         A6[&quot;Rider deposits by UPI at end of day&quot;] --&gt; A7[&quot;Finance records deposit&quot;]
         A7 --&gt; A8{&quot;Variance zero?&quot;}
-        A8 --&gt;|No| A9([&quot;Flag rider - resolve before next COD offer&quot;])
+        A8 --&gt;|No| A9([&quot;Flag shortfall - rider acknowledges, only the shortfall is deducted from next payout - BRU-49&quot;])
         A8 --&gt;|Yes| A10([&quot;Day reconciled&quot;])
     end
     subgraph Weekly[&quot;Weekly and twice weekly - payouts&quot;]
@@ -309,11 +309,11 @@
     R --&gt;|No| A
 </pre></figure><figure id="d19"><figcaption>AD-04 Delivery with OTP and COD</figcaption><pre class="mermaid">flowchart TB
     S((Start - rider assigned)) --&gt; A[&quot;Navigate to restaurant&quot;]
-    A --&gt; B[&quot;Tap Arrived&quot;]
-    B --&gt; C{&quot;Within 200 m geofence?&quot;}
-    C --&gt;|No| C1[&quot;Refuse pickup, show message&quot;] --&gt; B
-    C --&gt;|Yes| D[&quot;Collect food, tap Picked up&quot;]
-    D --&gt; FORK1[&quot;FORK&quot;]
+    A --&gt; B[&quot;Tap Arrived - starts the wait clock&quot;]
+    B --&gt; D[&quot;Collect food, tap Picked up&quot;]
+    D --&gt; C{&quot;Within 200 m geofence, allowing for GPS accuracy?&quot;}
+    C --&gt;|No| C1[&quot;Refuse pickup, show message&quot;] --&gt; D
+    C --&gt;|Yes| FORK1[&quot;FORK&quot;]
     FORK1 --&gt; E[&quot;Customer sees live location and OTP&quot;]
     FORK1 --&gt; F[&quot;Rider navigates to customer&quot;]
     E --&gt; JOIN1[&quot;JOIN&quot;]
@@ -656,7 +656,7 @@
 </pre></figure><figure id="d35"><figcaption>5. BPMN-Like Diagram – P4 Collect-to-Pay</figcaption><pre class="mermaid">flowchart LR
     subgraph PL[&quot;Pool - FoodFlow&quot;]
         subgraph LPL[&quot;Lane - Platform&quot;]
-            T{{&quot;Timer - payout cycle close&quot;}} --&gt; A1[&quot;Close weekly cycle&quot;]
+            T{{&quot;Timer - payout cycle close&quot;}} --&gt; A1[&quot;Close cycle - restaurants weekly, riders Mon and Thu&quot;]
             A1 --&gt; AND1{&quot;AND&quot;}
             AND1 --&gt; A2[&quot;Restaurant statements&quot;]
             AND1 --&gt; A3[&quot;Rider statements incl. COD held&quot;]

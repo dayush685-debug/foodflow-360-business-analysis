@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-PM-003 |
-| Version | 1.0 – Approved at Gate 5 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: BP-01, BP-05 (QI-22, 23). Before that: v1.0 Approved at Gate 5 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Vikram Singh (Ops), Priya Nair (Finance), Meera Joshi (CS) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -45,7 +45,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     A(["Order PLACED"]) --> B["Repeating alert and full-width banner"]
-    B --> C{"Acknowledged within 3 min?"}
+    B --> C{"Accepted or rejected within 3 min?"}
     C -->|No| D(["Auto-cancel, full refund, counts against restaurant"])
     C -->|Yes| E{"Can fulfil?"}
     E -->|No| F(["Reject with reason code"])
@@ -182,7 +182,7 @@ flowchart TB
         A3 -->|No| A5["Continue"]
         A6["Rider deposits by UPI at end of day"] --> A7["Finance records deposit"]
         A7 --> A8{"Variance zero?"}
-        A8 -->|No| A9(["Flag rider - resolve before next COD offer"])
+        A8 -->|No| A9(["Flag shortfall - rider acknowledges, only the shortfall is deducted from next payout - BRU-49"])
         A8 -->|Yes| A10(["Day reconciled"])
     end
     subgraph Weekly["Weekly and twice weekly - payouts"]
