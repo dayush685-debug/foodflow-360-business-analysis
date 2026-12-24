@@ -1,17 +1,17 @@
 # BRD Review Log & Sign-off Request
 
 > ## ⚠ SIMULATED REVIEW
-> The walkthrough and every comment below are **role-played**. Reviewers are fictional. The log shows how review comments are captured, decided and traced into the next BRD version. Comment RC-14 is a real review comment from the mentor on the draft.
+> The walkthrough and every comment below are **role-played**. Reviewers are fictional. The log shows how review comments are captured, decided and traced into the next BRD version. Comment RC-14 records a genuine error corrected while the draft was being checked. It did not come from an external reviewer.
 
 | Document Control | |
 |---|---|
 | Document ID | FF-BRD-RVW-001 |
-| Version | 1.0 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: RC-14 source, sign-off labels (QI-02, 15). Before that: v1.0 |
 | Owner | Ayush Dubey, Business Analyst |
 | Document reviewed | FF-BRD-001 v0.9 → resolved in v1.0 |
 | Review method | Structured walkthrough (BA presents section by section; reviewers comment) + 24 h written comment window |
 | Simulated date | 30-Dec-2026, 11:00–13:00 |
-| Attendees (fictional) | Arjun Rao (Sponsor), Karan Malhotra (PM), Neha Kapoor (CTO), Vikram Singh (Ops), Priya Nair (Finance), Meera Joshi (CS), Rahul Verma (QA), Senior BA (mentor) |
+| Attendees (fictional) | Arjun Rao (Sponsor), Karan Malhotra (PM), Neha Kapoor (CTO), Vikram Singh (Ops), Priya Nair (Finance), Meera Joshi (CS), Rahul Verma (QA), Senior BA review role |
 
 ## 1. Walkthrough Agenda
 1. Purpose of review and what "approve" means (10 min)
@@ -40,7 +40,7 @@
 | RC-11 | Finance (legal input) | §10.1 | "Don't force restaurants to match prices across platforms. Regulators have looked at this." | **Accepted** | Added BRU-06: no price-parity or exclusivity obligations (legal to confirm) |
 | RC-12 | CTO | §9.1 BR-05 | "Recomputing ETA constantly will blow the maps budget." | **Accepted – no change** | Noted for SRS: ETA recomputed on status change and at a fixed interval during the trip; NFR-COST-01 applies |
 | RC-13 | QA | §9.1 BR-02 | "'Find quickly' is subjective – how do I test it?" | **Accepted** | Criterion changed to a 5-user usability test: ≥ 90% of tasks in ≤ 3 interactions |
-| RC-14 | Mentor | §16 | "KPI-08 'proxy baseline 24%' is wrong: that's the share of people who *ever* had a cancellation, not a cancellation rate." | **Accepted** | §16 clarified: survey figure is not a rate; no valid baseline yet |
+| RC-14 | Draft check (not an external reviewer) | §16 | "KPI-08 'proxy baseline 24%' is wrong: that's the share of people who *ever* had a cancellation, not a cancellation rate." | **Accepted** | §16 clarified: survey figure is not a rate; no valid baseline yet |
 
 **Summary:** 14 comments · 10 Accepted (BRD changed) · 2 Accepted – no change · 1 Deferred · 1 Rejected
 
@@ -82,9 +82,9 @@
 ## 5. Sign-off Tracking
 | Signatory | Sent | Reminder | Decision | Conditions | Date |
 |---|---|---|---|---|---|
-| Arjun Rao (Sponsor) | 31-Dec-2026 (simulated) | 05-Jan-2027 | Pending | – | – |
-| Vikram Singh (Ops) | 31-Dec-2026 (simulated) | 05-Jan-2027 | Pending | – | – |
-| Priya Nair (Finance) | 31-Dec-2026 (simulated) | 05-Jan-2027 | Pending | – | – |
-| Neha Kapoor (CTO) | 31-Dec-2026 (simulated) | 05-Jan-2027 | Pending | – | – |
+| Arjun Rao (Sponsor) | 31-Dec-2026 (simulated) | 05-Jan-2027 | Not simulated (see note) | – | – |
+| Vikram Singh (Ops) | 31-Dec-2026 (simulated) | 05-Jan-2027 | Not simulated (see note) | – | – |
+| Priya Nair (Finance) | 31-Dec-2026 (simulated) | 05-Jan-2027 | Not simulated (see note) | – | – |
+| Neha Kapoor (CTO) | 31-Dec-2026 (simulated) | 05-Jan-2027 | Not simulated (see note) | – | – |
 
-*No signature will be fabricated. In this case study, Gate 3 approval is given by the learner acting on the Sponsor's behalf.*
+*No signature will be fabricated, and no individual sign-off was simulated. In this case study, Gate 3 approval is given by the learner acting on the Sponsor's behalf.*

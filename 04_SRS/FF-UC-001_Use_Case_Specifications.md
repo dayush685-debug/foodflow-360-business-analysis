@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-UC-001 |
-| Version | 1.0 – Approved at Gate 4 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: UC-09, UC-12 (QI-10, 23). Before that: v1.0 Approved at Gate 4 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -162,7 +162,7 @@ Use cases describe **end-to-end interactions** between an actor and the system, 
 |---|---|
 | Actors | Restaurant owner (menu, prices); staff (availability, store status) |
 | Trigger | Owner/staff opens Menu or Store settings |
-| MF | 1. Owner creates/edits categories, items, prices, add-ons, photos, packaging charge. 2. System validates (price > 0, required fields) and publishes; customers see changes within 10 s (BR-11). 3. Staff toggles item availability or store Open / Closed / Paused (BRU-09). |
+| MF | 1. Ops loads categories, items and add-ons by CSV import; the Owner edits names, prices, descriptions, veg flag, stock and photos (D-15). Packaging charge: R1.1. 2. System validates (price > 0, required fields) and publishes; customers see changes within 10 s (BR-11). 3. Staff toggles item availability or store Open / Closed / Paused (BRU-09). |
 | EF1 – Staff attempts price change | Action not available to Staff role (FR-RES-01). |
 | EF2 – Item in active carts goes out of stock | Customers re-validated at checkout (UC-03 EF3). |
 
@@ -191,6 +191,6 @@ Use cases describe **end-to-end interactions** between an actor and the system, 
 | Actor | Finance executive |
 | Trigger | Payout schedule (BRU-39) or daily COD reconciliation |
 | MF | 1. Finance generates restaurant (weekly) or rider (twice weekly) statements. 2. System computes gross, commission/fee, refunds attributable, statutory deductions, net. 3. Finance exports bank file and pays manually. 4. Finance marks payout paid; restaurants/riders see it (US-033, US-042). 5. Daily: Finance records rider COD deposits and reviews variances (US-057). |
-| EF1 – Variance in COD | Rider flagged; blocked from COD offers until resolved (BRU-32). |
+| EF1 – Variance in COD | Shortfall flagged; after the rider acknowledges it, only the shortfall is deducted from the next payout (BRU-49). COD offers stop only when cash-in-hand reaches the limit (BRU-32). |
 | EF2 – Disputed statement | Logged as issue; Finance adjusts in next cycle with note. |
 | Rules | BRU-32, 39 · CR-02, CR-03 |

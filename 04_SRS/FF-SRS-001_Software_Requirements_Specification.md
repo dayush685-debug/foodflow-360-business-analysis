@@ -4,7 +4,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-SRS-001 |
-| Version | 1.3 – final audit: document-map counts corrected. v1.2: §9 TBD log brought up to date at go-live. v1.1: Gate 5 clarification (§5.5) |
+| Version | 1.4 – deep-audit corrections, 24-Dec-2026: D-15 tie-break, sign-off labels (QI-10, 15). Before that: v1.3 final audit: document-map counts corrected. v1.2: §9 TBD log brought up to date at go-live. v1.1: Gate 5 clarification (§5.5) |
 | Standard followed | Structure adapted from ISO/IEC/IEEE 29148 (requirements engineering) |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA Lead), Sana Sheikh (UX), Vikram Singh (Ops) – fictional |
@@ -20,6 +20,7 @@
 | 1.0 | 08-Jan-2027 | A. Dubey | Submitted for Gate 4 |
 | 1.1 | 15-Jan-2027 | A. Dubey | §5.5: restaurant alert on customer cancellation after acceptance (G-PM-06, FF-PM-009) |
 | 1.2 | 25-Feb-2027 | A. Dubey | §9 TBD log: status of every item at go-live. The log had not been updated since Gate 4; TBD-02 found still open during the handover parameter check |
+| 1.4 | 24-Dec-2026 (deep audit) | A. Dubey, AI-assisted | §5.2: longest-idle tie-break removed, as D-15 decided; §10 sign-off rows labelled |
 | 1.3 | 15-Dec-2026 (post-closure audit) | A. Dubey | §1 document map: counts corrected to the approved baselines (88 FRs, 66 stories, 49 rules). No requirement changed (FF-FINAL-AUDIT-001) |
 
 ---
@@ -212,7 +213,7 @@ On prep time EXTENDED or FOOD READY: recompute FRT and dispatch_at (FR-DSP-05)
 
 Search:
     candidates = eligible riders (BRU-12) within Cfg radius (3 km) of restaurant
-    rank by travel time to restaurant (BRU-16); tie-break: longest idle time (fairness)
+    rank by travel time to restaurant (BRU-16); nearest only – the longest-idle tie-break was removed by D-15
     offer to best candidate; wait offer timeout (BRU-13, 30 s)
     on decline/timeout: next candidate (never re-offer to same rider for this order within 10 min)
     if no acceptance 5 min after search start: alert Ops (BRU-17) – search continues
@@ -367,8 +368,8 @@ Restaurant payout statement (weekly) · Rider payout statement (twice weekly) ·
 ## 10. Approval
 | Role | Name | Decision | Date | Signature |
 |---|---|---|---|---|
-| Sponsor / Product Owner | Arjun Rao (fictional) | Pending | – | *[SIMULATED]* |
-| CTO (technical feasibility) | Neha Kapoor (fictional) | Pending | – | *[SIMULATED]* |
-| QA Lead (testability) | Rahul Verma (fictional) | Pending | – | *[SIMULATED]* |
-| Head of Operations | Vikram Singh (fictional) | Pending | – | *[SIMULATED]* |
+| Sponsor / Product Owner | Arjun Rao (fictional) – recorded by the author on the Sponsor's behalf | Approved at Gate 4 (simulated) | 15-Dec-2026 | *[SIMULATED]* |
+| CTO (technical feasibility) | Neha Kapoor (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | – | *[SIMULATED]* |
+| QA Lead (testability) | Rahul Verma (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | – | *[SIMULATED]* |
+| Head of Operations | Vikram Singh (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | – | *[SIMULATED]* |
 | Business Analyst (author) | Ayush Dubey | Submitted | 15-Dec-2026 | – |

@@ -3,9 +3,9 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-SCOPE-001 |
-| Version | 1.1 – Revised after Gate 2 (Phase 3) |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: release split stated (QI-09). Before that: v1.1 Revised after Gate 2 (Phase 3) |
 | Owner | Ayush Dubey, Business Analyst |
-| Reviewer | Senior BA / Project Mentor; Neha Kapoor, Tech Lead (fictional) |
+| Reviewer | Senior BA review role (simulated); Neha Kapoor, Tech Lead (fictional) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
 | Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
@@ -138,3 +138,6 @@ Approved through FF-RSO-001 (Gate 2, 15-Dec-2026, simulated Sponsor approval giv
 | SD-07 | Commission model configurable as % or flat fee | §3.4 SC-A-05 | **IN – Must** |
 | SD-08 | KPI dashboard (SC-A-06) downgraded; KPI event capture is Must | §3.4 | SC-A-06 → **Should** |
 | SD-09 | Rider wait-time compensation | §3.3 (new SC-D-15) | **IN – Could** (D-09) |
+
+## 7. Release Split After Gate 4 (v1.2, 24-Dec-2026)
+Decision D-13 kept the scope above but split its delivery. **R1.0 (pilot launch)** contains the Must stories. Capabilities marked **IN – Should** in §6, plus promo code (SC-C-09), reorder (SC-C-13) and ratings view (SC-R-08), are delivered in **R1.1**. The KPI dashboard (SC-A-06) is replaced at launch by data exports. FF-MVP-001 is the current release plan.

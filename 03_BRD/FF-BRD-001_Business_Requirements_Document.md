@@ -4,10 +4,10 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-BRD-001 |
-| Version | 1.0 – Approved at Gate 3 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: see §19 (QI-06 to 09, 15). Before that: v1.0 Approved at Gate 3 |
 | Classification | Internal – Confidential (case study: fictional company) |
 | Document Owner | Ayush Dubey, Business Analyst |
-| Reviewers | Senior BA / Project Mentor; Karan Malhotra (PM); Neha Kapoor (CTO); Vikram Singh (Ops); Priya Nair (Finance); Meera Joshi (CS) – *fictional* |
+| Reviewers | Senior BA review role (simulated); Karan Malhotra (PM); Neha Kapoor (CTO); Vikram Singh (Ops); Priya Nair (Finance); Meera Joshi (CS) – *fictional* |
 | Approver | Arjun Rao, Founder & CEO – Project Sponsor / Product Owner – *fictional* |
 | Created | 15-Dec-2026 (project calendar: 28-Dec-2026) |
 | Last Revised | 15-Dec-2026 (project calendar: 31-Dec-2026) |
@@ -22,6 +22,7 @@
 | 0.5 | 29-Dec-2026 | A. Dubey | Business requirements, business rules, compliance |
 | 0.9 | 30-Dec-2026 | A. Dubey | Issued for structured walkthrough (simulated) |
 | 1.0 | 31-Dec-2026 | A. Dubey | 14 review comments resolved (FF-BRD-RVW-001); submitted for sign-off |
+| 1.1 | 24-Dec-2026 (real date; after closure) | A. Dubey, AI-assisted | Brought up to date with decisions made after Gate 3: release split (D-13), rules BRU-41 – BRU-49 and changed rules (§10.8), KPI-05, KPI-07 and margin corrections. Change list in §19. v1.0 is in Git history (`1700739`) |
 
 ### Distribution
 Sponsor · PM · CTO · Ops Head · Finance & Compliance · CS Lead · UI/UX Designer · QA Lead · Development team (read-only)
@@ -31,7 +32,7 @@ Sponsor · PM · CTO · Ops Head · Finance & Compliance · CS Lead · UI/UX Des
 |---|---|---|
 | FF-CHARTER-001 | Project Charter | 1.0 |
 | FF-PS-001 | Business Problem Statement | 1.1 |
-| FF-OBJ-001 | Business Objectives & KPIs | 1.0 |
+| FF-OBJ-001 | Business Objectives & KPIs | 1.2 |
 | FF-SCOPE-001 | Project Scope Document | 1.1 |
 | FF-STK-001 | Stakeholder Register | 1.1 |
 | FF-RISK-001 | Risk Register | 1.1 |
@@ -72,7 +73,7 @@ FoodFlow plans to launch a food delivery marketplace as a **closed pilot in one 
 
 **What this BRD asks the Sponsor to approve:**
 - **31 business requirements**: 21 Must, 7 Should, 1 Could, 2 Won't.
-- **40 business rules** and **10 compliance requirements**.
+- **49 business rules** (40 at Gate 3, 9 added later – §10.8) and **10 compliance requirements**.
 - Success metrics for the pilot.
 
 The build is estimated at **≈ ₹36 L (rough order of magnitude)** over 12 weeks. Go-to-market costs are excluded and must be budgeted separately.
@@ -125,8 +126,8 @@ FoodFlow's pilot is a **business experiment**: prove in one zone that reliable f
 |---|---|---|
 | BO-01 | Within 4 weeks of launch, ≥ 60% checkout conversion and median menu-to-order time ≤ 3 min | KPI-01, KPI-02 |
 | BO-02 | Within 4 weeks, median restaurant acceptance ≤ 2 min; restaurant-caused cancellations ≤ 2% | KPI-03, KPI-04 |
-| BO-03 | Within 4 weeks, median assignment time ≤ 3 min; median rider wait at pickup ≤ 8 min | KPI-05, KPI-06 |
-| BO-04 | ≥ 92% of placed orders delivered by pilot week 8 | KPI-07, KPI-09, KPI-12 |
+| BO-03 | Within 4 weeks, median assignment time ≤ 3 min from dispatch search start; median rider wait at pickup ≤ 8 min | KPI-05, KPI-06 |
+| BO-04 | ≥ 94% of placed orders delivered by pilot week 8 | KPI-07, KPI-09, KPI-12 |
 | BO-05 | Total cancellations ≤ 6% by pilot week 8, tracked by cause | KPI-08 |
 | BO-06 | Average rating ≥ 4.2 and 30-day repeat rate ≥ 25% at pilot week 8 | KPI-10, KPI-11 |
 | BO-07a | Positive contribution margin per order by pilot month 6 | KPI-13 |
@@ -148,6 +149,8 @@ All targets are **hypothesis targets** to be recalibrated after the first 4 pilo
 | Admin panel | Roles, onboarding & verification, live order board with flags, manual dispatch, cancellation & refunds, configuration (zone, fees, commission model, COD, timeouts, promo), event capture, payout & COD reconciliation exports, GST invoices, audit log, KPI dashboard (Should) |
 | Dispatch | Rules-based, prep-time-aware, nearest eligible rider, sequential offers, Ops escalation |
 | Integrations | Payment gateway, maps, SMS (DLT), push, masked calling (Should) |
+
+**Release split (D-13, Gate 4).** The table above is the approved scope of the engagement. The pilot launch (R1.0) contains the Must stories only. These Should items moved to **R1.1**, each with a launch-day workaround (FF-MVP-001 §3): promo code, reorder, saved addresses, packaging charge, item unavailable within an order, statements and ratings in the dashboard, self-onboarding, Hindi rider app, SOS button, masked calling, KPI dashboard.
 
 ### 5.2 Out of Scope (this release)
 Multi-city operation · iOS and customer web · multi-restaurant cart · scheduled orders · wallet / stored value · subscriptions, loyalty, referrals · in-app chat · AI recommendations · tipping · surge pricing · batched deliveries · instant rider payouts · POS integrations · multi-brand restaurant login · customer Hindi UI · dine-in, grocery, pick-up & drop.
@@ -305,7 +308,7 @@ Priority: **M** Must · **S** Should · **C** Could · **W** Won't (this release
 | BR-13 | Signal food readiness and extend prep time | M | Both actions update customer ETA and dispatch timing | BO-03 |
 | BR-14 | See order-level earnings and payout statements | S | Statement reconciles to order records to the rupee | BO-02 |
 | BR-15 | Contact customer (and rider) about an active order without seeing personal numbers | S | No customer phone number is visible to restaurant or rider in any screen or log | BO-04 |
-| BR-16 | Self-onboard with compliance documents | S | Restaurant cannot go live until verification is complete (BRU-33) | BO-07 |
+| BR-16 | Self-onboard with compliance documents | S | Restaurant cannot go live until verification is complete (BRU-33) | BO-07b |
 
 ### 9.3 Delivery Partner
 | BR ID | Requirement | Pri | Business acceptance criterion | BO |
@@ -358,7 +361,7 @@ All values marked **Cfg** are configurable in the admin panel (BR-24). The defau
 | BRU-07 | Prep time can be extended once per order | Cfg (max +10 min) | Ops | F-R6 |
 | BRU-08 | An order not accepted within the timeout is auto-cancelled with full refund (counts against the restaurant) | Cfg (3 min) | Ops | MoM-005 |
 | BRU-09 | A paused restaurant automatically resumes at the time it chose | Cfg (max pause 2 h) | Ops | Scope |
-| BRU-10 | More than N restaurant-caused cancellations per week triggers a penalty and an Ops review | Cfg (N = 3; amount TBD – AI-16) | Ops + Finance | MoM-005 |
+| BRU-10 | More than N restaurant-caused cancellations per week triggers a penalty and an Ops review | Cfg (N = 3; ₹0 in the pilot – TBD-02, so the flag leads to an Ops review only) | Ops + Finance | MoM-005 |
 | BRU-11 | Restaurants with weekly acceptance rate below threshold get an Ops review | Cfg (80%) | Ops | Review comment RC-05 |
 
 ### 10.3 Dispatch & Delivery
@@ -378,7 +381,7 @@ All values marked **Cfg** are configurable in the admin panel (BR-24). The defau
 |---|---|---|---|---|---|
 | BRU-20 | Placed, not accepted | Customer | 100% | No | – |
 | BRU-21 | Not accepted within timeout | System (BRU-08) | 100% | No | Restaurant (KPI) |
-| BRU-22 | Accepted, within grace period (Cfg 60 s) | Customer | 100% | No | – |
+| BRU-22 | Accepted, within grace period (Cfg 60 s) | Customer | 100% | **Yes** *(v1.1, D-16)* | FoodFlow, during the pilot; reviewed after 4 weeks |
 | BRU-23 | Accepted, after grace period | Customer | 0% by default; CS override with reason | Yes | Customer (or FoodFlow on override) |
 | BRU-24 | Any stage | Restaurant (unavailable, closing, overload) | 100% | No | Restaurant (BRU-10) |
 | BRU-25 | Food ready, no rider within 15 min (Cfg) | Platform | 100% | **Yes** | FoodFlow |
@@ -411,6 +414,27 @@ All values marked **Cfg** are configurable in the admin panel (BR-24). The defau
 | BRU-38 | One promo code per order; FoodFlow funds the discount; daily discount budget cap | Cfg (₹ cap TBD by Finance) | Finance + Marketing |
 | BRU-39 | Restaurant payout weekly (Mon–Sun cycle, paid next Wednesday) net of commission/fee, attributable refunds and statutory deductions. Rider payout **twice weekly** (D-08) | Cfg (schedule) | Finance |
 | BRU-40 | Customer phone numbers are never shown to restaurants or riders; restaurants see the customer's first name only | – | Legal + Product |
+
+---
+
+### 10.8 Rules Added or Changed After Gate 3 (v1.1)
+FF-BRC-001 v1.6 is the authoritative catalogue. This list keeps the BRD aligned with it.
+
+| ID | Rule | Cfg (default) | Added by |
+|---|---|---|---|
+| BRU-08 | Timer runs from PLACED in server time; Ops is alerted at 120 s | Cfg (180 s) | DQ-03 |
+| BRU-12 | A rider counts as offline after 45 s without a heartbeat | Cfg (45 s) | DQ-23 |
+| BRU-19 | Delivery OTP has 4 digits; 3 wrong entries lead to Ops help | Cfg | FB-07 |
+| BRU-30 | The COD cap applies to the final amount payable | Cfg (₹800) | DQ-02 |
+| BRU-41 | Customer unreachable: wait 10 min and try twice. Prepaid: no refund. COD: BRU-31 applies | Cfg (10 min) | SRS analysis |
+| BRU-42 | Login OTP: 6 digits, valid 5 min, locked for 15 min after 5 wrong attempts | Cfg | SRS analysis |
+| BRU-43 | Session lifetimes by user type | Cfg | SRS analysis |
+| BRU-44 | ETA formula and the 10 min delay-notice threshold | Cfg | SRS analysis |
+| BRU-45 | Bill lines and rounding; amount charged = amount displayed | Cfg (tax table) | SRS analysis |
+| BRU-46 | No address edit after payment | – | Process modelling |
+| BRU-47 | A refund that fails 3 times moves to Finance | Cfg (3 tries; 3 working days) | Process modelling |
+| BRU-48 | No new checkout within 20 min of closing | Cfg (20 min) | Development |
+| BRU-49 | COD shortfall: deduct only the shortfall, after the rider acknowledges it; never withhold a full payout | – | D-14 |
 
 ---
 
@@ -474,7 +498,7 @@ Top risks (full register: FF-RISK-001 v1.1):
 | R-16 | 74% Must share, little contingency | 12 | PM | Must burn-down; pre-agreed cuts |
 | R-17 | Zero/low-commission entrant in pilot city | 12 | Sponsor | Reliability positioning; flexible pricing |
 | R-18 | Open decisions reversed after sign-off | 9 | BA | Sign-off conditions (§17) |
-| R-19 | **New:** gig-worker social security contribution (CR-08) reduces the already thin ~₹10/order margin | 12 (P3 × I4) | Finance | Confirm with advisor; update unit economics before Gate 4 |
+| R-19 | **New:** gig-worker social security contribution (CR-08) reduces the already thin ~₹5.50/order margin | 12 (P3 × I4) | Finance | Confirm with advisor; update unit economics before Gate 4 |
 
 ## 15. Dependencies
 
@@ -501,15 +525,15 @@ Top risks (full register: FF-RISK-001 v1.1):
 | KPI-02 | Median menu-to-order time | ≤ 3 min | None | Launch |
 | KPI-03 | Median restaurant acceptance time | ≤ 2 min | Requested from RA/RB aggregator dashboards (AI-11) | Launch |
 | KPI-04 | Restaurant-caused cancellations | ≤ 2% | As above | Launch |
-| KPI-05 | Median assignment time | ≤ 3 min | None | Launch |
+| KPI-05 | Median assignment time (search start → rider accepts) | ≤ 3 min | None | Launch |
 | KPI-06 | Median rider wait at pickup | ≤ 8 min | 11 min (synthetic, 20 pickups) | Launch |
-| KPI-07 | Order completion rate | ≥ 92% | None | Launch |
+| KPI-07 | Order completion rate | ≥ 94% | None | Launch |
 | KPI-08 | Total cancellation rate (by cause) | ≤ 6% | 24% of surveyed customers report a past post-payment cancellation (synthetic; not a rate) | Launch |
 | KPI-09 | Average delivery time (≤ 5 km) | ≤ 40 min | None | Launch |
 | KPI-10 | Average rating | ≥ 4.2 | None | Launch |
 | KPI-11 | 30-day repeat rate | ≥ 25% | None | Launch + 30 days |
 | KPI-12 | Payment success rate | ≥ 95% | Gateway benchmark (to request) | Launch |
-| KPI-13 | Contribution margin per order | > ₹0 by month 6 | Model ≈ ₹10.50 before CR-08 effect | Monthly |
+| KPI-13 | Contribution margin per order | > ₹0 by month 6 | Model ≈ ₹5.50 before CR-08 effect | Monthly |
 | KPI-14 | Dev days to open a new zone | 0 | – | Per zone |
 
 **Measurement governance:** targets recalibrated by Sponsor + BA after 4 pilot weeks. Within the 12-week project, only early indicators (KPI-03, 05, 06, 12) can be reported.
@@ -540,13 +564,24 @@ By signing, the approver confirms that this BRD correctly states the business ne
 | Role | Name | Decision (Approve / Approve with conditions / Reject) | Comments | Date | Signature |
 |---|---|---|---|---|---|
 | Project Sponsor / Product Owner | Arjun Rao (fictional) – approval given by the learner on the Sponsor's behalf | Approve with conditions (§17 accepted) | | 15-Dec-2026 | *[SIMULATED – no real signature]* |
-| Head of Operations | Vikram Singh (fictional) | Pending | | | *[SIMULATED]* |
-| Finance & Compliance | Priya Nair (fictional) | Pending | | | *[SIMULATED]* |
-| CTO | Neha Kapoor (fictional) | Pending | | | *[SIMULATED]* |
+| Head of Operations | Vikram Singh (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | | | *[SIMULATED]* |
+| Finance & Compliance | Priya Nair (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | | | *[SIMULATED]* |
+| CTO | Neha Kapoor (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | | | *[SIMULATED]* |
 | Customer Support Lead (reviewer) | Meera Joshi (fictional) | Reviewed | | | *[SIMULATED]* |
 | Business Analyst (author) | Ayush Dubey | Submitted | | 15-Dec-2026 | – |
 
 ---
+
+## 19. Changes in v1.1
+
+| Section | Change | Why |
+|---|---|---|
+| §1, §10.8 | Rule count 40 → 49; later rules listed | The BRD stopped at Gate 3 while the catalogue moved on |
+| §4, §16 | KPI-05 starts at dispatch search start; KPI-07 target 92 % → 94 % | FF-OBJ-001 §7 |
+| §5.1 | R1.0 / R1.1 split stated | Should items moved out at Gate 4 (D-13) |
+| §10.2, §10.4 | BRU-10 penalty amount; BRU-22 cost bearer | TBD-02, D-16 |
+| §14, §16 | Margin ≈ ₹10.50 → ≈ ₹5.50 per order | The model had used the highest delivery fee as the average |
+| §18 | Signatories shown as "not recorded" instead of "Pending" | Only the Sponsor decision was ever simulated |
 
 ## Appendix A – Traceability Summary (BR → Objective → Source → Downstream)
 
@@ -567,7 +602,7 @@ By signing, the approver confirms that this BRD correctly states the business ne
 | BR-13 | BO-03 | MoM-002 | FR-RES-09, 10; FR-DSP-05 | – | BRU-07 |
 | BR-14 | BO-02 | MoM-002 | FR-RES-13 | – | BRU-39 |
 | BR-15 | BO-04 | MoM-002, 003 | FR-RES-15; FR-INT-05 | PRIV-02 | BRU-40 |
-| BR-16 | BO-07 | MoM-002 | FR-RES-16; FR-ADM-02 | – | BRU-33 |
+| BR-16 | BO-07b | MoM-002 | FR-RES-16; FR-ADM-02 | – | BRU-33 |
 | BR-17 | BO-03 | MoM-003 | FR-RID-04, 05 | PERF-04 | BRU-13, 14 |
 | BR-18 | BO-03, 04 | MoM-003 | FR-DSP-01–05; FR-RID-13 | PERF-04, REL-02 | BRU-12, 15–18 |
 | BR-19 | BO-04 | MoM-001 | FR-RID-01, 06–08; FR-CUS-26 | – | BRU-19, 34 |

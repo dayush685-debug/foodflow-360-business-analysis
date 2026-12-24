@@ -5,7 +5,7 @@
 | Document ID | FF-GAP-001 |
 | Version | 1.0 – Baselined at Gate 2 |
 | Owner | Ayush Dubey, Business Analyst |
-| Reviewer | Senior BA / Project Mentor |
+| Reviewer | Senior BA review role (simulated) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
 | Status | **Approved – Gate 2 (15-Dec-2026)** – simulated approval |

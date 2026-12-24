@@ -3,9 +3,9 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-CHARTER-001 |
-| Version | 1.0 – Baselined at Gate 1 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: reviewer and signatory labels (QI-02, 15). Before that: v1.0 Baselined at Gate 1 |
 | Document Owner | Ayush Dubey, Business Analyst |
-| Reviewer | Senior BA / Project Mentor |
+| Reviewer | Senior BA review role (simulated) |
 | Approver | Arjun Rao, Founder & CEO (Project Sponsor) – *fictional* |
 | Created | 15-Dec-2026 |
 | Last Revised | 15-Dec-2026 |
@@ -137,6 +137,6 @@ R-01 Compressed development window · R-02 Scope creep toward feature parity wit
 | Role | Name | Decision | Date | Signature |
 |---|---|---|---|---|
 | Project Sponsor | Arjun Rao (fictional) – Gate 1 approval given by the learner on the Sponsor's behalf | Approved | 15-Dec-2026 | *[SIMULATED – no real signature]* |
-| Project Manager | Karan Malhotra (fictional) | Pending | – | *[SIMULATED]* |
+| Project Manager | Karan Malhotra (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | – | *[SIMULATED]* |
 | Business Analyst | Ayush Dubey | Submitted | 15-Dec-2026 | – |
-| Mentor review | Senior BA | Reviewed | 15-Dec-2026 | – |
+| Senior BA review role | *(simulated role – no external person reviewed this)* | Reviewed | 15-Dec-2026 | *[SIMULATED]* |

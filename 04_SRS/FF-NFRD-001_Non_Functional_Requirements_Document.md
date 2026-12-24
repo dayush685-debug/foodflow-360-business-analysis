@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-NFRD-001 |
-| Version | 1.1 – D-13 changes applied after Gate 4 |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: send vs display interval (QI-10). Before that: v1.1 D-13 changes applied after Gate 4 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA), Vikram Singh (Ops) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -26,7 +26,7 @@ Supersedes **FF-NFR-001 v1.0**. Adds a **verification method** for every NFR (an
 | NFR-AVL-01 | Availability | Ordering, dispatch and restaurant dashboard available during operating hours (10:00–01:00 IST) | ≥ 99.5% monthly | BO-04 | Must | Synthetic uptime checks pre-launch; monitoring report post-launch |
 | NFR-AVL-02 | Availability | Planned maintenance only outside operating hours, with 24 h notice to restaurants | 100% compliance | Ops | Should | Ops process review |
 | NFR-REL-01 | Reliability | No duplicate charge or duplicate order from retries or webhook replays (idempotency) | 0 duplicates in test & pilot | BR-04 | Must | Idempotency tests: duplicate webhooks, double taps, retries |
-| NFR-REL-02 | Reliability | Rider location update interval on trip balances accuracy and battery | Every 10–15 s on trip; ≤ 60 s while idle online | BR-05, MoM-003 F-D8 | Must | Field test on reference device |
+| NFR-REL-02 | Reliability | Rider app sends its location at an interval that balances accuracy and battery. The customer map refreshes separately, at least every 30 s (AC-016-01) | Every 10–15 s on trip; ≤ 60 s while idle online | BR-05, MoM-003 F-D8 | Must | Field test on reference device |
 | NFR-REL-03 | Reliability | Apps tolerate brief network loss: queue status updates and retry | Status updates sync within 30 s of reconnect | MoM-003 | Must | Network-drop tests |
 | NFR-REC-01 | Recovery | Backup and restore of transactional data | RPO ≤ 1 h; RTO ≤ 4 h | Finance | Must | Backup restore drill in staging |
 | NFR-SEC-01 | Security | All traffic encrypted in transit | TLS 1.2+ | BR-27 | Must | TLS configuration scan |

@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-RSO-001 |
-| Version | 1.0 – Baselined at Gate 2 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: signatory labels (QI-15). Before that: v1.0 Baselined at Gate 2 |
 | Owner | Ayush Dubey, Business Analyst |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
 | Created | 15-Dec-2026 (project calendar: 24-Dec-2026) |
@@ -63,7 +63,7 @@ Discovery changed the scope. These changes **must be explicitly approved** here,
 | Role | Name | Decision | Date | Signature |
 |---|---|---|---|---|
 | Sponsor / Product Owner | Arjun Rao (fictional) – Gate 2 approval given by the learner on the Sponsor's behalf | Approved | 15-Dec-2026 | *[SIMULATED]* |
-| Operations (delegated PO) | Vikram Singh (fictional) | Pending | – | *[SIMULATED]* |
-| Finance & Compliance | Priya Nair (fictional) | Pending | – | *[SIMULATED]* |
-| CTO | Neha Kapoor (fictional) | Pending | – | *[SIMULATED]* |
+| Operations (delegated PO) | Vikram Singh (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | – | *[SIMULATED]* |
+| Finance & Compliance | Priya Nair (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | – | *[SIMULATED]* |
+| CTO | Neha Kapoor (fictional) | Not recorded – only the Sponsor decision was simulated at this gate | – | *[SIMULATED]* |
 | Business Analyst | Ayush Dubey | Submitted | 15-Dec-2026 | – |

@@ -1,14 +1,14 @@
 # Minutes of Meeting – Project Kickoff & Stakeholder Discovery Workshop
 
 > ## ⚠ SIMULATED MEETING
-> This meeting did **not** take place. All attendees are fictional and all responses are **role-played by the Senior BA Mentor** to demonstrate how a discovery session is run and documented. Responses are marked **[SIMULATED]**. Nothing here is real stakeholder evidence. Real validation happens in Phase 2 interviews.
+> This meeting did **not** take place. All attendees are fictional and all responses are **role-played** to demonstrate how a discovery session is run and documented. Responses are marked **[SIMULATED]**. Nothing here is real stakeholder evidence. Real validation happens in Phase 2 interviews.
 
 | Document Control | |
 |---|---|
 | Document ID | FF-MOM-001 |
 | Version | 1.0 |
 | Minute-taker | Ayush Dubey, Business Analyst |
-| Facilitator | Senior BA / Project Mentor |
+| Facilitator | Senior BA review role (simulated) |
 | Meeting date (simulated) | 15-Dec-2026, 10:30–12:30 IST |
 | Location | FoodFlow office / video call (simulated) |
 | Status | Circulated for correction (24 h) – simulated |

@@ -5,7 +5,7 @@
 | Document ID | FF-IQ-001 |
 | Version | 1.0 |
 | Owner | Ayush Dubey, Business Analyst |
-| Reviewer | Senior BA / Project Mentor |
+| Reviewer | Senior BA review role (simulated) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 (project calendar: Week 2) |
 | Status | Final – used in Phase 2 interviews |
 | Traces to | Hypotheses PH-01 – PH-06, DH-01 – DH-04 (FF-PS-001) |

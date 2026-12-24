@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-BRC-001 |
-| Version | 1.5 – BRU-22 cost bearer (D-16), new BRU-49 COD variance (D-14), BRU-10 and BRU-45 launch values (TBD-02, TBD-01), all 25-Feb. v1.4: BRU-47 per refund (DQ-25) |
+| Version | 1.6 – deep-audit corrections, 24-Dec-2026: offline threshold from DQ-23 (QI-37). Before that: v1.5 – BRU-22 cost bearer (D-16), new BRU-49 COD variance (D-14), BRU-10 and BRU-45 launch values (TBD-02, TBD-01), all 25-Feb. v1.4: BRU-47 per refund (DQ-25) |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Vikram Singh (Ops), Priya Nair (Finance), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor (fictional) |
@@ -36,7 +36,7 @@ The single authoritative list of business rules. It extends **FF-BRD-001 §10** 
 | BRU-09 | Pause auto-resume | Paused store resumes at chosen time | Action enabler | `store.max_pause_min` (120) | Ops | US-028 |
 | BRU-10 | Restaurant cancellation penalty | > N restaurant-caused cancellations/week → penalty + review | Policy | `restaurant.cancel_threshold_week` (3); `restaurant.cancel_penalty` (₹0 in pilot – TBD-02 closed 25-Feb) | Ops + Finance | US-053, US-057 |
 | BRU-11 | Acceptance-rate review | Weekly acceptance rate below threshold → Ops review | Action enabler | `restaurant.min_accept_rate` (80%) | Ops | US-051 |
-| BRU-12 | Eligible rider | Verified, oriented, online, not on trip, under cash limit for COD | Inference | – | Ops | US-046 |
+| BRU-12 | Eligible rider | Verified, oriented, online, not on trip, under cash limit for COD. *(v1.6)* A rider counts as offline after 45 s without a heartbeat (DQ-23) | Inference | `rider.offline_after_sec` (45) | Ops | US-046 |
 | BRU-13 | Offer timeout | Rider has fixed time to respond | Constraint | `dispatch.offer_timeout_sec` (30) | Ops | US-038, US-046 |
 | BRU-14 | No decline penalty | Declines carry no penalty during pilot | Policy | – | Ops | US-038 |
 | BRU-15 | Dispatch timing | Search starts at FRT − travel time − buffer | Computation | `dispatch.buffer_min` (2) | Ops | US-045 |

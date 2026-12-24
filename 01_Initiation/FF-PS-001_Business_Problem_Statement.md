@@ -5,7 +5,7 @@
 | Document ID | FF-PS-001 |
 | Version | 1.1 – Revised after Gate 2 (Phase 3) |
 | Owner | Ayush Dubey, Business Analyst |
-| Reviewer | Senior BA / Project Mentor |
+| Reviewer | Senior BA review role (simulated) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
 | Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |

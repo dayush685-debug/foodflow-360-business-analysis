@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-RPM-001 |
-| Version | 1.0 – Approved at Gate 4 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: §6 look-back (QI-29). Before that: v1.0 Approved at Gate 4 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Karan Malhotra (PM), Neha Kapoor (CTO) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -139,3 +139,16 @@ MoSCoW (FF-PRIO-001) answers **"is it in this release?"** This matrix answers tw
 - A: 2 contract developers (1 backend, 1 mobile) for Sprints 1–2; ≈ ₹2.5 L from contingency.
 - B: 6 simplifications applied in FF-FRD-001 / FF-US-001 / FF-AC-001 v1.1. Must = **191 pts** (was 204). Typo-tolerant search split into US-066 (Should, R1.1).
 - Velocity trigger confirmed: Sprint 1 < 46 pts → Sponsor chooses between a 1-week slip and further simplification by 05-Feb-2027.
+
+## 6. Look-Back: What Could Have Been Cut (v1.1, 24-Dec-2026) [RECOMMENDATION – not applied]
+D-13 closed the gap with more people and simpler stories. It never asked which **Must** stories could wait. That is the first question a senior reviewer would raise, so here is the honest answer.
+
+| Must story | Points | Could it wait? | Workaround |
+|---|---|---|---|
+| US-007 Filters | 3 | Yes. The pilot has 25–40 restaurants, and a customer can scroll that list | Cuisine and veg flag already show on each card |
+| US-022 Ratings | 3 | Yes, for 4 weeks. KPI-10 would start later | Support calls a sample of customers |
+| US-021 Refund status screen | 2 | Yes. SMS already confirms the refund | SMS plus Support |
+| US-059 Audit log | 2 | No. Money and configuration changes need a record from day 1 | – |
+| US-055 Configuration | 5 | No. BO-07b depends on it | – |
+
+The first three free **8 points**, exactly the size of the two deferred stories riders cared about: US-044 SOS (3) and US-043 Hindi (5). **The better trade for the pilot would have been rider safety and language in, filters and ratings out.** The four of six simulated riders who preferred Hindi, and later ticket TKT-004, point the same way. D-13 is left as recorded; this is what I would propose differently.

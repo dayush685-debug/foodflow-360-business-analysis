@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-FRD-001 |
-| Version | 1.1 – D-13 changes applied after Gate 4 |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: D-15 menu split, FR-ADM-02 trace (QI-10, 25). Before that: v1.1 D-13 changes applied after Gate 4 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA), Vikram Singh (Ops) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -69,7 +69,7 @@ Supersedes **FF-FRC-001 v1.0** (Phase 2 collection). Business rules use **BRD nu
 | FR ID | Requirement | BR | Priority | User stories |
 |---|---|---|---|---|
 | FR-RES-01 | The system shall provide login with Owner and Staff roles; Staff cannot change prices or view payouts. | BR-11 | Must | US-024 |
-| FR-RES-02 | The system shall let the Owner create, edit and delete categories, items, prices, veg flag, descriptions, photos and add-ons. | BR-11 | Must | US-025 |
+| FR-RES-02 | The system shall let the Owner edit item names, prices, veg flag, descriptions, stock and photos. Categories, new items and add-on groups are created by Ops through CSV import (D-15). | BR-11 | Must | US-025 |
 | FR-RES-03 | The system shall let any role mark an item in-stock / out-of-stock with one tap. | BR-11 | Must | US-026 |
 | FR-RES-04 | The system shall let the Owner set a packaging charge per item. | BR-03 | Should | US-027 |
 | FR-RES-05 | The system shall let the restaurant go Open / Closed / Paused (busy) with an auto-resume time. | BR-11 | Must | US-028 |
@@ -116,7 +116,7 @@ Supersedes **FF-FRC-001 v1.0** (Phase 2 collection). Business rules use **BRD nu
 | FR ID | Requirement | BR | Priority | User stories |
 |---|---|---|---|---|
 | FR-ADM-01 | The system shall provide role-based access: Super Admin, Ops, Finance, Support. | BR-23, BR-27 | Must | US-048 |
-| FR-ADM-02 | The system shall let Ops create restaurant accounts, enter documents, and mark verification status. | BR-16 | Must | US-049 |
+| FR-ADM-02 | The system shall let Ops create restaurant accounts, enter documents, and mark verification status. | BR-16, BR-27 | Must | US-049 |
 | FR-ADM-03 | The system shall let Ops verify and activate or deactivate riders. | BR-19 | Must | US-050 |
 | FR-ADM-04 | The system shall show a live order board with flags: not accepted in 2 min, no rider in 5 min, running late vs ETA. | BR-23 | Must | US-051 |
 | FR-ADM-05 | The system shall let Ops manually assign or reassign a rider. | BR-23 | Must | US-052 |

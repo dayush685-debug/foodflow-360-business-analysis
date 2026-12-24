@@ -3,9 +3,9 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-BRR-001 |
-| Version | 1.0 – Baselined at Gate 2 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: objective links (QI-25). Before that: v1.0 Baselined at Gate 2 |
 | Owner | Ayush Dubey, Business Analyst |
-| Reviewer | Senior BA / Project Mentor; Neha Kapoor (CTO – effort sizing, fictional) |
+| Reviewer | Senior BA review role (simulated); Neha Kapoor (CTO – effort sizing, fictional) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 (project calendar: Week 2) |
 | Status | **Approved – Gate 2 (15-Dec-2026)** – simulated approval |
@@ -34,13 +34,13 @@
 | BR-13 | Restaurants must be able to signal food readiness and extend prep time | Restaurant, Rider | BO-03 | MoM-002 F-R6 | **Must** | S |
 | BR-14 | Restaurants should see transparent order-level earnings and weekly payout statements in their dashboard | Restaurant | BO-02 | MoM-002 F-R2, F-R10 | Should *(workaround: weekly statement file sent by Finance – BR-26)* | M |
 | BR-15 | Restaurants and riders should be able to contact the customer about an active order without seeing personal phone numbers | Restaurant, Rider, Customer | BO-04 | MoM-002 F-R8, MoM-003 F-D9 | Should *(D-10)* | M |
-| BR-16 | Restaurants should be able to self-onboard and upload compliance documents | Restaurant, Ops | BO-07 | MoM-002 F-R12 | Should *(Must-have workaround: Ops onboards via admin panel)* | M |
+| BR-16 | Restaurants should be able to self-onboard and upload compliance documents | Restaurant, Ops | BO-07b | MoM-002 F-R12 | Should *(Must-have workaround: Ops onboards via admin panel)* | M |
 | BR-17 | Riders must see pickup distance, drop distance and earnings before accepting an order | Rider | BO-03 | MoM-003 F-D2 | **Must** | S |
 | BR-18 | The platform must assign riders so they arrive close to food-ready time | Rider, Restaurant, Ops | BO-03, BO-04 | MoM-003 F-D1, DH-02 | **Must** | L |
 | BR-19 | Riders must update trip status and confirm delivery with a customer OTP | Rider, Customer | BO-04 | MoM-001 | **Must** | M |
 | BR-20 | Riders must see earnings per order and payout history | Rider | BO-03 | MoM-003 F-D2, PH-04 | **Must** | S |
 | BR-21 | Rider app should be available in Hindi | Rider | BO-03 | MoM-003 F-D6 | Should *(scope addition)* | M |
-| BR-22 | The business must control COD cash risk (order cap, refusal block, rider cash limit) | Finance, Rider | BO-07 | MoM-005 BRU-12–15 | **Must** *(if D-03 accepted)* | M |
+| BR-22 | The business must control COD cash risk (order cap, refusal block, rider cash limit) | Finance, Rider | BO-07a | MoM-005 BRU-12–15 | **Must** *(if D-03 accepted)* | M |
 | BR-23 | Operations must be able to monitor live orders and intervene (reassign, cancel, refund) | Ops, CS | BO-04, BO-05 | MoM-001, MoM-005 | **Must** | L |
 | BR-24 | Ops/Finance must configure zone, fees, commission model (% or flat fee), COD and cash limits, without code changes | Ops, Finance | BO-07b | MoM-005 D-07, FF-OBJ-001 | **Must** | M |
 | BR-25 | The platform must capture the events needed to calculate KPI-01 to KPI-12 from day 1 | Sponsor, Ops | All BOs | FF-SUCCESS-001 PSC-09 | **Must** | S |
@@ -50,6 +50,8 @@
 | BR-29 | Riders should be compensated for waiting beyond food-ready time | Rider, Finance | BO-03 | MoM-003 F-D1, D-09 | Could *(data capture is covered by BR-25)* | M |
 | BR-30 | Customers could tip riders | Customer, Rider | BO-03 | Parking lot | **Won't (this release)** | S |
 | BR-31 | Management should have a KPI dashboard in the admin panel | Sponsor, Ops | All BOs | FF-OBJ-001 | Should *(workaround: weekly KPI extract from BR-25 data)* | M |
+
+**Objective links that are indirect (v1.1 note).** BR-20 (earnings), BR-21 (Hindi) and BR-30 (tipping) do not move a BO-03 measure directly. They affect whether riders join and accept offers, which drives rider supply (R-04) and, through it, KPI-05. BR-16 is a Should because Ops onboards restaurants at launch; that Must path is FR-ADM-02 / US-049, traced to BR-27 (verified documents before go-live).
 
 ## 2. How vague statements became BRs (worked examples)
 

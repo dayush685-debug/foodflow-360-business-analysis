@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-ACL-001 |
-| Version | 1.0 – Baselined at Gate 2 |
+| Version | 1.1 – deep-audit corrections, 24-Dec-2026: A-13 arithmetic (QI-18). Before that: v1.0 Baselined at Gate 2 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewer | Karan Malhotra (PM) – fictional |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
@@ -27,7 +27,7 @@
 | A-10 | Restaurants will enter honest prep times and press "Food ready" | Phase 2 | Open – **key dependency for DH-02** | F-R6 suggests they will adjust if easy | UAT with design partners (AI-09) | R-15 |
 | A-11 | Restaurants accept FoodFlow as an additional channel (no exclusivity needed) | Phase 2 | Supported (weak) | F-R1 | Further interviews (AI-08) | – |
 | A-12 | Lower commission is enough to attract restaurants | Charter (DH-01) | **Invalidated (provisionally)** | F-R3 "volume matters more"; zero-commission entrant exists [SOURCED] | – | R-17 |
-| A-13 | Peak load ≤ 100 orders/hour during pilot | Phase 2 | Open | Back-calculated: 40 restaurants × ~10 orders/day, ~30% in the peak hour, with headroom | Ops forecast, Phase 4 | – |
+| A-13 | Peak load ≤ 100 orders/hour during pilot | Phase 2 | Open | Back-calculated: 40 restaurants × ~10 orders/day × ~25% in the peak hour = 100. Headroom comes from the 3× design target (NFR-CAP-01) | Ops forecast, Phase 4 | – |
 | A-14 | Twice-weekly rider payouts are acceptable to most riders | Phase 2 (D-08 recommendation) | Open | Riders asked for daily (F-D4) | Rider recruitment feedback | R-04 |
 | A-15 | A masked-calling provider can be integrated within budget | Phase 2 (D-10) | Open | – | CTO estimate, AI-10 | R-07 |
 

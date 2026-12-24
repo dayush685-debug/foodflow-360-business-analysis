@@ -1,7 +1,7 @@
 # Interview Minutes – Restaurant Partners (3 interviews + 1 peak-hour observation)
 
 > ## ⚠ SIMULATED
-> These interviews did **not** happen. Restaurants, people and quotes are **fictional**, role-played by the mentor to show how findings are captured and turned into requirements. The plan called for 8–10 interviews; **only 3 are simulated here**, so every finding is **low-confidence (n = 3)**. Do not present these as market evidence.
+> These interviews did **not** happen. Restaurants, people and quotes are **fictional**, role-played to show how findings are captured and turned into requirements. The plan called for 8–10 interviews; **only 3 are simulated here**, so every finding is **low-confidence (n = 3)**. Do not present these as market evidence.
 
 | Document Control | |
 |---|---|

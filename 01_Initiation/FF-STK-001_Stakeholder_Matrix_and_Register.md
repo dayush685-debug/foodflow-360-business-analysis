@@ -3,9 +3,9 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-STK-001 |
-| Version | 1.1 – Revised after Gate 2 (Phase 3) |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: STK-06 influence, STK-14 interim owner (QI-28). Before that: v1.1 Revised after Gate 2 (Phase 3) |
 | Owner | Ayush Dubey, Business Analyst |
-| Reviewer | Senior BA / Project Mentor; Karan Malhotra, PM (fictional) |
+| Reviewer | Senior BA review role (simulated); Karan Malhotra, PM (fictional) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
 | Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
@@ -64,7 +64,7 @@
 | STK-03 | Neha Kapoor | CTO; architecture, estimates, tech feasibility | Feasible scope, clean architecture, reuse of 3rd-party services | High | High | Neutral → Supportive | Requirement walkthroughs; Slack | Involve in scope trade-offs before commitments; never commit dates without her estimate |
 | STK-04 | Vikram Singh | Ops Head; owns restaurant & rider operations; key UAT approver | Tools that reduce manual coordination; low cancellations | High | High | Supportive → Leading | Weekly ops workshop | Co-design dispatch & exception flows; UAT business owner |
 | STK-05 | Customers | End users | Fast, reliable, fair prices, easy refunds | Low (individual) / High (collective) | Medium | Unaware → Aware | Surveys, usability tests | Phase 2 survey (n ≥ 50), Phase 6 usability test, Phase 10 UAT panel |
-| STK-06 | Restaurant owners/managers | Suppliers & dashboard users | Lower commission, fewer cancellations, simple dashboard, timely payouts | Medium | High | Unaware → Supportive | In-person visits, WhatsApp | Recruit 8–10 for interviews; 3–5 as design partners for UAT |
+| STK-06 | Restaurant owners/managers | Suppliers & dashboard users | Lower commission, fewer cancellations, simple dashboard, timely payouts | Medium (individual) / High (collective) | High | Unaware → Supportive | In-person visits, WhatsApp | Recruit 8–10 for interviews; 3–5 as design partners for UAT |
 | STK-07 | Restaurant staff | Daily dashboard operators | Clear alerts, few taps during peak | Low | Medium | Unaware → Aware | On-site observation | Contextual inquiry at peak hours; involve in UAT |
 | STK-08 | Delivery partners | Rider app users | Fair assignment, less waiting, transparent pay | Low (individual) / High (collective) | High | Unaware → Supportive | Rider hub meetings, WhatsApp | Interview 10; time pickups; UAT panel of 5 |
 | STK-09 | Priya Nair | Finance & compliance; payouts, GST, gateway | Correct money flows, auditability, compliance | Medium | High | Neutral → Supportive | Fortnightly review | Own payment/refund/payout business rules; sign off financial requirements |
@@ -72,7 +72,7 @@
 | STK-11 | Sana Sheikh | UI/UX designer | Clear requirements, time for user testing | Medium | High | Supportive | Daily during Ph. 6 | BA provides user stories & flows before design starts |
 | STK-12 | Rahul Verma | QA Lead | Testable acceptance criteria, stable builds | Medium | High | Supportive | Daily during Ph. 8–10 | Involve in acceptance criteria review from Phase 4 |
 | STK-13 | Dev team | Build the product | Unambiguous stories, stable sprint scope | Medium | High | Neutral → Supportive | Sprint ceremonies | BA attends refinement, answers clarifications within 24h |
-| STK-14 | Marketing Lead (TBD) | Acquisition & promos | Promo tools, referral features | Medium | Medium | Not hired | – | Pre-empt with D-05; route new asks through CR process |
+| STK-14 | Marketing Lead (vacant; **interim owner: Sponsor**) | Acquisition & promos; owns the go-to-market budget, which FF-BUDGET-001 §4 excludes from the project | Promo tools, referral features | Medium | Medium | Not hired | – | Pre-empt with D-05; route new asks through CR process |
 | STK-15 | Seed investors | Funding | Traction metrics, burn discipline | High | Medium | Supportive | Monthly update (via Sponsor) | Provide KPI framework (FF-OBJ-001) for investor updates |
 | STK-16 | Payment gateway | Vendor | KYC completeness | Medium | Low | – | Email / account manager | Start merchant onboarding in Week 2 (R-05) |
 | STK-17 | Maps / SMS / push vendors | Vendors | Usage within plan | Low | Low | – | Email | Set API quotas & billing alerts |

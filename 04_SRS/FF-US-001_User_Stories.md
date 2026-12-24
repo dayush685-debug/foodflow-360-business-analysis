@@ -3,7 +3,7 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-US-001 |
-| Version | 1.1 – D-13 changes applied after Gate 4 |
+| Version | 1.2 – deep-audit corrections, 24-Dec-2026: US-025, US-049 (QI-10, 25). Before that: v1.1 D-13 changes applied after Gate 4 |
 | Owner | Ayush Dubey, Business Analyst |
 | Reviewers | Neha Kapoor (CTO), Rahul Verma (QA), Vikram Singh (Ops) – fictional |
 | Approver | Arjun Rao, Sponsor / Product Owner (fictional) |
@@ -72,7 +72,7 @@ Estimates are **story points** (Fibonacci) from a simulated estimation session w
 | Story | User story | MoSCoW | Pts | FRs | BR | Use case |
 |---|---|---|---|---|---|---|
 | US-024 | As a **restaurant owner**, I want to log in and give my staff limited access, so that staff can handle orders without changing prices or seeing payouts. | Must | 3 | FR-RES-01 | BR-11 | UC-01 |
-| US-025 | As a **restaurant owner**, I want to create and edit my menu categories, items, prices, photos and add-ons, so that customers see an accurate menu. | Must | 5 | FR-RES-02 | BR-11 | UC-09 |
+| US-025 | As a **restaurant owner**, I want to edit my menu items, prices, photos and stock (Ops loads categories and add-ons for me), so that customers see an accurate menu. | Must | 5 | FR-RES-02 | BR-11 | UC-09 |
 | US-026 | As a **restaurant staff member**, I want to mark an item in or out of stock with one tap, so that customers can't order what we can't make. | Must | 2 | FR-RES-03 | BR-11 | UC-09 |
 | US-027 | As a **restaurant owner**, I want to set a packaging charge per item, so that my packaging cost is covered transparently. | Should | 2 | FR-RES-04 | BR-03 | UC-09 |
 | US-028 | As a **restaurant staff member**, I want to open, close or pause the store with an auto-resume time, so that we don't receive orders we can't handle. | Must | 2 | FR-RES-05 | BR-11 | UC-09 |
@@ -113,7 +113,7 @@ Estimates are **story points** (Fibonacci) from a simulated estimation session w
 | Story | User story | MoSCoW | Pts | FRs | BR | Use case |
 |---|---|---|---|---|---|---|
 | US-048 | As a **super admin**, I want to give each admin user a role with specific permissions, so that people only access what their job needs. | Must | 3 | FR-ADM-01 | BR-23, BR-27 | UC-11 |
-| US-049 | As an **Ops executive**, I want to create a restaurant account, record documents and mark verification, so that restaurants go live only when compliant. | Must | 3 | FR-ADM-02 | BR-16 | UC-11 |
+| US-049 | As an **Ops executive**, I want to create a restaurant account, record documents and mark verification, so that restaurants go live only when compliant. | Must | 3 | FR-ADM-02 | BR-16, BR-27 | UC-11 |
 | US-050 | As an **Ops executive**, I want to verify riders and record orientation completion, so that only verified, trained riders receive orders. | Must | 2 | FR-ADM-03, FR-ADM-17 | BR-19, BR-27 | UC-11 |
 | US-051 | As an **Ops executive**, I want to see a live order list with delay flags and filters, so that I spot problems before customers complain. | Must | 5 | FR-ADM-04 | BR-23 | UC-11 |
 | US-052 | As an **Ops executive**, I want to manually assign or reassign a rider, so that I can recover orders automatic dispatch can't. | Must | 3 | FR-ADM-05 | BR-23 | UC-05 |

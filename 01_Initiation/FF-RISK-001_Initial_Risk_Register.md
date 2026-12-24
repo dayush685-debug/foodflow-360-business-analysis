@@ -3,9 +3,9 @@
 | Document Control | |
 |---|---|
 | Document ID | FF-RISK-001 |
-| Version | 1.2 – Revised at Phase 4 (SRS) |
+| Version | 1.3 – deep-audit corrections, 24-Dec-2026: margin in R-19 (QI-08). Before that: v1.2 Revised at Phase 4 (SRS) |
 | Owner | Karan Malhotra, PM (fictional) – maintained by Ayush Dubey, BA |
-| Reviewer | Senior BA / Project Mentor |
+| Reviewer | Senior BA review role (simulated) |
 | Approver | Arjun Rao, Sponsor (fictional) |
 | Created / Revised | 15-Dec-2026 / 15-Dec-2026 |
 | Status | **Approved – Gate 1 (15-Dec-2026)** – simulated approval |
@@ -33,7 +33,7 @@
 | R-16 | Must-have share of 74% leaves little contingency → any estimate miss hits the launch date | Schedule | 3 | 4 | 12 | Medium | PM | Mitigate | Weekly Must burn-down from Sprint 1; pre-agreed cut list (FF-PRIO-001 §3) | Sprint 1 Must burn-down < 80% of plan | Open (added v1.1) |
 | R-17 | Zero/low-commission competitor (e.g., Ownly, ONDC buyer app) enters pilot city → pricing pitch loses appeal → slower restaurant onboarding | Market | 3 | 4 | 12 | Medium | SP | Mitigate | Reliability & transparency positioning; configurable pricing; monthly market check | Competitor announces launch in pilot city | Open (added v1.1) |
 | R-18 | Business decisions D-01–D-10 remain open as working assumptions at BRD sign-off → if any is reversed later, SRS/design rework | Governance | 3 | 3 | 9 | Medium | BA | Mitigate | Decisions listed as explicit sign-off conditions in FF-BRD-001 §17; decision deadline before Gate 4 | Any decision still open on 06-Jan-2027 | **Mostly closed (v1.2):** D-01–D-08 and D-10 accepted via BRD §17 at Gate 3; D-09 deferred by design |
-| R-19 | Gig-worker social security contribution (CR-08) reduces the thin per-order margin (≈ ₹10.50 → ₹8.25 worst case) | Financial / Compliance | 3 | 4 | 12 | Medium | FIN | Mitigate | Advisor confirmation by Week 6; platform-fee lever (FF-OBJ-001 §6); discount and refund controls | Advisor confirms rate ≥ assumed | Open (added v1.2) |
+| R-19 | Gig-worker social security contribution (CR-08) reduces the thin per-order margin (≈ ₹5.50 → ₹3.25 worst case) | Financial / Compliance | 3 | 4 | 12 | Medium | FIN | Mitigate | Advisor confirmation by Week 6; platform-fee lever (FF-OBJ-001 §6); discount and refund controls | Advisor confirms rate ≥ assumed | Open (added v1.2) |
 | R-20 | Must-have backlog (204 pts) exceeds estimated capacity (≈ 144 pts) → Must scope not delivered by 26-Feb-2027, and contingency halves if extra developers are hired | Schedule / Resource | 4 | 5 | **20** | High | PM | Mitigate | D-13: add 2 contract devs + simplify 6 stories; Should items to R1.1; velocity trigger after Sprint 1 (FF-RPM-001 §3.5) | Sprint 1 velocity < 46 pts | Open (added v1.2) |
 
 ## Assumptions ≠ Risks ≠ Issues ≠ Constraints (quick reference)
