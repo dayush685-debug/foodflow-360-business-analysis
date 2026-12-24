@@ -70,11 +70,11 @@ TC = [
 ("TC-CART-001","TS-07","P","US-009, AC-009-01, BRU-01","Replace cart – Yes","Cart has items from R1","Add item from R2; choose Replace","Cart cleared and R2 item added","P2"),
 ("TC-CART-002","TS-07","N","US-009, AC-009-01, BRU-01","Replace cart – No","Cart has items from R1","Add item from R2; choose Keep current","R1 cart unchanged; R2 item not added","P2"),
 ("TC-CART-003","TS-07","B","US-009, AC-009-02","Cart persistence 24 h","Cart created at T0","Reopen app at T0+23:59; again at T0+24:01","23:59 → cart present, prices revalidated; 24:01 → cart empty","P3"),
-("TC-CART-004","TS-08","P","US-010, AC-010-01, BRU-04, BRU-05, BRU-45","Bill example A rounds up (RCD-02)","Cart: Paneer Butter Masala ₹240 + 2 × Butter Naan ₹40; packaging 10/5; 1.8 km; illustrative tax table","Open checkout","Lines: item 320.00, packaging 20.00, delivery 20.00, platform 5.00, GST 17.00, GST 4.50, rounding +0.50; payable ₹387","P1"),
-("TC-CART-005","TS-08","P","US-010, AC-010-01, BRU-45","Bill example B rounds down (RCD-02)","Item total ₹199; no packaging; 3.2 km","Open checkout","GST 9.95 and 6.30; rounding −0.25; payable ₹250","P1"),
+("TC-CART-004","TS-08","P","US-010, AC-010-01, BRU-04, BRU-05, BRU-45","Bill example A rounds up (RCD-02)","Cart: Paneer Butter Masala ₹250 + 2 × Butter Naan ₹45; 1.8 km; illustrative tax table","Open checkout","Lines: item 340.00, delivery 20.00, platform 5.00, GST 17.00, GST 4.50, rounding +0.50; payable ₹387","P1"),
+("TC-CART-005","TS-08","P","US-010, AC-010-01, BRU-45","Bill example B rounds down (RCD-02)","Item total ₹199; 3.2 km","Open checkout","GST 9.95 and 6.30; rounding −0.25; payable ₹250","P1"),
 ("TC-CART-006","TS-08","B","US-010, AC-010-02, BRU-04","Delivery fee slab boundary","Addresses at 2.8 km, 3.0 km and 3.2 km road distance","Open checkout for each","2.8 → ₹20; 3.0 → ₹20; 3.2 → ₹30","P1"),
 ("TC-CART-007","TS-08","B","US-010, AC-010-03, BRU-02","Minimum order value","Item totals ₹98 and ₹99","Open checkout for each","₹98 → Pay disabled, 'Add ₹1 more'; ₹99 → Pay enabled","P1"),
-("TC-CART-008","TS-08","N","US-010, AC-010-04, BRU-45","Price change before Pay","Customer on checkout showing ₹387","Restaurant raises naan price to ₹45; customer taps Pay","Updated bill shown and must be confirmed; amount charged = amount last shown","P1"),
+("TC-CART-008","TS-08","N","US-010, AC-010-04, BRU-45","Price change before Pay","Customer on checkout showing ₹387","Restaurant raises naan price to ₹50; customer taps Pay","Updated bill shown and must be confirmed; amount charged = amount last shown","P1"),
 # ---------------- PAYMENTS
 ("TC-PAY-001","TS-09","P","US-012, AC-012-01","UPI payment success","Gateway sandbox; bill ₹387","Pay by UPI (sandbox success VPA)","Verified success webhook → order PLACED; confirmation with order ID within 5 s of webhook","P1"),
 ("TC-PAY-002","TS-09","P","US-012, AC-012-01","Card payment success","Sandbox test card","Pay by card","Order PLACED; confirmation shown","P1"),
@@ -183,7 +183,7 @@ TC = [
 ("TC-REF-002","TS-27","B","US-020, AC-020-02","Photo limits","Images 5.0 MB JPEG, 5.1 MB JPEG, 1 MB GIF","Attach each","5.0 accepted; 5.1 and GIF rejected with message","P3"),
 ("TC-REF-003","TS-27","B","US-020, AC-020-03, BRU-28","Issue window 24 h","Delivered at T0","Open at T0+23:59; again at T0+24:01","Before → allowed; after → disabled, grievance contact shown","P2"),
 ("TC-REF-004","TS-27","N","US-020, FF-UX-007 FB-10","'Not received' issue","Delivered (OTP-verified) order","Report 'Not received'","No item selection; priority call-back created; no automatic refund","P2"),
-("TC-REF-005","TS-28","P","US-054, SRS §5.4, RCD-02","Item-level refund amount","Issue for 1 Butter Naan (₹40, packaging ₹5)","Support opens refund","Quote ₹47.25; fees and rounding not included","P1"),
+("TC-REF-005","TS-28","P","US-054, SRS §5.4, RCD-02","Item-level refund amount","Issue for 1 Butter Naan (₹45)","Support opens refund","Quote ₹47.25; fees and rounding not included","P1"),
 ("TC-REF-006","TS-28","P","US-054, SRS §5.4","Whole-order refund includes everything paid","Paid ₹387","Approve full refund","₹387.00 refunded","P1"),
 ("TC-REF-007","TS-28","B","US-054, AC-054-01, AC-054-02, BRU-28","Support limit ₹300","Refunds of ₹250, ₹300.00 and ₹300.01","Support approves each","₹250 and ₹300.00 issued; ₹300.01 waits for Ops/Finance","P1"),
 ("TC-REF-008","TS-28","P","US-054, AC-054-03, BRU-29","COD order refund","COD order with valid issue","Support approves","UPI/bank details required; refund queued for Finance","P1"),
@@ -397,7 +397,7 @@ summary = [["Must numbered acceptance criteria", len(must_acs), len(must_acs) - 
            ["Performance / security / reliability NFRs", len(nfrs), len(nfrs) - len(missing_nfr), f"{(len(nfrs)-len(missing_nfr))/max(len(nfrs),1):.0%}"],
            ["Should acceptance criteria (R1.1 – not in R1.0 scope)", len(should_acs), sum(1 for a in should_acs if ac_cov[a]), "deferred"]]
 (OUT / "FF-RTT-001_Requirement_to_Test_Traceability.md").write_text(control("FF-RTT-001", "Requirement-to-Test Traceability Matrix") + f"""
-Extends the RTM (FF-RTM-001 v2.0) to the test level. It proves **every requirement has a test** (forward) and **every test traces to a requirement** (backward: each test case's Requirement ID field). Coverage is computed by the generator, not counted by hand.
+Extends the RTM (FF-RTM-001 v2.0) to the test level. It shows that **every Must story and every Must acceptance criterion in the Gate 8 baseline has a test** (forward) and that **every test traces to a requirement** (backward: each test case's Requirement ID field). Coverage is computed by the generator, not counted by hand.
 
 ## 1. Coverage Summary
 {table(["Requirement set", "Total", "Covered", "Coverage"], summary)}

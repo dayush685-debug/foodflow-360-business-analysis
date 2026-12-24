@@ -37,7 +37,7 @@ DOCS = [
 
 CSS = """
 @page { size: A4; margin: 18mm 16mm 20mm 16mm;
-  @bottom-left { content: "FoodFlow 360 – simulated engagement; real BA work"; font: 8pt Calibri, Arial, sans-serif; color: #6b7477; }
+  @bottom-left { content: "FoodFlow 360 – simulated engagement; AI-assisted documents"; font: 8pt Calibri, Arial, sans-serif; color: #6b7477; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Calibri, Arial, sans-serif; color: #6b7477; } }
 body { font: 10.5pt/1.45 Calibri, Arial, sans-serif; color: #1F2A2E; }
 h1 { font-family: Cambria, Georgia, serif; font-size: 20pt; color: #1F2A2E; border-bottom: 3px solid #D9532B; padding-bottom: 4px; }
@@ -87,7 +87,7 @@ def main():
             pdf_path = out_dir / (pathlib.Path(name).stem + ".pdf")
             if pdf_path.exists():
                 pdf_path.unlink()
-            subprocess.run([edge, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+            subprocess.run([edge, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
                             f"--print-to-pdf={pdf_path}", html_path.as_uri()],
                            check=False, timeout=120, capture_output=True)
             ok = pdf_path.exists() and pdf_path.stat().st_size > 5000

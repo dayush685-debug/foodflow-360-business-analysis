@@ -100,7 +100,7 @@ S = [  # id, epic, role, want, so that, MoSCoW, points, FRs, use case
  ("US-022","EP-07","customer","rate the restaurant and the delivery","my feedback improves quality and helps others choose","Must",3,"FR-CUS-23","UC-10"),
  ("US-023","EP-07","customer","reorder a previous order in one tap","I save time on regular orders","Should",3,"FR-CUS-24","UC-03"),
  ("US-024","EP-08","restaurant owner","log in and give my staff limited access","staff can handle orders without changing prices or seeing payouts","Must",3,"FR-RES-01","UC-01"),
- ("US-025","EP-08","restaurant owner","create and edit my menu categories, items, prices, photos and add-ons","customers see an accurate menu","Must",5,"FR-RES-02","UC-09"),
+ ("US-025","EP-08","restaurant owner","edit my menu items, prices, photos and stock (Ops loads categories and add-ons for me)","customers see an accurate menu","Must",5,"FR-RES-02","UC-09"),
  ("US-026","EP-08","restaurant staff member","mark an item in or out of stock with one tap","customers can't order what we can't make","Must",2,"FR-RES-03","UC-09"),
  ("US-027","EP-08","restaurant owner","set a packaging charge per item","my packaging cost is covered transparently","Should",2,"FR-RES-04","UC-09"),
  ("US-028","EP-08","restaurant staff member","open, close or pause the store with an auto-resume time","we don't receive orders we can't handle","Must",2,"FR-RES-05","UC-09"),

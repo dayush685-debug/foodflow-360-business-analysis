@@ -9,6 +9,8 @@
 | Status | Final – **[ACTUAL]** audit of the repository; the engagement it audits is simulated |
 | Related | FF-TRACKER-001, FF-FDC-001, FF-FINAL-RELEASE-001 |
 
+> **Superseded on 24-Dec-2026 by [FF-DEEP-AUDIT-001](FF-DEEP-AUDIT-001_Deep_Audit.md).** This audit checked that IDs, links and labels existed. It did not test whether they were right, so its "High" ratings for consistency and traceability no longer stand. The text below is kept as history.
+
 ## 1. Executive Summary
 The repository is **complete and internally consistent**:
 - All 12 phases are present, and every one of the 142 tracked deliverables is accounted for (0 missing).

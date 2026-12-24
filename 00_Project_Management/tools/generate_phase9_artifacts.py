@@ -145,7 +145,7 @@ ACTUAL_OK = {
  "TC-DSP-001": "Search started 19:12:20", "TC-DSP-009": "29 s accept → assigned; 30 s → next rider offered",
  "TC-DSP-013": "No flag at 4:59; Ops alert at 5:00", "TC-DSP-014": "Cancel prompt at 15:00; refund 100 %, restaurant paid",
  "TC-DEL-009": "OTP 7309 accepted; DELIVERED; earnings +₹38", "TC-DEL-010": "3rd wrong OTP → 'Call Ops for help'",
- "TC-CAN-001": "Quote and refund ₹387 (100 %)", "TC-REF-005": "Quote ₹47.25 (₹40 + ₹5 packaging + GST)", "TC-REF-006": "₹387.00 refunded",
+ "TC-CAN-001": "Quote and refund ₹387 (100 %)", "TC-REF-005": "Quote ₹47.25 (₹45 + GST)", "TC-REF-006": "₹387.00 refunded",
  "TC-FIN-002": "Flat-fee statement reconciles to line total", "TC-FIN-003": "₹0 variance; ₹50 flagged for second rider",
  "TC-FIN-005": "Preparer blocked from approving; second user approved", "TC-FIN-007": "Invoice total ₹387 = amount paid",
  "TC-FIN-008": "50 invoices, sequence continuous, no duplicates", "TC-PLT-004": "Average 11.6 maps calls per order (50 orders)",
@@ -543,7 +543,7 @@ Not all exit criteria are met (§5). That is stated openly rather than rounded u
 
 **Exploratory testing:** 6 of 8 planned charters were run (2 dropped for capacity): EXP-CUS-1 (checkout under poor network), EXP-CUS-2 (cancel and refund), EXP-RES-1 (peak-hour dashboard), EXP-RID-1 (pickup at indoor locations → **DEF-011**), EXP-RID-2 (COD cash), EXP-ADM-1 (config changes during live orders).
 
-**Accessibility and device checks:** ACC-01 contrast (pass), ACC-02 font scaling (DEF-021, fixed), DEV-01 320 dp (DEF-021, fixed). The device matrix ran on 5 devices (3 Android, 1 iOS, 1 tablet) and 2 browsers.
+**Accessibility and device checks:** ACC-01 contrast (pass), ACC-02 font scaling (DEF-021, fixed), DEV-01 320 dp (DEF-021, fixed). The device matrix ran on 4 devices (3 Android phones, 1 tablet) and 2 browsers.
 
 **Performance:** peak run at 600 orders/hour for 30 minutes, plus a 2-hour soak, both on 18-Feb. Results:
 - rider offer p95 3.8 s → **2.6 s** after the DEF-017 fix;

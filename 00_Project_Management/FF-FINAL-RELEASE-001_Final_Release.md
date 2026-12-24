@@ -9,6 +9,8 @@
 | Status | Final – **[ACTUAL]** record of the portfolio release; the engagement it packages is simulated |
 | Related | FF-FINAL-AUDIT-001, FF-TRACKER-001 (Final Execution Tracker), FF-FDC-001 |
 
+> **Later work:** this records the 16-Dec-2026 release. The December refinement is recorded in [FF-FINAL-QUALITY-REPORT-001](FF-FINAL-QUALITY-REPORT-001_Final_Quality_Report.md), and AI assistance is now disclosed in the README (item 8 of §10).
+
 **Status values used in this document**
 
 | Status | Meaning |

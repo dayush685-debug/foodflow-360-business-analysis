@@ -32,8 +32,8 @@ T = [
   "R-26, UDEF-01, KPI-04","Tablet battery saver overrides the dashboard's keep-awake request (the risk accepted at Gate 10 happened)",
   "Ops switched off battery optimisation on all 27 tablets by 16:00; onboarding step added to FF-BUM-001 §3.1 (v1.1); Ops checks it at every new restaurant",
   "Ops (Vikram)",6,3.3,"Closed","26-Feb"),
- ("TKT-002","26-Feb 13:15","Support chat","Customer","Question","Sev 4",
-  "\"Why is there a ₹5 platform fee?\" (4 similar contacts in week 1)","BRU-41, FAQ",
+ ("TKT-002","26-Feb 13:15","Help form","Customer","Question","Sev 4",
+  "\"Why is there a ₹5 platform fee?\" (4 similar contacts in week 1)","BRU-05, FAQ",
   "Fee is shown before payment, but customers did not know what it is for","Support script; FAQ line added to the app listing text","Support (Meera)",22,0.2,"Closed","26-Feb"),
  ("TKT-003","26-Feb 19:40","Alert A-04","Monitoring","Incident","Sev 2",
   "No rider for 5+ min at dinner peak; 9 orders waited","KPI-05, KPI-06, D-09",
@@ -56,9 +56,9 @@ T = [
   "Kitchen wants a printed ticket (KOT) on accept","CHG-03",
   "Known request; under assessment for R1.1","Workaround: kitchen tablet view","PO (Arjun)",40,None,"Planned – R1.1","–"),
  ("TKT-008","28-Feb 09:30","Finance check","Finance","Requirement gap","Sev 3",
-  "First gateway settlement differs from FoodFlow records by ₹412","PG-17, BRU-47",
+  "First gateway settlement differs from FoodFlow records by ₹412","PG-17, no rule",
   "The gateway deducts GST on its fee for refunded payments in a separate line; our reconciliation sheet did not expect it. No money lost",
-  "Reconciliation template updated; rule note added to the maintenance backlog for BRU-47 (MB-07)","Finance (Priya)",30,7.0,"Closed","28-Feb"),
+  "Reconciliation template updated; a new reconciliation rule added to the maintenance backlog (MB-07)","Finance (Priya)",30,7.0,"Closed","28-Feb"),
  ("TKT-009","28-Feb 20:52","Uptime monitor","Monitoring","Incident","Sev 1",
   "API unavailable for 4 min at Sunday dinner peak","NFR-AVL-01",
   "Database connection pool still at the staging size; exhausted at peak",
@@ -71,7 +71,7 @@ T = [
  ("TKT-011","01-Mar 11:40","Bank file","Finance","Requirement gap","Sev 3",
   "Bank rejected 1 of 42 rider payout lines (wrong IFSC)","US-057, CHG-13",
   "No IFSC format check when Ops enters rider bank details","Corrected and paid 02-Mar; CHG-13 raised: validate IFSC at entry","Finance (Priya)",20,26.0,"Closed","02-Mar"),
- ("TKT-012","01-Mar 15:00","Support chat","Customer","Defect","Sev 4",
+ ("TKT-012","01-Mar 15:00","Help form","Customer","Defect","Sev 4",
   "\"Error\" after pressing Submit twice on rating (6 contacts)","UDEF-08",
   "Known issue; the rating is saved","Fixed in hotfix 1.0.1 (03-Mar)","CTO (Neha)",45,48.0,"Closed","03-Mar"),
  ("TKT-013","02-Mar 11:00","Planned fix","CTO","Defect","Sev 3",
@@ -86,7 +86,7 @@ T = [
  ("TKT-016","03-Mar 12:00","Planned fix","CTO","Defect","Sev 4",
   "Hotfix 1.0.1 (backend/web): delay alert at exactly 10 min, typo \"Recieved\", rating double submit","DEF-009, UDEF-06, UDEF-08",
   "Known issues from Gate 10","Deployed outside operating hours with 24 h notice (NFR-AVL-02) by an in-house developer","CTO (Neha)",0,72.0,"Closed","03-Mar"),
- ("TKT-017","03-Mar 19:10","Support chat","Customer","Incident","Sev 2",
+ ("TKT-017","03-Mar 19:10","Help form","Customer","Incident","Sev 2",
   "OTP SMS arriving after 60+ s on one mobile network (11 reports in 1 h)","IF-03",
   "SMS provider route congestion. There is no second provider (accepted in the SRS)","Provider switched route at 20:05; OTP resend after 30 s explained in the Support script","CTO (Neha)",15,0.9,"Closed","03-Mar"),
  ("TKT-018","04-Mar 13:00","Restaurant call","Restaurant RC","Feature request","Sev 4",
@@ -197,16 +197,16 @@ with open(D12 / "FF-ISR-001_Issue_and_Support_Ticket_Register.csv", "w", newline
 
 # =====================================================================================================
 # 3. Daily pilot data (first 7 days: 26-Feb 11:00 to 04-Mar 23:59)
-#  day, checkout sessions, placed, prepaid, cod, cancel by cause (customer, restaurant, rider, payment, platform),
+#  day, checkout sessions, placed, prepaid, cod, cancel by cause (customer, restaurant, rider, platform),
 #  failed online payment attempts, rated orders, average rating
 DAYS = [
- ("Fri 26-Feb*", 172,  96,  64, 32, (3,5,1,0,1),  4, 41, 4.1),
- ("Sat 27-Feb",  236, 148, 101, 47, (4,4,2,3,1), 17, 66, 4.2),
- ("Sun 28-Feb",  262, 171, 118, 53, (5,3,2,1,0),  6, 77, 4.3),
- ("Mon 01-Mar",  180, 118,  83, 35, (3,2,1,0,1),  4, 55, 4.4),
- ("Tue 02-Mar",  188, 124,  88, 36, (3,2,1,1,0),  4, 58, 4.4),
- ("Wed 03-Mar",  210, 139,  99, 40, (4,2,1,0,0),  5, 63, 4.3),
- ("Thu 04-Mar",  228, 152, 110, 42, (3,2,2,0,0),  5, 71, 4.4),
+ ("Fri 26-Feb*", 172,  96,  64, 32, (3,5,1,1),  4, 41, 4.1),
+ ("Sat 27-Feb",  236, 148, 101, 47, (4,4,2,4), 17, 66, 4.2),
+ ("Sun 28-Feb",  262, 171, 118, 53, (5,3,2,1),  6, 77, 4.3),
+ ("Mon 01-Mar",  180, 118,  83, 35, (3,2,1,1),  4, 55, 4.4),
+ ("Tue 02-Mar",  188, 124,  88, 36, (3,2,1,1),  4, 58, 4.4),
+ ("Wed 03-Mar",  210, 139,  99, 40, (4,2,1,0),  5, 63, 4.3),
+ ("Thu 04-Mar",  228, 152, 110, 42, (3,2,2,0),  5, 71, 4.4),
 ]
 # time-based KPIs: (day 1, day 7, week median from the order-level extract)
 TIMES = {"KPI-02": (4.1, 3.1, 3.4), "KPI-03": (3.1, 1.4, 1.8), "KPI-05": (2.2, 2.4, 2.6),
@@ -217,14 +217,15 @@ CM_WEEK1 = 4.10   # indicative contribution margin / order from Finance [SIMULAT
 
 for d in DAYS:
     if d[3] + d[4] != d[2]: problems.append(f"{d[0]}: prepaid + COD != placed")
-    if d[5][3] > d[3]: problems.append(f"{d[0]}: payment cancels exceed prepaid")
+    if len(d[5]) != 4: problems.append(f"{d[0]}: expected four cancellation causes")
 tot = lambda i: sum(d[i] for d in DAYS)
 sessions, placed, prepaid, cod = tot(1), tot(2), tot(3), tot(4)
-causes = [sum(d[5][k] for d in DAYS) for k in range(5)]
+causes = [sum(d[5][k] for d in DAYS) for k in range(4)]
 cancelled = sum(causes); delivered = placed - cancelled
-pay_success = prepaid - causes[3]; pay_fail = tot(6); pay_attempts = pay_success + pay_fail
+pay_success = prepaid  # every placed prepaid order has a successful payment (SRS §6.2 T1)
+pay_fail = tot(6); pay_attempts = pay_success + pay_fail
 rated = tot(7); rating = sum(d[7]*d[8] for d in DAYS) / rated
-d2 = DAYS[1]; ex_succ = pay_success - (d2[3]-d2[5][3]); ex_att = pay_attempts - (d2[3]-d2[5][3]+d2[6])
+d2 = DAYS[1]; ex_succ = pay_success - d2[3]; ex_att = pay_attempts - (d2[3]+d2[6])
 avail = 100 * (1 - UPTIME_MIN_LOST / (OP_MIN_PER_DAY*7 - 60))  # day 1 opened at 11:00, one hour later than usual
 pct = lambda a, b: 100*a/b
 
@@ -237,14 +238,14 @@ K = [  # id, name, target, window, week-1 value (str), meets (bool/None), status
   "On track","Day 1 3.1 min (tablet sleep, TKT-001); 1.4 min by day 7"),
  ("KPI-04","Restaurant cancellation rate","≤ 2 %","4 weeks",f"{pct(causes[1],placed):.1f} %",pct(causes[1],placed)<=2,
   "Watch",f"Day 1 alone was {pct(DAYS[0][5][1],DAYS[0][2]):.1f} % (tablet sleep); days 4–7 {pct(sum(d[5][1] for d in DAYS[3:]),sum(d[2] for d in DAYS[3:])):.1f} %"),
- ("KPI-05","Assignment time (median)","≤ 3 min","4 weeks",f"{TIMES['KPI-05'][2]} min",TIMES['KPI-05'][2]<=3,
+ ("KPI-05","Assignment time from search start (median)","≤ 3 min","4 weeks",f"{TIMES['KPI-05'][2]} min",TIMES['KPI-05'][2]<=3,
   "Watch","Meets on average, but 4.3 min in the 19:00–21:00 peak (TKT-003)"),
  ("KPI-06","Rider wait at pickup (median)","≤ 8 min","4 weeks",f"{TIMES['KPI-06'][2]} min",TIMES['KPI-06'][2]<=8,
   "Off track","11.0 → 8.9 min. Restaurants mark food ready late. Main evidence for D-09 (wait compensation) at week 4"),
- ("KPI-07","Order completion rate","≥ 92 %","8 weeks",f"{pct(delivered,placed):.1f} %",pct(delivered,placed)>=92,
-  "Early signal – positive",f"{delivered} of {placed} delivered"),
+ ("KPI-07","Order completion rate","≥ 94 %","8 weeks",f"{pct(delivered,placed):.1f} %",pct(delivered,placed)>=94,
+  "Early signal – watch",f"{delivered} of {placed} delivered; the complement of KPI-08, so both miss together"),
  ("KPI-08","Total cancellation rate","≤ 6 %","8 weeks",f"{pct(cancelled,placed):.1f} %",pct(cancelled,placed)<=6,
-  "Early signal – watch","By cause: customer " + f"{causes[0]}, restaurant {causes[1]}, rider {causes[2]}, payment {causes[3]}, platform {causes[4]}"),
+  "Early signal – watch","By cause: customer " + f"{causes[0]}, restaurant {causes[1]}, rider {causes[2]}, platform {causes[3]}. Payments that fail before placement are not orders and are counted in KPI-12"),
  ("KPI-09","Average delivery time (≤ 5 km)","≤ 40 min","4 weeks",f"{TIMES['KPI-09'][2]} min",TIMES['KPI-09'][2]<=40,
   "On track","41 → 35 min"),
  ("KPI-10","Average rating","≥ 4.2","8 weeks",f"{rating:.2f} (n = {rated})",rating>=4.2,
@@ -254,15 +255,15 @@ K = [  # id, name, target, window, week-1 value (str), meets (bool/None), status
  ("KPI-12","Payment success rate","≥ 95 %","4 weeks",f"{pct(pay_success,pay_attempts):.1f} %",pct(pay_success,pay_attempts)>=95,
   "Watch",f"{pay_success} of {pay_attempts} attempts. Excluding the 27-Feb gateway incident (TKT-005): {pct(ex_succ,ex_att):.1f} %"),
  ("KPI-13","Contribution margin per order","> ₹0","Month 6",f"≈ ₹{CM_WEEK1:.2f} (indicative)",None,
-  "Not measurable yet","Finance's week-1 estimate vs ₹10.50 plan: grace-period cost (D-16), higher refunds and low volume. One week says nothing about month 6"),
+  "Not measurable yet","Finance's week-1 estimate vs ₹5.50 plan: grace-period cost (D-16), higher refunds and low volume. One week says nothing about month 6"),
  ("KPI-14","Zone launch effort","0 dev days","Per new zone","Not measured",None,
   "Not measurable yet","No second zone opened. A staging dry run is planned (FF-MNT-001 §6)"),
 ]
 if pct(placed, sessions) < 60: problems.append("story mismatch: KPI-01 expected to meet")
 
-md = head("FF-KPI-001", "Business KPI Review – First 7 Days of the Pilot", "1.0 – Approved at Gate 12",
+md = head("FF-KPI-001", "Business KPI Review – First 7 Days of the Pilot", "1.1 – deep-audit corrections, 24-Dec-2026: KPI-05 and KPI-07 definitions, payment data (QI-06, 07, 20). Before that: v1.0, approved at Gate 12",
           "Ayush Dubey, Business Analyst", "Vikram Singh (Ops), Priya Nair (Finance), Karan Malhotra (PM) – fictional",
-          "FF-OBJ-001 v1.1 (objectives, KPIs), FF-SUCCESS-001 (project vs business success), FF-PLM-001 (monitoring)") + BANNER
+          "FF-OBJ-001 v1.2 (objectives, KPIs), FF-SUCCESS-001 (project vs business success), FF-PLM-001 (monitoring)") + BANNER
 md += f"""
 ## 1. What This Review Can and Cannot Say
 FF-OBJ-001 set the KPI targets as **hypotheses** ([ASSUMPTION]), to be recalibrated after 4 weeks of pilot data. FF-SUCCESS-001 §3 committed that at Week 12 we would report **early indicators only and not claim the business objectives are met**. This review keeps that commitment.
@@ -284,7 +285,7 @@ md += f"""
 **Status values:** *On track* = meets target, steady. *Watch* = meets on average but has a known weak spot, or misses narrowly with a known cause. *Off track* = misses with no quick fix. *Early signal* = target window is 8 weeks or longer; the direction is all a week can show. *Not measurable yet* = not enough time or no event to measure.
 
 ## 3. Daily Data [SIMULATED]
-| Day | Checkout sessions | Orders placed | Prepaid | COD | Cancelled (cust / rest / rider / pay / platform) | Delivered | Failed payment attempts | Rated | Avg rating |
+| Day | Checkout sessions | Orders placed | Prepaid | COD | Cancelled (cust / rest / rider / platform) | Delivered | Failed payment attempts | Rated | Avg rating |
 |---|---|---|---|---|---|---|---|---|---|
 """
 for d in DAYS:
@@ -311,7 +312,7 @@ md += f"""
 | Signal | Evidence | Suggested action [RECOMMENDATION] | Owner |
 |---|---|---|---|
 | Rider supply at dinner peak | TKT-003; KPI-05 peak 4.3 min | Peak-hour availability roster; consider a peak incentive in the D-09 review | Ops |
-| Rider wait at pickup | KPI-06 9.5 min | Coach restaurants to mark "ready" accurately; use as D-09 evidence | Ops |
+| Rider wait at pickup | KPI-06 9.5 min (food-wait guardrail, FF-OBJ-001 §7.2, not measured in this data set) | Coach restaurants to mark "ready" accurately; use as D-09 evidence | Ops |
 | Payment success depends on one gateway | KPI-12; TKT-005 | Ask the gateway for its incident report; consider a backup method before city 2 | CTO + Finance |
 | Grace-period cost | 7 orders, ₹2,130 in week 1 (TKT-015) | Review D-16 at week 4 with 4 weeks of cost data | Finance |
 | Support contacts | 112 routine contacts handled with standard replies (order status 61, refund status 29, fees 14, other 8) | Add order-status and refund-status explanations to the app (R1.1 candidate) | Support |

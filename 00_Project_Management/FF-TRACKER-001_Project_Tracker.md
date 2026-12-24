@@ -5,7 +5,7 @@
 | Document ID | FF-TRACKER-001 |
 | Version | 1.0 – Project Closed |
 | Owner | Ayush Dubey, Business Analyst |
-| Last Updated | 15-Dec-2026 (project calendar: Week 12, 05-Mar-2027) |
+| Last Updated | 24-Dec-2026 (refinement, last section); before that 15-Dec-2026 (project calendar: Week 12, 05-Mar-2027) |
 
 **Status values:** Not Started · In Progress · Draft Complete · Approved · Rework
 **Approval values:** – · Pending · Approved · Rejected
@@ -31,18 +31,18 @@
 ## Deliverables – Phase 1 (baselined)
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
 |---|---|---|---|---|---|---|---|
-| 1 | Project Charter | FF-CHARTER-001 | BA / PM | Approved | 1.0 | All Phase 1 docs | Approved |
+| 1 | Project Charter | FF-CHARTER-001 | BA / PM | Approved | 1.1 | All Phase 1 docs | Approved |
 | 1 | Business Problem Statement | FF-PS-001 | BA | Approved | 1.1 | FF-MOM-001 | Approved |
-| 1 | Business Objectives & KPIs | FF-OBJ-001 | BA | Approved | 1.1 | FF-PS-001 | Approved |
-| 1 | Project Scope Document + In/Out Matrix | FF-SCOPE-001 | BA | Approved | 1.1 | FF-OBJ-001 | Approved |
-| 1 | Stakeholder Matrix & Register | FF-STK-001 | BA | Approved | 1.1 | – | Approved |
+| 1 | Business Objectives & KPIs | FF-OBJ-001 | BA | Approved | 1.2 | FF-PS-001 | Approved |
+| 1 | Project Scope Document + In/Out Matrix | FF-SCOPE-001 | BA | Approved | 1.2 | FF-OBJ-001 | Approved |
+| 1 | Stakeholder Matrix & Register | FF-STK-001 | BA | Approved | 1.2 | – | Approved |
 | 1 | RACI Matrix | FF-RACI-001 | BA / PM | Approved | 1.0 | FF-STK-001 | Approved |
-| 1 | Initial Risk Register | FF-RISK-001 | PM / BA | Approved | 1.2 | – | Approved |
+| 1 | Initial Risk Register | FF-RISK-001 | PM / BA | Approved | 1.3 | – | Approved |
 | 1 | High-Level Timeline | FF-PLAN-001 | PM / BA | Approved | 1.0 | D-04 | Approved |
 | 1 | Initial Budget Estimate | FF-BUDGET-001 | PM / BA | Approved | 1.0 | FF-SCOPE-001 | Approved |
 | 1 | Project Success Criteria | FF-SUCCESS-001 | BA | Approved | 1.0 | FF-OBJ-001 | Approved |
 | 1 | Kickoff & Discovery MoM (simulated) | FF-MOM-001 | BA | Complete | 1.0 | – | n/a |
-| 1 | Learning Notes | FF-LEARN-P1 | Mentor | Complete | 1.0 | – | n/a |
+| 1 | Learning Notes | FF-LEARN-P1 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 ## Deliverables – Phase 2
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
@@ -52,15 +52,15 @@
 | 2 | Interview MoM – Riders (simulated) | FF-MOM-003 | BA | Complete | 1.0 | FF-IQ-001 | n/a |
 | 2 | Customer Survey & Interviews (synthetic) | FF-MOM-004 | BA | Complete | 1.0 | FF-IQ-001 | n/a |
 | 2 | Business Rules Workshop MoM (simulated) | FF-MOM-005 | BA | Complete | 1.0 | FF-MOM-001 | n/a |
-| 2 | Business Requirement Register | FF-BRR-001 | BA | Approved | 1.0 | MoM-001–005 | Approved |
+| 2 | Business Requirement Register | FF-BRR-001 | BA | Approved | 1.1 | MoM-001–005 | Approved |
 | 2 | Business Requirement Prioritisation (MoSCoW) | FF-PRIO-001 | BA | Approved | 1.1 | FF-BRR-001 | Approved |
 | 2 | Functional Requirements Collection | FF-FRC-001 | BA | Approved | 1.0 | FF-BRR-001 | Approved |
 | 2 | Non-Functional Requirements Collection | FF-NFR-001 | BA | Approved | 1.0 | FF-BRR-001 | Approved |
 | 2 | Competitor Analysis | FF-COMP-001 | BA | Approved | 1.0 | Desk research | Approved |
 | 2 | Gap Analysis | FF-GAP-001 | BA | Approved | 1.0 | MoMs, FF-COMP-001 | Approved |
-| 2 | Assumptions & Constraints Log | FF-ACL-001 | BA | Approved | 1.0 | Charter | Approved |
-| 2 | Requirement Sign-Off | FF-RSO-001 | BA | Approved | 1.0 | All Phase 2 docs | Approved |
-| 2 | Learning Notes | FF-LEARN-P2 | Mentor | Complete | 1.0 | – | n/a |
+| 2 | Assumptions & Constraints Log | FF-ACL-001 | BA | Approved | 1.1 | Charter | Approved |
+| 2 | Requirement Sign-Off | FF-RSO-001 | BA | Approved | 1.1 | All Phase 2 docs | Approved |
+| 2 | Learning Notes | FF-LEARN-P2 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 ## Decision Log
 | ID | Decision | Recommendation | Decision-maker | Status |
@@ -89,25 +89,25 @@
 ## Deliverables – Phase 3
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
 |---|---|---|---|---|---|---|---|
-| 3 | Business Requirements Document | FF-BRD-001 | BA | Approved | 1.0 | All Gate 1–2 baselines | Approved |
-| 3 | BRD Review Log & Sign-off Request (simulated) | FF-BRD-RVW-001 | BA | Complete | 1.0 | FF-BRD-001 v0.9 | n/a |
-| 3 | Learning Notes | FF-LEARN-P3 | Mentor | Complete | 1.0 | – | n/a |
+| 3 | Business Requirements Document | FF-BRD-001 | BA | Approved | 1.1 | All Gate 1–2 baselines | Approved |
+| 3 | BRD Review Log & Sign-off Request (simulated) | FF-BRD-RVW-001 | BA | Complete | 1.1 | FF-BRD-001 v0.9 | n/a |
+| 3 | Learning Notes | FF-LEARN-P3 | BA (study notes) | Complete | 1.0 | – | n/a |
 | 3 | Revisions to Phase 1 docs (STK-21, DH-01, SD-01–09, R-16–18) | FF-STK/PS/SCOPE/RISK v1.1 | BA | Complete | 1.1 | Gate 2 | Approved (via Gate 2) |
 
 ## Deliverables – Phase 4
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
 |---|---|---|---|---|---|---|---|
-| 4 | Software Requirements Specification | FF-SRS-001 | BA | Approved (v1.1 approved at Gate 5) | 1.3 | FF-BRD-001 | Approved (Gate 4) |
-| 4 | Functional Requirements Document (88 FRs) | FF-FRD-001 | BA | Approved | 1.1 | FF-FRC-001 | Approved (Gate 4) |
-| 4 | Non-Functional Requirements Document (38 NFRs) | FF-NFRD-001 | BA | Approved | 1.1 | FF-NFR-001 | Approved (Gate 4) |
-| 4 | Business Rules Catalogue (45 rules; 47 in v1.1) | FF-BRC-001 | BA | Approved (v1.1 approved at Gate 5) | 1.5 | FF-BRD-001 §10 | Approved (Gate 4) |
-| 4 | User Stories (66 stories, 243 pts) | FF-US-001 | BA | Approved | 1.1 | FF-FRD-001 | Approved (Gate 4) |
+| 4 | Software Requirements Specification | FF-SRS-001 | BA | Approved (v1.1 approved at Gate 5) | 1.4 | FF-BRD-001 | Approved (Gate 4) |
+| 4 | Functional Requirements Document (88 FRs) | FF-FRD-001 | BA | Approved | 1.2 | FF-FRC-001 | Approved (Gate 4) |
+| 4 | Non-Functional Requirements Document (38 NFRs) | FF-NFRD-001 | BA | Approved | 1.2 | FF-NFR-001 | Approved (Gate 4) |
+| 4 | Business Rules Catalogue (45 rules; 47 in v1.1) | FF-BRC-001 | BA | Approved (v1.1 approved at Gate 5) | 1.6 | FF-BRD-001 §10 | Approved (Gate 4) |
+| 4 | User Stories (66 stories, 243 pts) | FF-US-001 | BA | Approved | 1.2 | FF-FRD-001 | Approved (Gate 4) |
 | 4 | Acceptance Criteria (126) | FF-AC-001 | BA | Approved (v1.2 approved at Gate 5) | 1.5 | FF-US-001 | Approved (Gate 4) |
-| 4 | Use Case Specifications (12) | FF-UC-001 | BA | Approved | 1.0 | FF-US-001 | Approved (Gate 4) |
+| 4 | Use Case Specifications (12) | FF-UC-001 | BA | Approved | 1.1 | FF-US-001 | Approved (Gate 4) |
 | 4 | Requirement Traceability Matrix (+CSV) | FF-RTM-001 | BA | Approved | 1.1 | All above | Approved (Gate 4) |
 | 4 | MVP vs Phase 2 Feature Matrix | FF-MVP-001 | BA | Approved | 1.0 | D-13 | Approved (Gate 4) |
-| 4 | Requirement Prioritisation Matrix & capacity check | FF-RPM-001 | BA | Approved | 1.0 | FF-US-001 | Approved (Gate 4) |
-| 4 | Learning Notes | FF-LEARN-P4 | Mentor | Complete | 1.1 | – | n/a |
+| 4 | Requirement Prioritisation Matrix & capacity check | FF-RPM-001 | BA | Approved | 1.1 | FF-US-001 | Approved (Gate 4) |
+| 4 | Learning Notes | FF-LEARN-P4 | BA (study notes) | Complete | 1.1 | – | n/a |
 | 4 | Revisions: FF-OBJ-001 v1.1 (unit economics), FF-RISK-001 v1.2 (R-19, R-20), FF-PRIO-001 v1.1 (cut-list correction) | – | BA | Complete | – | Gate 3 conditions | Approved (Gate 4) |
 | 4 | Generator script for FRD/NFRD/US/RTM | `tools/generate_srs_artifacts.py` | BA | Complete | – | – | n/a |
 
@@ -115,17 +115,17 @@
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
 |---|---|---|---|---|---|---|---|
 | 5 | Journey Maps (customer AS-IS/TO-BE, restaurant, rider, Ops) | FF-PM-001 | BA | Approved | 1.0 | FF-STK-001, FF-US-001 | Approved (Gate 5) |
-| 5 | End-to-End Order Lifecycle (swimlane, sequence, KPI clocks) | FF-PM-002 | BA | Approved | 1.0 | FF-SRS-001 §6 | Approved (Gate 5) |
-| 5 | Business Process Flowcharts AS-IS / TO-BE (BP-01..05) | FF-PM-003 | BA | Approved | 1.0 | FF-BRD-001 | Approved (Gate 5) |
-| 5 | Activity Diagrams (AD-01..05) | FF-PM-004 | BA | Approved | 1.0 | FF-UC-001 | Approved (Gate 5) |
+| 5 | End-to-End Order Lifecycle (swimlane, sequence, KPI clocks) | FF-PM-002 | BA | Approved | 1.1 | FF-SRS-001 §6 | Approved (Gate 5) |
+| 5 | Business Process Flowcharts AS-IS / TO-BE (BP-01..05) | FF-PM-003 | BA | Approved | 1.1 | FF-BRD-001 | Approved (Gate 5) |
+| 5 | Activity Diagrams (AD-01..05) | FF-PM-004 | BA | Approved | 1.1 | FF-UC-001 | Approved (Gate 5) |
 | 5 | Use Case Diagrams | FF-PM-005 | BA | Approved | 1.0 | FF-UC-001 | Approved (Gate 5) |
 | 5 | Exception Handling Flows (EX-01..08) | FF-PM-006 | BA | Approved | 1.0 | FF-BRC-001 | Approved (Gate 5) |
-| 5 | BPMN-style Process Documentation (P1–P5) | FF-PM-007 | BA | Approved | 1.0 | FF-PM-002..006 | Approved (Gate 5) |
-| 5 | Customer Screen Flow (S01–S14 + exception screens) | FF-PM-008 | BA | Approved | 1.0 | FF-US-001 | Approved (Gate 5) |
+| 5 | BPMN-style Process Documentation (P1–P5) | FF-PM-007 | BA | Approved | 1.1 | FF-PM-002..006 | Approved (Gate 5) |
+| 5 | Customer Screen Flow (S01–S14 + exception screens) | FF-PM-008 | BA | Approved | 1.1 | FF-US-001 | Approved (Gate 5) |
 | 5 | Process Validation & Gap Log **[SIMULATED walkthrough]** | FF-PM-009 | BA | Approved | 1.0 | All above | Approved (Gate 5) |
 | 5 | Diagram viewer (generated HTML of all Mermaid diagrams) | FF-PM-Diagram-Viewer.html | BA | Complete | – | `tools/build_diagram_viewer.py` | n/a |
 | 5 | Baseline clarifications: FF-BRC-001 v1.1, FF-SRS-001 v1.1, FF-AC-001 v1.2 | – | BA | Complete | – | FF-PM-009 | Approved (Gate 5) |
-| 5 | Learning Notes | FF-LEARN-P5 | Mentor | Complete | 1.0 | – | n/a |
+| 5 | Learning Notes | FF-LEARN-P5 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 ## Deliverables – Phase 6
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
@@ -139,7 +139,7 @@
 | 6 | Design Feedback Register **[SIMULATED review]** | FF-UX-007 | BA | Approved | 1.0 | FF-UX-003 v0.9 | Approved (Gate 6) |
 | 6 | Design Approval Document | FF-UX-008 | BA | Approved | 1.0 | All above | Approved (Gate 6) |
 | 6 | Baseline clarification: FF-BRC-001 v1.2 (BRU-19 delivery OTP) | – | BA | Complete | 1.2 | FB-07 | Approved (Gate 6) |
-| 6 | Learning Notes | FF-LEARN-P6 | Mentor | Complete | 1.0 | – | n/a |
+| 6 | Learning Notes | FF-LEARN-P6 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 ## Deliverables – Phase 7
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
@@ -147,39 +147,39 @@
 | 7 | Product Backlog (+CSV) – generated | FF-PB-001 | BA | Approved | 1.0 | FF-US-001, FF-UX-001 | Approved (Gate 7) |
 | 7 | Sprint Planning Documents (S1, S2) | FF-SPP-001 | BA + CTO | Approved | 1.0 | FF-RPM-001 | Approved (Gate 7) |
 | 7 | Sprint Backlogs S0–S3 – generated | FF-SB-001 | BA | Approved | 1.0 | FF-PB-001 | Approved (Gate 7) |
-| 7 | Developer Requirement Clarification Log (21 questions; 25 by v1.3) | FF-DCL-001 | BA | Approved | 1.3 | – | Approved (Gate 7) |
+| 7 | Developer Requirement Clarification Log (21 questions; 25 by v1.3) | FF-DCL-001 | BA | Approved | 1.4 | – | Approved (Gate 7) |
 | 7 | Change Request Register (CHG-01..08) | FF-CHG-001 | BA | Approved | 1.3 | – | Approved (Gate 7) |
 | 7 | Scope Creep Register (SC-01..06) | FF-SCR-001 | BA | Approved | 1.0 | – | Approved (Gate 7) |
 | 7 | Updated RTM v2.0 (+CSV) – generated | FF-RTM-001 v2.0 | BA | Approved | 2.0 | RTM v1.1, FF-UX-001 | Approved (Gate 7) |
 | 7 | Sprint Review Notes S0/S1 + Decision Paper D-15 **[SIMULATED]** | FF-SRN-001 | BA | Approved | 1.0 | FF-SB-001 | Approved (Gate 7) |
-| 7 | Requirement Clarification Documents RCD-01..03 | FF-RCD-001 | BA | Approved | 1.0 | SRS §5–6 | Approved (Gate 7) |
+| 7 | Requirement Clarification Documents RCD-01..03 | FF-RCD-001 | BA | Approved | 1.1 | SRS §5–6 | Approved (Gate 7) |
 | 7 | Business Rules Validation Checklist (48 rules) – generated | FF-BRV-001 | BA | Approved | 1.0 | FF-BRC-001 v1.3 | Approved (Gate 7) |
 | 7 | Baseline changes: FF-BRC-001 v1.3 (BRU-08, 30, 48), FF-AC-001 v1.3 (132 ACs) | – | BA | Complete | – | DQ log, FF-BRV-001 | Approved (Gate 7) |
 | 7 | Generator script | `tools/generate_phase7_artifacts.py` | BA | Complete | – | – | n/a |
-| 7 | Learning Notes | FF-LEARN-P7 | Mentor | Complete | 1.0 | – | n/a |
+| 7 | Learning Notes | FF-LEARN-P7 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 ## Deliverables – Phase 8
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
 |---|---|---|---|---|---|---|---|
-| 8 | Test Strategy (incl. severity vs priority) | FF-TST-001 | QA Lead + BA | Approved | 1.0 | SRS, NFRD, AC v1.3, BRC v1.3 | Approved (Gate 8) |
-| 8 | Test Plan (schedule, effort vs capacity) | FF-TPL-001 | QA Lead + BA | Approved | 1.0 | FF-TST-001, FF-SB-001 | Approved (Gate 8) |
+| 8 | Test Strategy (incl. severity vs priority) | FF-TST-001 | QA Lead + BA | Approved | 1.1 | SRS, NFRD, AC v1.3, BRC v1.3 | Approved (Gate 8) |
+| 8 | Test Plan (schedule, effort vs capacity) | FF-TPL-001 | QA Lead + BA | Approved | 1.1 | FF-TST-001, FF-SB-001 | Approved (Gate 8) |
 | 8 | Test Scenarios (39) – generated | FF-TSC-001 | BA | Approved | 1.0 | FF-US-001 | Approved (Gate 8) |
-| 8 | Detailed Test Cases (192, +CSV) – generated | FF-TC-001 | QA + BA | Approved | 1.0 | FF-AC-001, FF-BRC-001, FF-RCD-001 | Approved (Gate 8) |
-| 8 | Positive (87) / Negative (62) / Boundary (43) views – generated | FF-TC-002 / 003 / 004 | QA + BA | Approved | 1.0 | FF-TC-001 | Approved (Gate 8) |
-| 8 | Requirement-to-Test Traceability (+CSV) – generated | FF-RTT-001 | BA | Approved | 1.0 | FF-RTM-001 v2.0 | Approved (Gate 8) |
+| 8 | Detailed Test Cases (192, +CSV) – generated | FF-TC-001 | QA + BA | Approved | 1.1 | FF-AC-001, FF-BRC-001, FF-RCD-001 | Approved (Gate 8) |
+| 8 | Positive (87) / Negative (62) / Boundary (43) views – generated | FF-TC-002 / 003 / 004 | QA + BA | Approved | 1.1 | FF-TC-001 | Approved (Gate 8) |
+| 8 | Requirement-to-Test Traceability (+CSV) – generated | FF-RTT-001 | BA | Approved | 1.1 | FF-RTM-001 v2.0 | Approved (Gate 8) |
 | 8 | Defect / Bug Report Template | FF-DRT-001 | QA + BA | Approved | 1.0 | – | Approved (Gate 8) |
 | 8 | Defect Prioritisation Matrix | FF-DPM-001 | BA | Approved | 1.0 | FF-DRT-001 | Approved (Gate 8) |
 | 8 | Clarification log update: DQ-22 (test clock), DQ-23 (offline threshold) | FF-DCL-001 v1.1 | BA | Complete | 1.1 | – | n/a (living log) |
 | 8 | Generator script | `tools/generate_phase8_artifacts.py` | BA | Complete | – | – | n/a |
-| 8 | Learning Notes | FF-LEARN-P8 | Mentor | Complete | 1.0 | – | n/a |
+| 8 | Learning Notes | FF-LEARN-P8 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 **Test coverage (computed by the generator):** Must acceptance criteria 123/123 · Must stories 52/52 · Rules 45/45 testable (3 excluded: BRU-06 contractual, BRU-35 notice period, BRU-38 promo – R1.1) · Performance/security/reliability NFRs 15/15. **No test executed.**
 
 ## Deliverables – Phase 9 (all outputs **[SIMULATED]** – no software exists, no test was run) – approved at Gate 9
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
 |---|---|---|---|---|---|---|---|
-| 9 | Test Execution Report (recommendation: conditional go to UAT) | FF-TER-001 | QA Lead + BA | Approved | 1.0 | FF-TPL-001 | Approved (Gate 9) |
-| 9 | Test Execution Log (221 executions, +CSV) | FF-TEL-001 | QA Lead | Approved | 1.0 | FF-TC-001 | Approved (Gate 9) |
+| 9 | Test Execution Report (recommendation: conditional go to UAT) | FF-TER-001 | QA Lead + BA | Approved | 1.1 | FF-TPL-001 | Approved (Gate 9) |
+| 9 | Test Execution Log (221 executions, +CSV) | FF-TEL-001 | QA Lead | Approved | 1.1 | FF-TC-001 | Approved (Gate 9) |
 | 9 | Defect Register (26 records, +CSV) | FF-DR-001 | QA Lead + BA | Approved | 1.0 | FF-DRT-001 | Approved (Gate 9) |
 | 9 | Bug Triage Report | FF-BTR-001 | BA | Approved | 1.0 | FF-DPM-001 | Approved (Gate 9) |
 | 9 | Requirement Coverage Report | FF-RCR-001 | BA | Approved | 1.0 | FF-RTT-001 | Approved (Gate 9) |
@@ -189,7 +189,7 @@
 | 9 | Baseline changes from requirement gaps: FF-AC-001 v1.4 (AC-039-02), FF-BRC-001 v1.4 (BRU-47) | – | BA | Approved | 1.4 | DQ-24, DQ-25 | Approved (Gate 9) |
 | 9 | Log updates: DQ-22..25 (FF-DCL-001), CHG-09 (FF-CHG-001) | – | BA | Complete | – | – | n/a |
 | 9 | Generator script | `tools/generate_phase9_artifacts.py` | BA | Complete | – | – | n/a |
-| 9 | Learning Notes | FF-LEARN-P9 | Mentor | Complete | 1.0 | – | n/a |
+| 9 | Learning Notes | FF-LEARN-P9 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 **Simulated outcome:** 184/192 cases executed; 179 passed, 5 failed, 1 blocked, 7 not run. 22 real issues (19 defects, 3 requirement gaps); 5 still open, of which 1 is High (DEF-012, blocked on DQ-20). Exit criteria X1–X4 not met and X5 pending, so the recommendation is a **conditional** go to UAT.
 
@@ -199,8 +199,8 @@
 | 10 | UAT Strategy (incl. critical vs cosmetic, disagreement handling) | FF-UATS-001 | BA | Approved | 1.0 | FF-TST-001, FF-BRD-001 §9 | Approved (Gate 10) |
 | 10 | UAT Test Plan (schedule, Day 1 run sheet, triage rules) | FF-UATP-001 | BA | Approved | 1.0 | FF-UATS-001 | Approved (Gate 10) |
 | 10 | UAT Scenarios (17) – generated | FF-UATSC-001 | BA | Approved | 1.0 | BRD §9, PSC-05/09 | Approved (Gate 10) |
-| 10 | UAT Test Cases (46, +CSV) – generated | FF-UATC-001 | BA + QA | Approved | 1.0 | FF-UATSC-001 | Approved (Gate 10) |
-| 10 | UAT Session Record **[SIMULATED]** (client session, disagreements, sign-off meeting) | FF-USR-001 | BA | Approved | 1.0 | FF-UATP-001 | Approved (Gate 10) |
+| 10 | UAT Test Cases (46, +CSV) – generated | FF-UATC-001 | BA + QA | Approved | 1.1 | FF-UATSC-001 | Approved (Gate 10) |
+| 10 | UAT Session Record **[SIMULATED]** (client session, disagreements, sign-off meeting) | FF-USR-001 | BA | Approved | 1.1 | FF-UATP-001 | Approved (Gate 10) |
 | 10 | UAT Feedback Register (30 items, +CSV) – generated | FF-UFR-001 | BA | Approved | 1.0 | FF-USR-001 | Approved (Gate 10) |
 | 10 | UAT Defect Log (8) – generated | FF-UDL-001 | QA + BA | Approved | 1.0 | FF-DRT-001 | Approved (Gate 10) |
 | 10 | UAT Completion Report – generated | FF-UCR-001 | BA | Approved | 1.0 | all above | Approved (Gate 10) |
@@ -208,7 +208,7 @@
 | 10 | Baseline change: FF-AC-001 v1.5 – AC-039-05 rider sees landmark (UDEF-02) | – | BA | Approved | 1.5 | UAT-12 | Approved (Gate 10) |
 | 10 | Log updates: DQ-20 answered (FF-DCL-001 v1.2, summary count corrected); CHG-10..12 (FF-CHG-001 v1.2) | – | BA | Complete | – | – | n/a |
 | 10 | Generator script | `tools/generate_phase10_artifacts.py` | BA | Complete | – | – | n/a |
-| 10 | Learning Notes | FF-LEARN-P10 | Mentor | Complete | 1.0 | – | n/a |
+| 10 | Learning Notes | FF-LEARN-P10 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 **Simulated outcome:** 46 UAT cases – 44 passed (5 after fixes), 2 blocked by open decisions (D-14, D-16). 30 feedback items; 8 UAT defects (2 Critical, 3 Major – all fixed in RC2.2/RC2.3; 3 Minor/Cosmetic deferred). Gate 9 conditions: 3 of 4 met (DEF-012 closed 23-Feb; tax rates approved 23-Feb; 3 Must ACs tested); OI-02 Home-load decision outstanding. Recommendation: **conditional sign-off**; go-live candidate RC2.3.
 
@@ -222,33 +222,33 @@
 | 11 | Payment Gateway Verification Checklist (22 checks) | FF-PGV-001 | Finance + BA | Approved | 1.0 | IF-01 | Approved |
 | 11 | Hosting & Infrastructure Handover Checklist | FF-HIH-001 | CTO | Approved | 1.0 | NFR-REC-01 | Approved |
 | 11 | Source Code / Repository Handover Checklist | FF-SCH-001 | CTO | Approved | 1.0 | NFR-MNT-01 | Approved |
-| 11 | Technical Documentation (incl. platforms, runbook, rollback, 43 parameters – generated) | FF-TECH-001 | CTO + BA | Approved | 1.1 | FF-BRC-001 v1.5 | Approved |
-| 11 | Business User Manual | FF-BUM-001 | BA | Approved | 1.1 | FF-BRC-001 v1.5 | Approved |
+| 11 | Technical Documentation (incl. platforms, runbook, rollback, 43 parameters – generated) | FF-TECH-001 | CTO + BA | Approved | 1.2 | FF-BRC-001 v1.5 | Approved |
+| 11 | Business User Manual | FF-BUM-001 | BA | Approved | 1.2 | FF-BRC-001 v1.5 | Approved |
 | 11 | Knowledge Transfer Plan (KT-01..08) | FF-KTP-001 | BA + PM | Approved | 1.0 | – | Approved |
 | 11 | Go-Live Approval Document | FF-GLA-001 | BA + PM | Approved | 1.0 | all above | Approved |
 | 11 | Baseline changes: FF-BRC-001 v1.5 (BRU-22, BRU-49, TBD values); FF-SRS-001 v1.2 (§9 TBD log status) | – | BA | Approved | 1.5 / 1.2 | D-14, D-16, TBD-02 | Approved |
 | 11 | Log update: DQ-21 decided (FF-DCL-001 v1.3) | – | BA | Complete | – | D-16 | n/a |
 | 11 | Helper script (parameter table, checklist counts) | `tools/generate_phase11_artifacts.py` | BA | Complete | – | – | n/a |
-| 11 | Learning Notes | FF-LEARN-P11 | Mentor | Complete | 1.0 | – | n/a |
+| 11 | Learning Notes | FF-LEARN-P11 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 **Simulated status (25-Feb 16:00):** Gate 10 conditions closed; UAT 46/46 passed after re-runs; production deployed with the zone switched off; live payment and refund verified; all 5 launch readiness criteria met; handover accepted. Recommendation: **Go** on 26-Feb 11:00, plus D-18.
 
 ## Deliverables – Phase 12 (**[SIMULATED]** hypercare and pilot data; plans, analysis and the file check are actual BA work)
 | Phase | Deliverable | Doc ID | Owner | Status | Version | Dependencies | Approval |
 |---|---|---|---|---|---|---|---|
-| 12 | Post-Launch Monitoring Plan (3 layers, A-01..A-10, decision calendar) | FF-PLM-001 | BA | Approved | 1.1 | FF-TECH-001 §7, FF-OBJ-001 | Approved |
+| 12 | Post-Launch Monitoring Plan (3 layers, A-01..A-10, decision calendar) | FF-PLM-001 | BA | Approved | 1.2 | FF-TECH-001 §7, FF-OBJ-001 | Approved |
 | 12 | Issue and Support Ticket Register (25 tickets, +CSV) – generated | FF-ISR-001 | BA + Support | Approved | 1.0 | FF-SLA-001 | Approved |
-| 12 | SLA Documentation (internal, partner, vendor) | FF-SLA-001 | BA + CTO | Approved | 1.0 | NFR-AVL/REC/OBS | Approved |
-| 12 | Maintenance Plan (R1.1 re-ranked, MB-01..15, run cost) | FF-MNT-001 | BA + CTO | Approved | 1.0 | FF-PB-001, FF-ISR-001 | Approved |
-| 12 | Business KPI Review (first 7 days) – generated | FF-KPI-001 | BA | Approved | 1.0 | FF-OBJ-001 | Approved |
-| 12 | Project Closure Report (planned vs actual) | FF-PCR-001 | BA + PM | Approved | 1.1 | all Phase 12 docs | Approved |
+| 12 | SLA Documentation (internal, partner, vendor) | FF-SLA-001 | BA + CTO | Approved | 1.1 | NFR-AVL/REC/OBS | Approved |
+| 12 | Maintenance Plan (R1.1 re-ranked, MB-01..15, run cost) | FF-MNT-001 | BA + CTO | Approved | 1.1 | FF-PB-001, FF-ISR-001 | Approved |
+| 12 | Business KPI Review (first 7 days) – generated | FF-KPI-001 | BA | Approved | 1.1 | FF-OBJ-001 | Approved |
+| 12 | Project Closure Report (planned vs actual) | FF-PCR-001 | BA + PM | Approved | 1.2 | all Phase 12 docs | Approved |
 | 12 | Final Deliverables Checklist (file check) – generated | FF-FDC-001 | BA | Approved | 1.0 | this tracker | Approved |
 | 12 | Client Feedback Report **[SIMULATED feedback]** | FF-CFR-001 | BA | Approved | 1.0 | – | Approved |
 | 12 | Lessons Learned (actual vs simulated lessons separated) | FF-LL-001 | BA | Approved | 1.1 | FF-PCR-001, FF-CFR-001 | Approved |
 | 12 | Final Project Sign-Off (no signatures) | FF-FSO-001 | BA + PM | Approved | 1.1 | all above | Approved |
 | 12 | Updates to Gate 11 documents: FF-TECH-001 v1.1 (§10 incident notes), FF-BUM-001 v1.1; FF-CHG-001 v1.3 (CHG-13) | – | BA | Approved | – | FF-ISR-001 | Approved |
 | 12 | Generator script (tickets, KPIs, deliverables file check) | `tools/generate_phase12_artifacts.py` | BA | Complete | – | – | n/a |
-| 12 | Learning Notes | FF-LEARN-P12 | Mentor | Complete | 1.0 | – | n/a |
+| 12 | Learning Notes | FF-LEARN-P12 | BA (study notes) | Complete | 1.0 | – | n/a |
 
 **Simulated status (05-Mar 18:00):** hypercare ended; 25 tickets (2 Sev 1 restored < 1 h; 1 SLA miss); KPIs: 3 on track, 4 watch, 1 off track, 6 too early to judge; project success criteria 7 met, 2 met with deviation; forecast cost ₹34.61 L of ₹35.89 L. Recommendation: **close the project** and transfer to BAU.
 
@@ -290,13 +290,13 @@
 ## Portfolio (after Gate 12) – approved by the learner 15-Dec-2026; engagement closed; final release 15-Dec-2026
 | Stage | Deliverable | Doc ID | Owner | Status | Version |
 |---|---|---|---|---|---|
-| Portfolio | Case Study – 16 sections, real vs simulated stated on page 1 | FF-PORT-001 | BA | Complete | 1.1 |
-| Portfolio | Resume, LinkedIn and GitHub text (incl. "what not to write") | FF-PORT-002 | BA | Complete – verified repository URL added | 2.1 |
-| Portfolio | Interview Presentation – 12 slides, 5–7 min (pptx + pdf) | FF-PORT-003 | BA | Complete | 2.0 |
-| Portfolio | Master Interview Preparation Package – index, core 30, links to Parts A–J (270 questions) and 8 exercises | FF-PORT-004 (+ 004A–004X) | BA | Complete | 2.0 |
-| Portfolio | Pitch and Walkthrough Scripts (60 s, 2 min, 5 min + screen-share appendix) | FF-PORT-005 | BA | Complete | 2.0 |
-| Portfolio | Skill-Gap Assessment (self-assessment) | FF-PORT-006 | BA | Complete | 1.0 |
-| Portfolio | External Review Request | FF-MENTOR-REVIEW-001 | BA | **Awaiting reviewer** | 1.0 |
+| Portfolio | Case Study – 16 sections, real vs simulated stated on page 1 | FF-PORT-001 | BA | Complete | 1.2 |
+| Portfolio | Resume, LinkedIn and GitHub text (incl. "what not to write") | FF-PORT-002 | BA | Complete – verified repository URL added | 2.2 |
+| Portfolio | Interview Presentation – 12 slides, 5–7 min (pptx + pdf) | FF-PORT-003 | BA | Complete | 2.1 |
+| Portfolio | Master Interview Preparation Package – index, core 30, links to Parts A–J (270 questions) and 8 exercises | FF-PORT-004 (+ 004A–004X) | BA | Complete | 2.1 |
+| Portfolio | Pitch and Walkthrough Scripts (60 s, 2 min, 5 min + screen-share appendix) | FF-PORT-005 | BA | Complete | 2.1 |
+| Portfolio | Skill-Gap Assessment (self-assessment) | FF-PORT-006 | BA | Complete | 1.1 |
+| Portfolio | External Review Request | FF-MENTOR-REVIEW-001 | BA | **Awaiting reviewer** | 1.1 |
 | Portfolio | Portfolio index | `Portfolio/README.md` | BA | Complete | – |
 | Portfolio | GitHub README (18 sections) and repository structure | `README.md` | BA | Complete | – |
 | Release | Final Portfolio Audit | FF-FINAL-AUDIT-001 | BA | Complete | 1.1 |
@@ -319,3 +319,17 @@
 | 10 | Resume, LinkedIn, GitHub text | FF-PORT-002 v2.1 | COMPLETED AND VERIFIED |
 | 11 | Skill-gap assessment | FF-PORT-006 | COMPLETED BUT NOT VERIFIED (self-assessment) |
 | 12 | Final release record | FF-FINAL-RELEASE-001 | COMPLETED AND VERIFIED |
+
+## Refinement after Closure (24-Dec-2026)
+**[ACTUAL]** work on the repository, prepared with AI assistance. It reopens no gate. Corrections and their reasons are in FF-QUALITY-ISSUE-REGISTER-001.
+
+| Output | ID | Version |
+|---|---|---|
+| Deep audit | FF-DEEP-AUDIT-001 | 1.1 |
+| Quality issue register | FF-QUALITY-ISSUE-REGISTER-001 | 1.0 |
+| Traceability audit | FF-TRACEABILITY-AUDIT-001 | 1.0 |
+| Cross-document consistency audit | FF-CROSS-DOCUMENT-CONSISTENCY-001 | 1.0 |
+| Portfolio refinement record | FF-PORTFOLIO-REFINEMENT-001 | 1.0 |
+| Senior BA review (simulated, by AI) | FF-SENIOR-BA-REVIEW-001 | 1.0 |
+| Final quality report | FF-FINAL-QUALITY-REPORT-001 | 1.0 |
+| Traceability matrix, final baseline | FF-RTM-001 | 3.0 |
